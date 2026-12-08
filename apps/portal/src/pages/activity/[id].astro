@@ -1,0 +1,15 @@
+---
+import PrototypeLayout from '@/layouts/PrototypeLayout.astro';
+import { PrototypeExperience } from '@/components/prototype/PrototypeExperience';
+import { activities, activityIds } from '@/lib/prototype';
+
+export function getStaticPaths() {
+  return activityIds.map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const activity = activities.find((item) => item.id === id);
+---
+<PrototypeLayout title={activity?.source.title ?? 'Activity'} description="Caregiver details and source calendar facts." pageId={`activity-${id}`}>
+  <PrototypeExperience client:load screen="activity" activityId={id} />
+</PrototypeLayout>

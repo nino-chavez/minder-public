@@ -1,0 +1,50 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+}
+
+const { title, description, path = Astro.url.pathname } = Astro.props;
+const fullTitle = title === 'Minder' ? 'Minder: Your Day' : `${title} · Minder`;
+const canonicalUrl = Astro.site ? new URL(path, Astro.site) : undefined;
+const socialImage = Astro.site ? new URL('/og.png', Astro.site) : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f5ef" />
+    <link rel="icon" href="/minder-app-icon.png" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header path={path} />
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <div><strong>Minder</strong><span>Mind your day. © 2026 Signal x Studio LLC.</span></div>
+      <nav aria-label="Footer navigation">
+        <a href="/demo/">Demo</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+        <a href="/app-store/">App Store</a>
+      </nav>
+    </footer>
+  </body>
+</html>

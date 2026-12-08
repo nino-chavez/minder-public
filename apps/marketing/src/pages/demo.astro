@@ -1,0 +1,329 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+
+const chapters = [
+  { id: 'today', number: '01', label: 'Today', note: 'Run a mixed day' },
+  { id: 'review', number: '02', label: 'Review', note: 'Check the details' },
+  { id: 'routines', number: '03', label: 'Reusable prep', note: 'Apply it, then undo' },
+] as const;
+---
+<MarketingLayout
+  title="Browser demo"
+  description="Try a guided, fictional Minder day: run Today, review a draft before saving, and reuse preparation."
+  path="/demo/"
+>
+  <header class="demo-hero shell">
+    <div>
+      <p class="sample-label">Interactive example · fictional details</p>
+      <h1>Try the parts that make the day work.</h1>
+      <p class="lede">See what is next, check a draft, and try a reusable packing list.</p>
+    </div>
+    <aside class="demo-disclosure" aria-label="Demo boundaries">
+      <strong>Nothing here reaches your device.</strong>
+      <p>Every name and detail is invented. This browser demo does not connect to Calendar, save data, or reproduce the full native app.</p>
+    </aside>
+  </header>
+
+  <noscript><p class="shell">Turn on JavaScript to use the interactive examples.</p></noscript>
+
+  <nav class="demo-rail shell" aria-label="Demo chapters">
+    {chapters.map((chapter) => (
+      <a href={`#${chapter.id}`} data-demo-link={chapter.id}>
+        <span>{chapter.number}</span>
+        <strong>{chapter.label}</strong>
+        <small>{chapter.note}</small>
+      </a>
+    ))}
+  </nav>
+
+  <div class="demo-journey shell">
+    <section class="demo-chapter" id="today" data-demo-chapter aria-labelledby="today-title">
+      <div class="demo-chapter-copy">
+        <p class="eyebrow">Chapter 01 · Today</p>
+        <h2 id="today-title">See now, next, and later.</h2>
+        <p>Today gives one activity the spotlight. The next activity and tasks follow in quieter rows. Open Filters to focus on one person.</p>
+        <div class="demo-proof">
+          <strong>What this demonstrates</strong>
+          <p>Try Filters, open the appointment details, or check off the task. Every detail shown here is fictional.</p>
+        </div>
+      </div>
+
+      <div class="demo-device" aria-label="Interactive example of Minder Today">
+        <div class="demo-device-topline">
+          <div><span>Tuesday</span><strong>Today</strong></div>
+          <span class="fiction-label">Fictional day</span>
+        </div>
+
+        <details class="day-filters">
+          <summary>Filters</summary>
+          <label for="day-person">Person</label>
+          <select id="day-person" data-day-filter>
+            <option value="everyone">Everyone</option><option value="me">Me</option><option value="sam">Sam</option>
+          </select>
+        </details>
+
+        <div class="today-stack">
+          <article class="today-item is-now" data-day-item data-people="me">
+            <div class="today-item-heading"><div><p class="card-label">Right now</p><h3>Morning workout</h3></div><time>8:00–9:00 AM</time></div>
+            <p class="source-line">Me · Minder</p>
+            <label class="packing-check"><input type="checkbox" data-packing-check /> Water bottle packed</label>
+          </article>
+          <div data-day-item data-people="sam">
+            <p class="day-section-label">Next</p>
+            <article class="today-item">
+              <div class="today-item-heading"><div><h3>Dentist appointment</h3><p class="source-line">Sam · Calendar</p></div><time>10:30 AM</time></div>
+              <details class="activity-details"><summary>Appointment details</summary><p>Bring the new-patient forms.</p></details>
+            </article>
+          </div>
+          <div data-day-item data-people="me sam">
+            <p class="day-section-label">Later</p>
+            <article class="today-item task-item">
+              <label class="task-check"><input type="checkbox" data-task-check /><span><strong>Pick up prescription</strong><small>Task · Me and Sam</small></span></label>
+            </article>
+          </div>
+          <p class="demo-status" data-today-status aria-live="polite">Showing the whole fictional day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-chapter" id="review" data-demo-chapter aria-labelledby="review-title">
+      <div class="demo-chapter-copy">
+        <p class="eyebrow">Chapter 02 · Review</p>
+        <h2 id="review-title">Choose the type. Check the details.</h2>
+        <p>Activity or Task describes what you are adding. Timing is a separate choice for activities. An unscheduled activity stays an activity.</p>
+        <div class="demo-proof">
+          <strong>What this demonstrates</strong>
+          <p>Switch between Activity and Task, choose an activity’s timing, and review the sample. Nothing is saved to Minder.</p>
+        </div>
+      </div>
+
+      <div class="demo-workbench">
+        <form class="capture-form" data-review-form>
+          <div class="workbench-heading"><span class="fiction-label">Fictional input</span><h3>Add to Minder</h3></div>
+          <label for="shared-text">Source text</label>
+          <textarea id="shared-text" name="sharedText" rows="5">Dentist Tuesday at 10:30. Bring the new-patient forms.</textarea>
+          <p class="fine-print">This example uses the fields below. It does not extract details from your text.</p>
+          <label>Type<select name="type"><option>Activity</option><option>Task</option></select></label>
+          <label>Title<input name="title" value="Dentist appointment" required /></label>
+          <label data-timing-field>When<select name="timing"><option>Date and time</option><option>All day</option><option>Unscheduled</option></select></label>
+          <label data-date-field>Date<input name="date" value="Tuesday" /></label>
+          <label data-time-field>Time<input name="time" value="10:30 AM" /></label>
+          <p class="fine-print" data-task-help hidden>Tasks have no date or time.</p>
+          <label>Location<input name="location" placeholder="Not provided" /></label>
+          <button class="button primary" type="submit" disabled data-review-submit>Review draft</button>
+        </form>
+
+        <section class="review-sheet" data-review-result hidden aria-labelledby="draft-title">
+          <p class="card-label">Review before save</p>
+          <h3 id="draft-title">Your draft</h3>
+          <dl>
+            <div><dt>Title</dt><dd data-draft-title></dd></div>
+            <div><dt>Type</dt><dd data-draft-type></dd></div>
+            <div><dt>When</dt><dd data-draft-time></dd></div>
+            <div><dt>Location</dt><dd data-draft-location></dd></div>
+            <div><dt>Notes</dt><dd data-draft-notes></dd></div>
+          </dl>
+          <p class="unresolved-note" data-location-note>No location added. Add one if you need directions.</p>
+          <button class="button secondary" type="button" data-save-sample>Confirm sample</button>
+        </section>
+        <p class="demo-status" data-review-status aria-live="polite">Edit the fictional input, then review it.</p>
+      </div>
+    </section>
+
+    <section class="demo-chapter" id="routines" data-demo-chapter aria-labelledby="routines-title">
+      <div class="demo-chapter-copy">
+        <p class="eyebrow">Chapter 03 · Reusable prep</p>
+        <h2 id="routines-title">Reuse a packing list.</h2>
+        <p>Save a routine for things you bring or do regularly. Apply it to an activity and check off the items as you go.</p>
+        <div class="demo-proof">
+          <strong>What this demonstrates</strong>
+          <p>A small reusable routine, an explicit destination, and local Undo. The example clears when this page reloads.</p>
+        </div>
+      </div>
+
+      <div class="demo-workbench routine-workbench">
+        <div class="routine-picker">
+          <span class="fiction-label">Fictional routine</span>
+          <h3>Prepare for an activity</h3>
+          <label for="routine-choice">Routine</label>
+          <select id="routine-choice" data-routine-choice>
+            <option value="workout">Workout bag</option>
+            <option value="appointment">Appointment folder</option>
+          </select>
+          <div class="routine-destination"><span>Apply to</span><strong data-routine-destination>Morning workout · Tuesday, 8:00 AM</strong></div>
+          <button class="button primary" type="button" data-apply-routine>Apply routine</button>
+        </div>
+
+        <section class="applied-routine" aria-labelledby="applied-title">
+          <p class="card-label">Activity preparation</p>
+          <h3 id="applied-title">Morning workout</h3>
+          <ul data-routine-items><li class="empty-routine">No routine applied yet.</li></ul>
+          <button class="undo-button" type="button" data-undo-routine hidden>Undo applied routine</button>
+        </section>
+        <p class="demo-status" data-routine-status aria-live="polite">Choose a routine and apply it to this fictional activity.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="demo-next shell" aria-labelledby="demo-next-title">
+    <div><p class="eyebrow">Keep exploring</p><h2 id="demo-next-title">See the full v1 feature set.</h2></div>
+    <p>Explore calendars, travel confirmations, reminders, widgets, and the other ways Minder helps you prepare.</p>
+    <a class="button secondary" href="/features/">Explore every feature</a>
+  </section>
+
+  <script>
+    const chapterIds = ['today', 'review', 'routines'];
+    const chapterLinks = document.querySelectorAll<HTMLAnchorElement>('[data-demo-link]');
+    const chapterSections = document.querySelectorAll<HTMLElement>('[data-demo-chapter]');
+
+    function showChapter(id: string, updateHash = false) {
+      if (!chapterIds.includes(id)) return;
+      document.documentElement.classList.add('demo-enhanced');
+      chapterSections.forEach((section) => { section.hidden = section.id !== id; });
+      chapterLinks.forEach((link) => {
+        const current = link.dataset.demoLink === id;
+        if (current) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+      if (updateHash) history.pushState(null, '', `#${id}`);
+    }
+
+    window.addEventListener('hashchange', () => showChapter(window.location.hash.slice(1) || 'today'));
+    const requestedChapter = window.location.hash.slice(1);
+    showChapter(chapterIds.includes(requestedChapter) ? requestedChapter : 'today');
+    chapterLinks.forEach((link) => link.addEventListener('click', (event) => {
+      event.preventDefault();
+      showChapter(link.dataset.demoLink ?? 'today', true);
+      const heading = document.querySelector<HTMLElement>(`#${link.dataset.demoLink} h2`);
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+      document.querySelector<HTMLElement>('.demo-journey')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }));
+
+    const todayStatus = document.querySelector<HTMLElement>('[data-today-status]');
+    const dayItems = document.querySelectorAll<HTMLElement>('[data-day-item]');
+    document.querySelector<HTMLSelectElement>('[data-day-filter]')?.addEventListener('change', (event) => {
+      const choice = event.currentTarget as HTMLSelectElement;
+      const filter = choice.value;
+      dayItems.forEach((item) => {
+        item.hidden = filter !== 'everyone' && !(item.dataset.people ?? '').split(' ').includes(filter);
+      });
+      if (todayStatus) todayStatus.textContent = filter === 'everyone' ? 'Showing the whole fictional day.' : `Showing items for ${choice.selectedOptions[0].textContent}.`;
+    });
+    for (const [selector, name] of [['[data-packing-check]', 'Water bottle'], ['[data-task-check]', 'Prescription task']]) {
+      document.querySelector<HTMLInputElement>(selector)?.addEventListener('change', (event) => {
+        const checked = (event.currentTarget as HTMLInputElement).checked;
+        if (todayStatus) todayStatus.textContent = `${name} marked ${checked ? 'done' : 'not done'} in this browser example.`;
+      });
+    }
+
+    const reviewForm = document.querySelector<HTMLFormElement>('[data-review-form]');
+    const reviewResult = document.querySelector<HTMLElement>('[data-review-result]');
+    const reviewStatus = document.querySelector<HTMLElement>('[data-review-status]');
+    const locationNote = document.querySelector<HTMLElement>('[data-location-note]');
+    function updateTiming() {
+      if (!reviewForm) return;
+      const task = reviewForm.querySelector<HTMLSelectElement>('[name="type"]')?.value === 'Task';
+      const timing = reviewForm.querySelector<HTMLSelectElement>('[name="timing"]')?.value;
+      const timingField = reviewForm.querySelector<HTMLElement>('[data-timing-field]');
+      const dateField = reviewForm.querySelector<HTMLElement>('[data-date-field]');
+      const timeField = reviewForm.querySelector<HTMLElement>('[data-time-field]');
+      if (timingField) timingField.hidden = task;
+      if (dateField) dateField.hidden = task || timing === 'Unscheduled';
+      if (timeField) timeField.hidden = task || timing !== 'Date and time';
+      const taskHelp = reviewForm.querySelector<HTMLElement>('[data-task-help]');
+      if (taskHelp) taskHelp.hidden = !task;
+    }
+    reviewForm?.addEventListener('input', () => {
+      updateTiming();
+      if (reviewResult) reviewResult.hidden = true;
+      if (reviewStatus) reviewStatus.textContent = 'Draft changed. Review it again before confirming.';
+    });
+    reviewForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(reviewForm);
+      const title = String(data.get('title') ?? '').trim() || 'Untitled activity';
+      const type = String(data.get('type'));
+      const timing = String(data.get('timing'));
+      const date = String(data.get('date') ?? '').trim() || 'Date not provided';
+      const clock = String(data.get('time') ?? '').trim() || 'Time not provided';
+      const time = type === 'Task' ? 'No date or time' : timing === 'Unscheduled' ? 'Unscheduled' : timing === 'All day' ? `${date} · All day` : `${date} · ${clock}`;
+      const location = String(data.get('location') ?? '').trim();
+      const notes = String(data.get('sharedText') ?? '').trim() || 'No notes';
+      const fields: Array<[string, string]> = [
+        ['[data-draft-title]', title],
+        ['[data-draft-type]', type],
+        ['[data-draft-time]', time],
+        ['[data-draft-location]', location || 'Not provided'],
+        ['[data-draft-notes]', notes],
+      ];
+      fields.forEach(([selector, value]) => {
+        const field = document.querySelector<HTMLElement>(selector);
+        if (field) field.textContent = value;
+      });
+      if (locationNote) locationNote.hidden = Boolean(location);
+      if (reviewResult) {
+        reviewResult.hidden = false;
+        const heading = reviewResult.querySelector<HTMLElement>('h3');
+        heading?.setAttribute('tabindex', '-1');
+        heading?.focus();
+      }
+      if (reviewStatus) reviewStatus.textContent = 'Draft ready for review. Nothing has been saved.';
+    });
+    document.querySelector<HTMLButtonElement>('[data-save-sample]')?.addEventListener('click', () => {
+      if (reviewStatus) reviewStatus.textContent = 'Sample confirmed. No data was stored and Calendar was not changed.';
+    });
+
+    const routines = {
+      workout: { destination: 'Morning workout · Tuesday, 8:00 AM', items: ['Water bottle', 'Resistance bands', 'Clean towel'] },
+      appointment: { destination: 'Dentist appointment · Tuesday, 10:30 AM', items: ['New-patient forms', 'Insurance card', 'Questions for the dentist'] },
+    } as const;
+    const routineChoice = document.querySelector<HTMLSelectElement>('[data-routine-choice]');
+    const routineDestination = document.querySelector<HTMLElement>('[data-routine-destination]');
+    const routineItems = document.querySelector<HTMLUListElement>('[data-routine-items]');
+    const routineStatus = document.querySelector<HTMLElement>('[data-routine-status]');
+    const undoRoutine = document.querySelector<HTMLButtonElement>('[data-undo-routine]');
+
+    function selectedRoutine() {
+      return routines[(routineChoice?.value ?? 'workout') as keyof typeof routines];
+    }
+    routineChoice?.addEventListener('change', () => {
+      const routine = selectedRoutine();
+      if (routineDestination) routineDestination.textContent = routine.destination;
+      if (routineStatus) routineStatus.textContent = 'Routine selected. It has not been applied.';
+    });
+    document.querySelector<HTMLButtonElement>('[data-apply-routine]')?.addEventListener('click', () => {
+      const routine = selectedRoutine();
+      const appliedTitle = document.querySelector<HTMLElement>('#applied-title');
+      if (appliedTitle) appliedTitle.textContent = routine.destination.split(' · ')[0];
+      if (routineItems) {
+        routineItems.replaceChildren(...routine.items.map((item) => {
+          const row = document.createElement('li');
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          const label = document.createElement('label');
+          label.append(checkbox, document.createTextNode(` ${item}`));
+          row.append(label);
+          return row;
+        }));
+      }
+      if (undoRoutine) undoRoutine.hidden = false;
+      if (routineStatus) routineStatus.textContent = `Routine applied to ${routine.destination}. Undo is available.`;
+    });
+    undoRoutine?.addEventListener('click', () => {
+      if (routineItems) {
+        const empty = document.createElement('li');
+        empty.className = 'empty-routine';
+        empty.textContent = 'No routine applied yet.';
+        routineItems.replaceChildren(empty);
+      }
+      undoRoutine.hidden = true;
+      if (routineStatus) routineStatus.textContent = 'The applied routine was removed from the fictional activity.';
+    });
+    // Keep the form inert until its submit handler is attached. Otherwise a
+    // click during module loading can send sample text in a native GET request.
+    const reviewSubmit = document.querySelector<HTMLButtonElement>('[data-review-submit]');
+    if (reviewSubmit) reviewSubmit.disabled = false;
+    document.documentElement.dataset.demoReady = 'true';
+  </script>
+</MarketingLayout>

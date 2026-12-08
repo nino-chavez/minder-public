@@ -1,0 +1,113 @@
+# Blueprint Configuration — stamped by template/tools/blueprint-init on 2026-08-20
+
+project:
+  name: "minder"
+  description: "Build Minder: Your Day, an iPhone-first everyday planner for personal and caregiving commitments."
+  product: "Minder: Your Day"
+  audience:
+    leadership: ["Nino Chavez"]
+    engineering: ["build agents"]
+    broader: ["pilot everyday planner", "pilot family"]
+
+# End-user product. Engineering terms do not belong in family-facing copy.
+product_type: ""
+initiative_type: consumer-app
+
+terminology:
+  glossary: "docs/terminology.md"
+
+# Pipeline shape — see Blueprint docs/variant-selection.md (methodology source)
+variant: greenfield
+
+# Deliverable sophistication — see Blueprint docs/portal-and-tier-ladder.md (methodology source)
+# Variant × Tier matrix codified in that doc; do not deviate without an ADR.
+tier: 1
+
+# ──────────────────────────────────────────────────────────────────
+# Pilot profile — REQUIRED before Stage 0 → 1. `blueprint stage advance`
+# and pilot-profile-lock-reviewer BOTH block until every field below is
+# filled and walkthrough_citation resolves to a real file.
+# Reference: template/docs/methodology/pilot-profile-template.md
+# pilot_profile_policy: required is stamped on every new initiative;
+# initiatives stamped before the field existed lack it and get legacy
+# tolerance (the reviewer still audits their substance).
+# ──────────────────────────────────────────────────────────────────
+pilot_profile_policy: required
+
+# Design intent for the current design pass (judged-screen pattern): preserve | refit | rethink.
+# rethink = develop competing whole-screen directions; requires the experience brief,
+# three divergent concepts, and a named human-selection ADR before implementation.
+# Set 2026-09-01 from docs/design/redesign-plan.md. Return to preserve after S6 lands.
+design_intent: rethink
+# This profile constrains first-user research and design. ADR-0005 commits the
+# product to build; the profile is not a market-validation or go/no-go gate.
+pilot_profile:
+  slug: "harper-mixed-day"
+  display_name: "iPhone-first everyday planner with personal and caregiving commitments"
+  pain_point: "Harper needs one clear day that combines personal plans and caregiving responsibilities without maintaining a second calendar or losing the location, timing, people, preparation, and reminders needed to carry it out."
+  # The pilot uses the planner. Willingness to pay has not been tested.
+  monetization_side: "operator"
+  walkthrough_citation: "docs/product-requirements.md"
+  competitors_in_scope:
+    - "Google Calendar (current schedule source and incumbent workflow)"
+    - "Jam Family Calendar (family scheduling and caregiver delegation)"
+    - "Banany (nanny coordination workflow)"
+  out_of_scope_pilots:
+    - "Cross-device parent approval before identity, shared persistence, and authority are decided"
+    - "Older child as a shared participant in the first TestFlight loop"
+    - "Care agency managing a workforce, payroll, and compliance"
+    - "Marketplace matching families with caregivers"
+    - "Team project management or enterprise work management"
+
+# Portal type — which portal harness this initiative uses
+# initiative = Initiative Portal (Astro + @blueprint/ui, multi-audience platform front-door)
+# review     = Review Portal (static HTML + drawers, brownfield audit/redesign)
+# bespoke    = custom portal with mandatory divergence ADR in decisions/
+portal_type: initiative
+# decisions/05 (actor-output contract): actor-output.yml at the root is the
+# live contract; portal_type routes the legacy chrome only. The migration key
+# below sanctions the pair — doctor FAILs portal_type + manifest without it.
+migration: actor-output
+
+# ──────────────────────────────────────────────────────────────────
+# Portal harness config (Initiative Portal). Read by apps/portal/src/lib/portal-config.ts.
+# Tier-0 default: ZERO data sources wired. The portal builds green and shows the
+# decisions catalog + strategy excerpts; every optional substrate section hides.
+# Wire a source = set its path to a repo-relative file that exists, then rebuild.
+# A typo'd path simply keeps the section hidden — it never crashes the build.
+# ──────────────────────────────────────────────────────────────────
+portal:
+  # No remote repository has been created or verified yet.
+  repo_url: ""
+  decisions:
+    dir: "decisions"               # folder of NNNN-slug.md decision records (ADRs)
+    # filename_pattern: "^(?:ADR-)?(\\d{4})-(.+)\\.md$"  # override the matcher if your ADRs are named differently
+  # Optional derived-data sources. Each is a repo-relative path to a JSON file
+  # produced by a consumer-side derive tool. null = section hidden (Tier 0).
+  sources:
+    state: null                    # capability state-derive   → enables Inspect/coverage
+    board: null                    # work-board derive         → enables Roadmap
+    epic_footprints: null          # per-epic footprint derive → enriches Roadmap epic progress
+    attestations: null             # gate attestations derive  → enables Inspect/attestations
+    proposals: null                # proposal/issue derive     → enables Inspect/dependencies
+    dep_graph: null                # dependency-graph derive   → enables the dep-graph view
+    scenarios: "research/feedback-scenarios.json" # pilot-family guided prototype reviews
+    build_order: null              # build-order plan          → enables Roadmap build order
+  # 10-gate Epic-DoD compliance grid. Off by default; needs an epics model + a
+  # state-derive tool. enabled:false keeps @blueprint/gate-derive yielding empty.
+  gates:
+    enabled: false
+    epics_source: null             # repo-relative module/json supplying the EPICS list
+    gate_labels: []                # 10 labels for the gate columns; empty = generic
+  surfaces:
+    - id: "minder-today-prototype"
+      label: "Minder Today web prototype"
+      src: "/today"
+      status: "ready"
+      note: "Synthetic web feedback surface; no calendar connection or writeback; not native, device, or TestFlight acceptance evidence."
+  # board:    bucket labels, phase order, epic-tracker issue range (see portal-config.ts)
+  # excerpts: strategy-doc excerpts to surface on the home/strategy pages
+  # home / operate / inspect / surfaces / archaeology: navigation + content (Phase B)
+
+execution:
+  depth: lean

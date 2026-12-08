@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+**/.DS_Store
+**/__pycache__/
+*.pyc
+ios/DerivedData/
+ios/**/xcuserdata/
+ios/**/*.xcuserstate
+ios/**/*.moved-aside
+.artifacts/

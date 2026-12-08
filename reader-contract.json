@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "project": "minder",
+  "defaults": {
+    "reader": "Nino deciding what to build and the pilot family deciding whether it fits their week",
+    "job": "Understand the proposed product, distinguish evidence from hypotheses, and see what the pilot will test next",
+    "assumedKnowledge": [],
+    "plainness": "lay",
+    "precisionLocks": [
+      "facts",
+      "numbers",
+      "citations",
+      "decision status",
+      "evidence status",
+      "calendar authority",
+      "privacy boundaries"
+    ]
+  },
+  "surfaces": [
+    {
+      "name": "initiative portal",
+      "renderedRoots": [
+        "apps/portal/dist"
+      ],
+      "sourceRoots": [
+        "blueprint.yml",
+        "apps/portal/src"
+      ],
+      "allowTerms": [],
+      "denyTerms": []
+    },
+    {
+      "name": "public launch site",
+      "renderedRoots": [
+        "apps/marketing/dist"
+      ],
+      "sourceRoots": [
+        "apps/marketing/src"
+      ],
+      "allowTerms": [
+        "Calendar",
+        "TestFlight",
+        "Share sheet",
+        "Home Screen widget"
+      ],
+      "denyTerms": [
+        {
+          "term": "AI-powered",
+          "reason": "The current v1 does not ship a hosted or validated on-device AI feature.",
+          "replacement": "Describe the exact local review or extraction behavior."
+        },
+        {
+          "term": "sync",
+          "reason": "Cross-device and household sync are not in the local v1.",
+          "replacement": "Describe local storage or omit the claim."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { TryNav } from '@/components/TryNav';
+import { ScenarioList } from '@/components/ScenarioList';
+import { loadScenarios } from '@/lib/scenarios';
+import { portalConfig } from '@/lib/portal-config';
+
+const { features } = portalConfig();
+const scenarios = features.scenarios ? loadScenarios() : null;
+---
+<Layout title="Feedback guide — Try" description="Task-based product reviews with the caregiver and family.">
+  <header class="mb-6 max-w-3xl">
+    <p class="mb-2 font-mono text-xs uppercase tracking-wide text-success">Try → Feedback guide</p>
+    <h1 class="mb-3 font-heading text-4xl font-semibold leading-tight tracking-tight">
+      Get feedback from real tasks.
+    </h1>
+    <p class="text-lg leading-relaxed text-contrast-500">
+      {scenarios
+        ? `${scenarios.scenarios.length} short sessions. Open the prototype, give the task without explaining the screen, and record what happens.`
+        : 'Task-based prototype sessions will appear here when configured.'}
+    </p>
+  </header>
+  <TryNav currentPath={Astro.url.pathname} features={features} />
+  {scenarios ? (
+    <ScenarioList data={scenarios} />
+  ) : (
+    <section class="rounded-lg border border-contrast-200 bg-contrast-100/30 p-5">
+      <p class="text-sm leading-relaxed text-contrast-500">
+        No scenarios are configured for this initiative. Point
+        <code class="font-mono text-[13px]">portal.sources.scenarios</code> in
+        <code class="font-mono text-[13px]">blueprint.yml</code> at a scenarios
+        JSON file to surface guided click-path demos here.
+      </p>
+    </section>
+  )}
+</Layout>

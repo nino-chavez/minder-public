@@ -1,0 +1,1964 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Reviewable style guide and interactive component library for Minder."
+    />
+    <title>Minder style guide and component library</title>
+    <style>
+      :root {
+        color-scheme: light;
+
+        --color-canvas: #f6f7fb;
+        --color-surface: #ffffff;
+        --color-recessed: #eef1f7;
+        --color-border: #dee3ee;
+        --color-border-strong: #8490a5;
+
+        --color-ink: #101a35;
+        --color-muted: #55627a;
+        --color-action: #101a35;
+        --color-action-hover: #202d4a;
+        --color-action-soft: #edf0f7;
+        --color-focus: #6d28d9;
+        --color-brand-violet: #6d28d9;
+        --color-brand-pink: #b42370;
+        --color-brand-gradient: linear-gradient(135deg, #6d28d9 0%, #c23be7 55%, #b42370 100%);
+
+        --color-attention-text: #5b4100;
+        --color-attention-bg: #fff3c4;
+        --color-ready-text: #13795b;
+        --color-ready-bg: #e8f7f1;
+        --color-info-text: #146c94;
+        --color-info-bg: #e7f2ff;
+        --color-done-text: #4c5750;
+        --color-done-bg: #eef1ef;
+        --color-danger-text: #b4233c;
+        --color-danger-bg: #ffecee;
+
+        --color-person-a-text: #b42370;
+        --color-person-a-bg: #ffeff8;
+        --color-person-b-text: #5b4100;
+        --color-person-b-bg: #fff3c4;
+        --color-person-c-text: #146c94;
+        --color-person-c-bg: #e7f2ff;
+
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 24px;
+        --space-6: 32px;
+        --space-7: 48px;
+
+        --radius-control: 14px;
+        --radius-panel: 22px;
+        --radius-pill: 999px;
+        --target-min: 44px;
+        --motion-fast: 150ms;
+        --shadow-rest: 0 2px 8px rgb(16 26 53 / 0.05);
+        --shadow-next: 0 10px 24px rgb(16 26 53 / 0.1), 0 2px 6px rgb(16 26 53 / 0.05);
+
+        --font-display: ui-rounded, "SF Pro Rounded", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+        --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+        --content-wide: 1180px;
+        --content-text: 720px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--color-canvas);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      a {
+        color: var(--color-action);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--color-focus);
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 100;
+        top: var(--space-3);
+        left: var(--space-3);
+        min-height: var(--target-min);
+        display: flex;
+        align-items: center;
+        transform: translateY(-180%);
+        border-radius: var(--radius-control);
+        background: var(--color-ink);
+        color: white;
+        padding: var(--space-2) var(--space-3);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .guide-banner {
+        display: flex;
+        min-height: 36px;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        padding: var(--space-2) var(--space-4);
+        background: var(--color-attention-bg);
+        color: var(--color-attention-text);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .guide-banner-context::before {
+        content: "·";
+        margin-right: var(--space-2);
+      }
+
+      .guide-shell {
+        width: min(calc(100% - 32px), var(--content-wide));
+        margin-inline: auto;
+        padding-block: var(--space-6) 96px;
+      }
+
+      .guide-header {
+        display: grid;
+        gap: var(--space-5);
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: var(--space-7);
+      }
+
+      .guide-mark {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        color: var(--color-ink);
+        font-family: var(--font-display);
+        font-weight: 800;
+      }
+
+      .mark-box {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: var(--radius-control);
+        background: var(--color-brand-gradient);
+        box-shadow: 0 8px 18px rgb(109 40 217 / 0.22);
+        color: white;
+      }
+
+      .eyebrow,
+      .spec-label {
+        margin: 0;
+        color: var(--color-action);
+        font-size: 0.75rem;
+        font-weight: 850;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        overflow-wrap: anywhere;
+      }
+
+      h1,
+      h2,
+      h3,
+      .type-page,
+      .type-card,
+      .type-section,
+      .preview-brand {
+        font-family: var(--font-display);
+      }
+
+      h1 {
+        max-width: 900px;
+        margin: var(--space-2) 0 var(--space-4);
+        font-size: clamp(2.4rem, 7vw, 5rem);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .lede {
+        max-width: var(--content-text);
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 1.12rem;
+      }
+
+      .review-summary {
+        display: grid;
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+        border-left: 4px solid var(--color-action);
+        padding-left: var(--space-4);
+      }
+
+      .review-summary p {
+        margin: 0;
+      }
+
+      .guide-layout {
+        display: grid;
+        gap: var(--space-7);
+        margin-top: var(--space-7);
+      }
+
+      .contents {
+        min-width: 0;
+      }
+
+      .contents details {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-panel);
+        background: var(--color-surface);
+        padding: var(--space-3);
+      }
+
+      .contents summary {
+        min-height: var(--target-min);
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .contents nav {
+        display: grid;
+        gap: var(--space-1);
+        margin-top: var(--space-2);
+      }
+
+      .contents a {
+        min-height: var(--target-min);
+        display: flex;
+        align-items: center;
+        border-radius: var(--radius-control);
+        padding-inline: var(--space-3);
+        color: var(--color-muted);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .contents a:hover {
+        background: var(--color-action-soft);
+        color: var(--color-action);
+      }
+
+      main,
+      section,
+      article,
+      .demo,
+      .panel,
+      .component-grid > * {
+        min-width: 0;
+      }
+
+      .guide-content {
+        display: grid;
+        gap: 80px;
+      }
+
+      .guide-section {
+        scroll-margin-top: var(--space-5);
+      }
+
+      .section-heading {
+        display: grid;
+        max-width: var(--content-text);
+        gap: var(--space-3);
+        margin-bottom: var(--space-6);
+      }
+
+      .section-heading p {
+        margin: 0;
+        color: var(--color-muted);
+      }
+
+      .demo {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-panel);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-rest);
+        overflow: clip;
+      }
+
+      .demo-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        border-bottom: 1px solid var(--color-border);
+        padding: var(--space-3) var(--space-4);
+        background: color-mix(in srgb, var(--color-recessed) 55%, white);
+      }
+
+      .demo-heading h3 {
+        font-size: 1rem;
+      }
+
+      .demo-body {
+        padding: clamp(var(--space-4), 4vw, var(--space-6));
+      }
+
+      .component-grid {
+        display: grid;
+        gap: var(--space-4);
+      }
+
+      .two-up,
+      .three-up {
+        display: grid;
+        gap: var(--space-4);
+      }
+
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        gap: var(--space-3);
+      }
+
+      .swatch {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-panel);
+        overflow: hidden;
+        background: var(--color-surface);
+      }
+
+      .swatch-color {
+        height: 88px;
+        border-bottom: 1px solid var(--color-border);
+        background: var(--swatch);
+      }
+
+      .swatch-copy {
+        display: grid;
+        gap: 2px;
+        padding: var(--space-3);
+      }
+
+      .swatch-copy strong {
+        font-size: 0.92rem;
+      }
+
+      .swatch-copy code {
+        color: var(--color-muted);
+        font-size: 0.8rem;
+      }
+
+      .type-list,
+      .token-list {
+        display: grid;
+        gap: 1px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-panel);
+        overflow: hidden;
+        background: var(--color-border);
+      }
+
+      .type-row,
+      .token-row {
+        display: grid;
+        gap: var(--space-3);
+        align-items: center;
+        background: var(--color-surface);
+        padding: var(--space-4);
+      }
+
+      .type-name,
+      .token-name {
+        color: var(--color-muted);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .type-page {
+        font-size: clamp(2.15rem, 8vw, 4.25rem);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+        color: var(--color-ink);
+      }
+
+      .type-card {
+        font-size: clamp(1.45rem, 6vw, 2rem);
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+        color: var(--color-ink);
+      }
+
+      .type-section {
+        font-size: 1.22rem;
+        letter-spacing: -0.025em;
+        color: var(--color-ink);
+      }
+
+      .type-body {
+        font-size: 1rem;
+      }
+
+      .type-meta {
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .space-sample {
+        width: var(--sample-width);
+        max-width: 100%;
+        height: 12px;
+        border-radius: var(--radius-pill);
+        background: var(--color-action);
+      }
+
+      .layout-rules {
+        display: grid;
+        gap: var(--space-3);
+      }
+
+      .layout-rule {
+        display: grid;
+        grid-template-columns: minmax(120px, 0.35fr) minmax(0, 1fr);
+        gap: var(--space-4);
+        border-top: 1px solid var(--color-border);
+        padding-top: var(--space-3);
+      }
+
+      .layout-rule:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .layout-rule strong {
+        color: var(--color-action);
+      }
+
+      .layout-rule p {
+        margin: 0;
+        color: var(--color-muted);
+      }
+
+      .day-rail-shell {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-3);
+        background: var(--color-recessed);
+      }
+
+      .day-rail {
+        display: flex;
+        gap: var(--space-2);
+        overflow-x: auto;
+        padding: var(--space-1);
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+      }
+
+      .day-card {
+        min-width: 76px;
+        min-height: 84px;
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        align-content: center;
+        gap: 2px;
+        border: 1px solid var(--color-border);
+        border-radius: 18px;
+        background: var(--color-surface);
+        color: var(--color-ink);
+        scroll-snap-align: center;
+      }
+
+      .day-card small {
+        color: var(--color-muted);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .day-card strong {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+      }
+
+      .day-card[aria-current="date"] {
+        border-color: var(--color-action);
+        background: var(--color-action);
+        box-shadow: var(--shadow-next);
+        color: white;
+      }
+
+      .day-card[aria-current="date"] small {
+        color: white;
+      }
+
+      .day-arrow {
+        width: var(--target-min);
+        min-width: var(--target-min);
+        padding-inline: 0;
+      }
+
+      .button-row,
+      .badge-row,
+      .role-controls,
+      .inline-actions,
+      .confirmation-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+      }
+
+      .button {
+        min-height: var(--target-min);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        border: 1px solid transparent;
+        border-radius: var(--radius-control);
+        padding: 9px 15px;
+        color: var(--color-ink);
+        font-weight: 780;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color var(--motion-fast) ease, transform var(--motion-fast) ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button:active,
+      .button.is-pressed {
+        transform: translateY(1px);
+      }
+
+      .button-primary {
+        background: var(--color-action);
+        color: white;
+      }
+
+      .button-primary:hover {
+        background: var(--color-action-hover);
+      }
+
+      .button-secondary {
+        border-color: var(--color-border-strong);
+        background: var(--color-surface);
+      }
+
+      .button-danger {
+        background: var(--color-danger-text);
+        color: white;
+      }
+
+      .button-quiet {
+        background: transparent;
+        color: var(--color-action);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .button[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .state-sample {
+        display: grid;
+        gap: var(--space-2);
+        justify-items: start;
+      }
+
+      .state-sample small {
+        color: var(--color-muted);
+        font-weight: 700;
+      }
+
+      .focus-sample {
+        outline: 3px solid var(--color-focus);
+        outline-offset: 3px;
+      }
+
+      .badge {
+        min-height: 30px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: var(--radius-pill);
+        padding: 5px 9px;
+        font-size: 0.75rem;
+        font-weight: 820;
+      }
+
+      .badge::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        flex: 0 0 auto;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+      }
+
+      .person-a {
+        border-left: 4px solid var(--color-person-a-text);
+        background: var(--color-person-a-bg);
+        color: var(--color-person-a-text);
+      }
+
+      .person-b {
+        border-left: 4px solid var(--color-person-b-text);
+        background: var(--color-person-b-bg);
+        color: var(--color-person-b-text);
+      }
+
+      .person-c {
+        border-left: 4px solid var(--color-person-c-text);
+        background: var(--color-person-c-bg);
+        color: var(--color-person-c-text);
+      }
+
+      .status-attention {
+        background: var(--color-attention-bg);
+        color: var(--color-attention-text);
+      }
+
+      .status-ready {
+        background: var(--color-ready-bg);
+        color: var(--color-ready-text);
+      }
+
+      .status-info,
+      .freshness {
+        background: var(--color-info-bg);
+        color: var(--color-info-text);
+      }
+
+      .status-done {
+        background: var(--color-done-bg);
+        color: var(--color-done-text);
+      }
+
+      .freshness-stale {
+        background: var(--color-attention-bg);
+        color: var(--color-attention-text);
+      }
+
+      .freshness-unavailable {
+        background: var(--color-danger-bg);
+        color: var(--color-danger-text);
+      }
+
+      .header-preview {
+        container-type: inline-size;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-panel);
+        overflow: visible;
+        background: var(--color-canvas);
+      }
+
+      .header-preview.is-narrow {
+        width: min(360px, 100%);
+      }
+
+      .preview-banner {
+        padding: var(--space-2);
+        background: var(--color-attention-bg);
+        color: var(--color-attention-text);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .preview-header {
+        position: relative;
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding: var(--space-2) var(--space-4);
+      }
+
+      .preview-brand {
+        min-height: var(--target-min);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-weight: 820;
+      }
+
+      .preview-brand .mark-box {
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-control);
+      }
+
+      .preview-nav {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+      }
+
+      .preview-nav a,
+      .current-section {
+        min-height: var(--target-min);
+        display: inline-flex;
+        align-items: center;
+        border-radius: var(--radius-control);
+        padding-inline: var(--space-3);
+        color: var(--color-muted);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .preview-nav a[aria-current="page"] {
+        background: var(--color-action-soft);
+        color: var(--color-action);
+      }
+
+      .current-section,
+      .more-trigger {
+        display: none;
+      }
+
+      .preview-menu {
+        position: absolute;
+        z-index: 10;
+        top: calc(100% - var(--space-1));
+        right: var(--space-3);
+        width: min(230px, calc(100% - 24px));
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-control);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-next);
+        padding: var(--space-2);
+      }
+
+      .preview-menu[hidden] {
+        display: none;
+      }
+
+      .preview-menu a {
+        min-height: var(--target-min);
+        display: flex;
+        align-items: center;
+        border-radius: 8px;
+        padding-inline: var(--space-3);
+        color: var(--color-ink);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .preview-menu a:hover,
+      .preview-menu a:focus {
+        background: var(--color-action-soft);
+        color: var(--color-action);
+      }
+
+      @container (max-width: 560px) {
+        .preview-brand > span:last-child,
+        .preview-nav {
+          display: none;
+        }
+
+        .header-actions,
+        .current-section,
+        .more-trigger {
+          display: flex;
+          align-items: center;
+        }
+      }
+
+      .role-button[aria-pressed="true"] {
+        border-color: var(--color-action);
+        background: var(--color-action-soft);
+        color: var(--color-action);
+      }
+
+      .role-copy {
+        margin: var(--space-3) 0 0;
+        color: var(--color-muted);
+      }
+
+      .occurrence-card {
+        position: relative;
+        border: 1px solid var(--color-border);
+        border-top: 4px solid var(--color-action);
+        border-radius: var(--radius-panel);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-rest);
+        padding: clamp(var(--space-4), 4vw, var(--space-6));
+      }
+
+      .occurrence-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+      }
+
+      .occurrence-card h3 {
+        margin-top: var(--space-3);
+        font-size: clamp(1.45rem, 6vw, 2rem);
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+      }
+
+      .attention-callout,
+      .info-callout,
+      .undo-notice,
+      .error-summary,
+      .remove-confirmation {
+        display: flex;
+        gap: var(--space-3);
+        border-radius: var(--radius-panel);
+        padding: var(--space-3) var(--space-4);
+      }
+
+      .attention-callout {
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-top: var(--space-4);
+        background: var(--color-attention-bg);
+        color: var(--color-attention-text);
+      }
+
+      .attention-callout p,
+      .info-callout p,
+      .undo-notice p,
+      .error-summary p,
+      .remove-confirmation p {
+        margin: 0;
+      }
+
+      .info-callout,
+      .undo-notice {
+        background: var(--color-action-soft);
+        color: var(--color-action);
+      }
+
+      .error-summary,
+      .remove-confirmation {
+        background: var(--color-danger-bg);
+        color: var(--color-danger-text);
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-3);
+        margin: var(--space-5) 0 0;
+      }
+
+      .facts div {
+        min-width: 0;
+      }
+
+      .facts dt {
+        color: var(--color-muted);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .facts dd {
+        margin: var(--space-1) 0 0;
+        font-weight: 700;
+      }
+
+      .subsection-title {
+        margin: var(--space-5) 0 var(--space-2);
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .packing-list {
+        display: grid;
+        gap: var(--space-2);
+      }
+
+      .packing-row {
+        position: relative;
+        min-height: var(--target-min);
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-control);
+        padding: var(--space-2) var(--space-3);
+        cursor: pointer;
+      }
+
+      .packing-row:hover {
+        border-color: var(--color-action);
+        background: var(--color-action-soft);
+      }
+
+      .packing-row input {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 auto;
+        accent-color: var(--color-action);
+      }
+
+      .packing-row span {
+        font-weight: 700;
+      }
+
+      .packing-row:has(input:checked) span {
+        color: var(--color-muted);
+        text-decoration: line-through;
+      }
+
+      .packing-row.is-pending::after {
+        content: "Pending";
+        margin-left: auto;
+        color: var(--color-muted);
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      .handoff-row {
+        display: flex;
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+        border-top: 1px solid var(--color-border);
+        padding-top: var(--space-4);
+      }
+
+      .handoff-row strong {
+        flex: 0 0 auto;
+      }
+
+      .authority-panel {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-panel);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-rest);
+        padding: var(--space-5);
+      }
+
+      .authority-panel.source {
+        background: var(--color-recessed);
+      }
+
+      .authority-panel h3 {
+        margin-top: var(--space-1);
+      }
+
+      .detail-copy {
+        margin: var(--space-3) 0 0;
+      }
+
+      .source-list {
+        display: grid;
+        gap: var(--space-3);
+        margin: var(--space-4) 0;
+      }
+
+      .source-list div {
+        display: grid;
+        gap: 2px;
+      }
+
+      .source-list dt {
+        color: var(--color-muted);
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .source-list dd {
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .remove-confirmation {
+        display: grid;
+        margin-top: var(--space-3);
+      }
+
+      .remove-confirmation[hidden],
+      .undo-notice[hidden],
+      .error-summary[hidden] {
+        display: none;
+      }
+
+      .proposal-form {
+        display: grid;
+        gap: var(--space-4);
+      }
+
+      .field-group {
+        display: grid;
+        gap: var(--space-2);
+      }
+
+      .field-group label {
+        font-weight: 800;
+      }
+
+      .field-group textarea {
+        width: 100%;
+        min-height: 120px;
+        resize: vertical;
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-control);
+        background: var(--color-surface);
+        padding: var(--space-3);
+        color: var(--color-ink);
+      }
+
+      .field-help,
+      .field-error {
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 0.84rem;
+      }
+
+      .field-error {
+        color: var(--color-danger-text);
+        font-weight: 700;
+      }
+
+      .proposal-preview {
+        border: 1px solid var(--color-border);
+        border-left: 4px solid var(--color-action);
+        border-radius: var(--radius-panel);
+        background: var(--color-surface);
+        padding: var(--space-4);
+      }
+
+      .proposal-preview p {
+        margin: var(--space-1) 0 0;
+      }
+
+      .proposal-preview output {
+        font-weight: 750;
+      }
+
+      .disclosure {
+        border-top: 1px solid var(--color-border);
+      }
+
+      .disclosure summary {
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .chevron {
+        transition: transform var(--motion-fast) ease;
+      }
+
+      .disclosure[open] .chevron {
+        transform: rotate(180deg);
+      }
+
+      .gesture-grid {
+        display: grid;
+        gap: var(--space-3);
+      }
+
+      .policy-card {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-panel);
+        background: var(--color-surface);
+        padding: var(--space-4);
+      }
+
+      .policy-card h3 {
+        margin-bottom: var(--space-3);
+      }
+
+      .policy-card ul,
+      .check-list,
+      .anti-list {
+        display: grid;
+        gap: var(--space-2);
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      .policy-card.defer {
+        border-top: 4px solid var(--color-attention-text);
+      }
+
+      .policy-card.never {
+        border-top: 4px solid var(--color-danger-text);
+      }
+
+      .policy-card.now {
+        border-top: 4px solid var(--color-action);
+      }
+
+      .component-index {
+        display: grid;
+        gap: var(--space-2);
+      }
+
+      .component-index a {
+        min-height: var(--target-min);
+        display: flex;
+        align-items: center;
+      }
+
+      .component-index code {
+        font-weight: 800;
+      }
+
+      .footer-note {
+        margin-top: var(--space-7);
+        border-top: 1px solid var(--color-border);
+        padding-top: var(--space-5);
+        color: var(--color-muted);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      @media (min-width: 760px) {
+        .two-up {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .three-up {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .type-row,
+        .token-row {
+          grid-template-columns: 150px minmax(0, 1fr);
+        }
+
+        .gesture-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1000px) {
+        .guide-layout {
+          grid-template-columns: 220px minmax(0, 1fr);
+          align-items: start;
+        }
+
+        .contents {
+          position: sticky;
+          top: var(--space-4);
+        }
+
+        .contents details {
+          border: 0;
+          background: transparent;
+          padding: 0;
+        }
+
+        .contents summary {
+          display: none;
+        }
+
+        .contents nav {
+          margin-top: 0;
+        }
+
+        .contents details:not([open]) nav {
+          display: grid;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .guide-banner {
+          gap: var(--space-1);
+          font-size: 0.68rem;
+          letter-spacing: 0.04em;
+        }
+
+        .guide-shell {
+          width: min(calc(100% - 24px), var(--content-wide));
+          padding-top: var(--space-5);
+        }
+
+        .guide-content {
+          gap: var(--space-7);
+        }
+
+        .facts {
+          grid-template-columns: 1fr;
+        }
+
+        .layout-rule {
+          grid-template-columns: 1fr;
+          gap: var(--space-1);
+        }
+
+        .button-row .button,
+        .inline-actions .button,
+        .confirmation-actions .button {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to component library</a>
+    <div class="guide-banner" role="note">
+      <strong>Review artifact</strong><span class="guide-banner-context">Synthetic example data</span>
+    </div>
+
+    <div class="guide-shell">
+      <header class="guide-header">
+        <div class="guide-mark"><span class="mark-box" aria-hidden="true">M</span> Minder</div>
+        <div>
+          <p class="eyebrow">Style guide · Component library · Interaction contract</p>
+          <h1>A bright family utility for the day in motion</h1>
+          <p class="lede">
+            This guide defines the visual and interaction system for turning a shared family calendar into a day a caregiver can carry out safely.
+          </p>
+        </div>
+        <div class="review-summary">
+          <strong>Controlling rule</strong>
+          <p>Source calendar facts remain read-only. Packing, handoff, completion, and caregiver instructions are separate details saved in Minder.</p>
+        </div>
+      </header>
+
+      <div class="guide-layout">
+        <aside class="contents" aria-label="Style guide contents">
+          <details open>
+            <summary>Contents</summary>
+            <nav>
+              <a href="#principles">Principles</a>
+              <a href="#foundations">Foundations</a>
+              <a href="#layout">Layout</a>
+              <a href="#navigation">Navigation</a>
+              <a href="#primitives">Primitives</a>
+              <a href="#occurrence">Activity card</a>
+              <a href="#packing">Packing</a>
+              <a href="#authority">Authority panels</a>
+              <a href="#proposal">Proposal review</a>
+              <a href="#interactions">Touch and gestures</a>
+              <a href="#apple-hig">Apple HIG</a>
+              <a href="#accessibility">Accessibility</a>
+            </nav>
+          </details>
+        </aside>
+
+        <main id="main-content" class="guide-content">
+          <section class="guide-section" id="principles">
+            <div class="section-heading">
+              <p class="eyebrow">01 · Principles</p>
+              <h2>Personal enough to feel like family. Clear enough to run the day.</h2>
+              <p>The reference brings brighter identity, a clear Today anchor, crisp schedule cards, and a more welcoming sense of momentum.</p>
+            </div>
+            <div class="three-up">
+              <article class="policy-card now">
+                <h3>Day first</h3>
+                <p>Today opens on what is happening, what comes next, and what is missing. It is not a month-calendar home.</p>
+              </article>
+              <article class="policy-card now">
+                <h3>Authority stays visible</h3>
+                <p>Source calendar facts and Minder details remain separate in data, copy, and layout.</p>
+              </article>
+              <article class="policy-card now">
+                <h3>Actions are explicit</h3>
+                <p>Every mutation uses a visible control, clear scope, review when needed, and Undo when reversible.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="guide-section" id="foundations">
+            <div class="section-heading">
+              <p class="eyebrow">02 · Foundations</p>
+              <h2>Cool space carries the schedule. Navy anchors action. People bring the color.</h2>
+              <p>Person colors identify people only. Status colors always include a symbol and a word. The gradient belongs only to the brand mark.</p>
+            </div>
+
+            <div class="component-grid">
+              <div class="demo">
+                <div class="demo-heading"><h3>Color roles</h3><span class="spec-label">Canonical</span></div>
+                <div class="demo-body swatch-grid">
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#f6f7fb"></div><div class="swatch-copy"><strong>Canvas</strong><code>#F6F7FB</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#ffffff"></div><div class="swatch-copy"><strong>Surface</strong><code>#FFFFFF</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#101a35"></div><div class="swatch-copy"><strong>Ink and action</strong><code>#101A35</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#6d28d9"></div><div class="swatch-copy"><strong>Focus and brand</strong><code>#6D28D9</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#fff3c4"></div><div class="swatch-copy"><strong>Attention</strong><code>#FFF3C4</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#e8f7f1"></div><div class="swatch-copy"><strong>Ready</strong><code>#E8F7F1</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#ffeff8"></div><div class="swatch-copy"><strong>Person A</strong><code>#FFEFF8</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#fff3c4"></div><div class="swatch-copy"><strong>Person B</strong><code>#FFF3C4</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#e7f2ff"></div><div class="swatch-copy"><strong>Person C</strong><code>#E7F2FF</code></div></div>
+                  <div class="swatch"><div class="swatch-color" style="--swatch:#ffecee"></div><div class="swatch-copy"><strong>Danger</strong><code>#FFECEE</code></div></div>
+                </div>
+              </div>
+
+              <div class="two-up">
+                <div class="demo">
+                  <div class="demo-heading"><h3>Typography</h3><span class="spec-label">Native system</span></div>
+                  <div class="type-list">
+                    <div class="type-row"><span class="type-name">Page</span><span class="type-page">Today</span></div>
+                    <div class="type-row"><span class="type-name">Card</span><span class="type-card">Soccer practice</span></div>
+                    <div class="type-row"><span class="type-name">Section</span><span class="type-section">Things to bring</span></div>
+                    <div class="type-row"><span class="type-name">Body</span><span class="type-body">Use the west entrance beside field 2.</span></div>
+                    <div class="type-row"><span class="type-name">Metadata</span><span class="type-meta">Read-only source</span></div>
+                  </div>
+                </div>
+
+                <div class="demo">
+                  <div class="demo-heading"><h3>Spacing</h3><span class="spec-label">4–48px</span></div>
+                  <div class="token-list">
+                    <div class="token-row"><span class="token-name">4px</span><span class="space-sample" style="--sample-width:4px"></span></div>
+                    <div class="token-row"><span class="token-name">8px</span><span class="space-sample" style="--sample-width:8px"></span></div>
+                    <div class="token-row"><span class="token-name">12px</span><span class="space-sample" style="--sample-width:12px"></span></div>
+                    <div class="token-row"><span class="token-name">16px</span><span class="space-sample" style="--sample-width:16px"></span></div>
+                    <div class="token-row"><span class="token-name">24px</span><span class="space-sample" style="--sample-width:24px"></span></div>
+                    <div class="token-row"><span class="token-name">32px</span><span class="space-sample" style="--sample-width:32px"></span></div>
+                    <div class="token-row"><span class="token-name">48px</span><span class="space-sample" style="--sample-width:48px"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="guide-section" id="layout">
+            <div class="section-heading">
+              <p class="eyebrow">03 · Layout</p>
+              <h2>Desktop widens the same day. It does not invent another product.</h2>
+              <p>Today remains chronological through tablet widths. Equal detail panels may split earlier because neither becomes a cramped supporting rail.</p>
+            </div>
+            <div class="demo">
+              <div class="demo-heading"><h3>Responsive rules</h3><span class="spec-label">Measured breakpoints</span></div>
+              <div class="demo-body layout-rules">
+                <div class="layout-rule"><strong>Below 760px</strong><p>One column. Facts stack. Action buttons use the available width.</p></div>
+                <div class="layout-rule"><strong>760–959px</strong><p>Activity detail and feedback may use two equal columns. Today stays one column.</p></div>
+                <div class="layout-rule"><strong>960px and wider</strong><p>Today may use one dominant next-activity column plus one supporting column.</p></div>
+                <div class="layout-rule"><strong>400% zoom</strong><p>No page-level horizontal overflow. The header shows the current section plus an accessible More menu.</p></div>
+              </div>
+            </div>
+
+            <div class="demo" style="margin-top:var(--space-4)">
+              <div class="demo-heading"><h3>Day rail</h3><span class="spec-label">Signature element</span></div>
+              <div class="day-rail-shell" aria-label="Example week navigation">
+                <button class="button button-secondary day-arrow" type="button" aria-label="Previous day" data-day-direction="-1">‹</button>
+                <div class="day-rail">
+                  <button class="day-card" type="button"><small>Tue</small><strong>18</strong></button>
+                  <button class="day-card" type="button"><small>Wed</small><strong>19</strong></button>
+                  <button class="day-card" type="button" aria-current="date"><small>Today</small><strong>20</strong></button>
+                  <button class="day-card" type="button"><small>Fri</small><strong>21</strong></button>
+                  <button class="day-card" type="button"><small>Sat</small><strong>22</strong></button>
+                </div>
+                <button class="button button-secondary day-arrow" type="button" aria-label="Next day" data-day-direction="1">›</button>
+              </div>
+              <div class="demo-body"><p>The active day uses the navy anchor. The rail may scroll, but visible Previous and Next controls preserve a non-gesture path.</p></div>
+            </div>
+          </section>
+
+          <section class="guide-section" id="navigation">
+            <div class="section-heading">
+              <p class="eyebrow">04 · Navigation</p>
+              <h2>One shared day, shaped for each role.</h2>
+              <p>Switch roles to inspect the permitted navigation. Constrain the preview to review the intended overflow behavior.</p>
+            </div>
+            <div class="component-grid">
+              <div class="role-controls" aria-label="Preview role">
+                <button class="button button-secondary role-button" type="button" data-role="caregiver" aria-pressed="true">Caregiver</button>
+                <button class="button button-secondary role-button" type="button" data-role="parent" aria-pressed="false">Parent planner</button>
+                <button class="button button-secondary role-button" type="button" data-role="child" aria-pressed="false">Older child</button>
+                <button class="button button-quiet" id="width-toggle" type="button" aria-pressed="false">Constrain preview</button>
+              </div>
+              <p class="role-copy" id="role-copy">Caregiver sees Today, Add to Minder, and Routines.</p>
+
+              <div class="header-preview" id="header-preview">
+                <div class="preview-banner">Proposed · Synthetic demo data</div>
+                <header class="preview-header">
+                  <div class="preview-brand"><span class="mark-box" aria-hidden="true">M</span><span>Minder</span></div>
+                  <nav class="preview-nav" id="preview-nav" aria-label="Role preview"></nav>
+                  <div class="header-actions">
+                    <span class="current-section">Today</span>
+                    <button class="button button-secondary more-trigger" id="nav-more" type="button" aria-haspopup="menu" aria-expanded="false">More</button>
+                  </div>
+                  <div class="preview-menu" id="preview-menu" role="menu" hidden></div>
+                </header>
+              </div>
+            </div>
+          </section>
+
+          <section class="guide-section" id="primitives">
+            <div class="section-heading">
+              <p class="eyebrow">05 · Primitives</p>
+              <h2>One primary action. Every state names itself.</h2>
+              <p>Buttons remain at least 44px tall. Person identity and activity state use separate visual axes.</p>
+            </div>
+
+            <div class="component-grid">
+              <div class="demo">
+                <div class="demo-heading"><h3>Button states</h3><span class="spec-label">Tap · keyboard · pressed</span></div>
+                <div class="demo-body component-grid">
+                  <div class="button-row">
+                    <div class="state-sample"><button class="button button-primary" type="button">Save local detail</button><small>Primary</small></div>
+                    <div class="state-sample"><button class="button button-secondary" type="button">Open in Maps</button><small>Secondary</small></div>
+                    <div class="state-sample"><button class="button button-danger" type="button">Remove local detail</button><small>Destructive confirmation</small></div>
+                    <div class="state-sample"><button class="button button-quiet" type="button">Cancel</button><small>Quiet</small></div>
+                  </div>
+                  <div class="button-row">
+                    <div class="state-sample"><button class="button button-primary is-pressed" type="button">Save local detail</button><small>Pressed</small></div>
+                    <div class="state-sample"><button class="button button-secondary focus-sample" type="button">Open in Maps</button><small>Focus visible</small></div>
+                    <div class="state-sample"><button class="button button-primary" type="button" disabled>Save local detail</button><small>Disabled</small></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo">
+                <div class="demo-heading"><h3>Identity, status, and freshness</h3><span class="spec-label">Icon + word</span></div>
+                <div class="demo-body component-grid">
+                  <div class="badge-row"><span class="badge person-a">Child A</span><span class="badge person-b">Child B</span><span class="badge person-c">Child C</span></div>
+                  <div class="badge-row"><span class="badge status-attention">Needs a detail</span><span class="badge status-ready">Ready</span><span class="badge status-info">Happening now</span><span class="badge status-done">Done</span></div>
+                  <div class="badge-row"><span class="badge freshness" title="The source calendar was checked recently.">Fresh</span><span class="badge freshness-stale" title="The source may have changed since the last successful refresh.">Stale</span><span class="badge freshness-unavailable" title="The source calendar is not currently available.">Unavailable</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="guide-section" id="occurrence">
+            <div class="section-heading">
+              <p class="eyebrow">06 · Activity occurrence card</p>
+              <h2>The card answers what, when, where, who, and what is still missing.</h2>
+              <p>The action-needed callout stays adjacent to its repair action. Source facts follow without taking control of the card.</p>
+            </div>
+
+            <article class="occurrence-card" aria-labelledby="soccer-title">
+              <div class="occurrence-top"><span class="badge person-a">Child A</span><span class="badge status-attention">Needs a detail</span></div>
+              <h3 id="soccer-title">Soccer practice</h3>
+              <div class="attention-callout">
+                <div><strong>Arrival detail is missing</strong><p>Which entrance and pickup spot should the caregiver use?</p></div>
+                <button class="button button-primary" type="button">Add arrival detail</button>
+              </div>
+              <dl class="facts">
+                <div><dt>Leave by</dt><dd>4:05 PM</dd></div>
+                <div><dt>Time</dt><dd>4:30–5:45 PM</dd></div>
+                <div><dt>Place</dt><dd>North Field, 100 Demo Way</dd></div>
+              </dl>
+              <h4 class="subsection-title">Things to bring</h4>
+              <div class="packing-list" data-packing-list>
+                <label class="packing-row"><input type="checkbox" data-item="Cleats" /><span>Cleats</span></label>
+                <label class="packing-row"><input type="checkbox" data-item="Water bottle" /><span>Water bottle</span></label>
+                <label class="packing-row is-pending"><input type="checkbox" data-item="Blue jersey" /><span>Blue jersey</span></label>
+              </div>
+              <div class="handoff-row"><strong>Handoff</strong><span>Parent pickup at the west gate after practice.</span></div>
+              <div class="inline-actions" style="margin-top:var(--space-4)">
+                <button class="button button-secondary" type="button">More</button>
+                <button class="button button-secondary" type="button" aria-label="Open North Field, 100 Demo Way in Google Maps (new tab)">Open in Maps</button>
+              </div>
+            </article>
+          </section>
+
+          <section class="guide-section" id="packing">
+            <div class="section-heading">
+              <p class="eyebrow">07 · Packing and Undo</p>
+              <h2>The whole row is the target. Completion remains reversible.</h2>
+              <p>Toggle a packing item above. The live notice names the exact item and offers Undo.</p>
+            </div>
+            <div class="undo-notice" id="packing-undo" role="status" aria-live="polite" hidden>
+              <p id="packing-status"></p>
+              <button class="button button-quiet" id="packing-undo-button" type="button">Undo</button>
+            </div>
+          </section>
+
+          <section class="guide-section" id="authority">
+            <div class="section-heading">
+              <p class="eyebrow">08 · Authority panels</p>
+              <h2>Minder details and source facts never blur together.</h2>
+              <p>Only the local panel can expose edit or remove controls. Source actions hand off to the owning calendar or map app.</p>
+            </div>
+
+            <div class="two-up">
+              <section class="authority-panel" aria-labelledby="local-title">
+                <p class="spec-label">For the caregiver</p>
+                <h3 id="local-title">Saved in Minder</h3>
+                <p class="detail-copy" id="local-detail-copy">Use the west entrance. Pickup is beside field 2.</p>
+                <div class="inline-actions" style="margin-top:var(--space-4)">
+                  <button class="button button-primary" type="button">Edit local detail</button>
+                  <button class="button button-secondary" id="remove-trigger" type="button">Remove local detail</button>
+                </div>
+                <div class="remove-confirmation" id="remove-confirmation" tabindex="-1" aria-labelledby="remove-title" hidden>
+                  <strong id="remove-title">Remove this local detail?</strong>
+                  <p>This removes the caregiver note from this browser. The family calendar stays unchanged.</p>
+                  <div class="confirmation-actions">
+                    <button class="button button-danger" id="remove-confirm" type="button">Remove local detail</button>
+                    <button class="button button-secondary" id="remove-cancel" type="button">Keep local detail</button>
+                  </div>
+                </div>
+                <div class="undo-notice" id="remove-undo" role="status" aria-live="polite" hidden>
+                  <p>Local detail removed. Family calendar unchanged.</p>
+                  <button class="button button-quiet" id="remove-undo-button" type="button">Undo</button>
+                </div>
+              </section>
+
+              <section class="authority-panel source" aria-labelledby="source-title">
+                <p class="spec-label">Read-only source</p>
+                <h3 id="source-title">Family calendar facts</h3>
+                <div class="badge-row" style="margin-top:var(--space-3)"><span class="badge freshness">Fresh</span></div>
+                <dl class="source-list">
+                  <div><dt>Time</dt><dd>4:30–5:45 PM</dd></div>
+                  <div><dt>Place</dt><dd>North Field, 100 Demo Way, Chicago</dd></div>
+                  <div><dt>Calendar</dt><dd>Synthetic family calendar</dd></div>
+                </dl>
+                <a class="button button-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=North%20Field%2C%20100%20Demo%20Way" target="_blank" rel="noreferrer" aria-label="Open North Field, 100 Demo Way, Chicago in Google Maps (new tab)">Open in Maps</a>
+              </section>
+            </div>
+          </section>
+
+          <section class="guide-section" id="proposal">
+            <div class="section-heading">
+              <p class="eyebrow">09 · Proposal review</p>
+              <h2>The person sees the exact change before saving it.</h2>
+              <p>Typing and operating-system dictation use the same field. The prototype stores reviewed text, not audio.</p>
+            </div>
+
+            <div class="demo">
+              <div class="demo-heading"><h3>Arrival-detail proposal</h3><span class="spec-label">This activity today</span></div>
+              <div class="demo-body">
+                <form class="proposal-form" id="proposal-form" novalidate>
+                  <div class="error-summary" id="proposal-errors" role="alert" tabindex="-1" hidden><p><a href="#proposal-text">Add arrival instructions before saving.</a></p></div>
+                  <div class="field-group">
+                    <label for="proposal-text">Arrival instructions to save</label>
+                    <textarea id="proposal-text" aria-describedby="proposal-help proposal-field-error proposal-scope">Use the west entrance. Pickup is beside field 2.</textarea>
+                    <p class="field-help" id="proposal-help">Type or dictate into this one field. This exact text will be saved. No audio is recorded.</p>
+                    <p class="field-error" id="proposal-field-error" hidden>Add arrival instructions before saving.</p>
+                  </div>
+                  <div class="proposal-preview">
+                    <strong>Exact proposed value</strong>
+                    <p><output id="proposal-output" for="proposal-text">Use the west entrance. Pickup is beside field 2.</output></p>
+                  </div>
+                  <div class="info-callout" id="proposal-scope"><p><strong>Applies only to this activity today.</strong> This saves a detail in Minder. It does not change the family calendar.</p></div>
+                  <div class="inline-actions">
+                    <button class="button button-primary" type="submit">Save local detail</button>
+                    <button class="button button-secondary" id="proposal-clear" type="button">Clear</button>
+                    <button class="button button-quiet" type="button">Cancel</button>
+                  </div>
+                  <p class="sr-only" id="proposal-status" role="status" aria-live="polite"></p>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="guide-section" id="interactions">
+            <div class="section-heading">
+              <p class="eyebrow">10 · Touch and gesture policy</p>
+              <h2>Gestures speed up visible actions. They never hide them.</h2>
+              <p>The first product slice uses ordinary controls. Optional accelerators wait for direct use to show a real need.</p>
+            </div>
+            <div class="gesture-grid">
+              <article class="policy-card now"><h3>Use now</h3><ul><li>Tap to open, pack, save, complete, or get directions</li><li>Vertical scroll through the day</li><li>Keyboard dictation into normal fields</li><li>Visible Undo after reversible actions</li></ul></article>
+              <article class="policy-card defer"><h3>Defer</h3><ul><li>Swipe reveal for reversible completion</li><li>Drag handles for local packing order</li><li>Long press for the same visible More menu</li><li>Custom microphone only if keyboard dictation fails</li></ul></article>
+              <article class="policy-card never"><h3>Never</h3><ul><li>Swipe-delete a calendar-linked activity</li><li>Drag source activities into a new order</li><li>Intercept operating-system back gestures</li><li>Infer arrival or completion from time or location</li></ul></article>
+            </div>
+
+            <div class="demo" style="margin-top:var(--space-5)">
+              <div class="demo-heading"><h3>Completed disclosure</h3><span class="spec-label">Tap + keyboard</span></div>
+              <div class="demo-body">
+                <details class="disclosure">
+                  <summary><span>Completed today</span><span><span aria-hidden="true">1 activity</span> <span class="chevron" aria-hidden="true">⌄</span></span></summary>
+                  <p>Piano lesson · Done</p>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <section class="guide-section" id="apple-hig">
+            <div class="section-heading">
+              <p class="eyebrow">11 · Apple Human Interface Guidelines</p>
+              <h2>Native conventions carry the interaction. Family identity carries the personality.</h2>
+              <p>These are product-specific applications of Apple’s current guidance. They strengthen the visual direction without turning the web prototype into an imitation of iOS chrome.</p>
+            </div>
+
+            <div class="three-up">
+              <article class="policy-card now">
+                <h3>Purpose and simplicity</h3>
+                <p>Put the current or next activity, time, person, and unresolved detail first. Navigation frames the schedule instead of competing with it.</p>
+              </article>
+              <article class="policy-card now">
+                <h3>Agency and feedback</h3>
+                <p>Use explicit review, Cancel, Done, and Undo paths. Every save, completion, removal, and synchronization change responds immediately.</p>
+              </article>
+              <article class="policy-card now">
+                <h3>Responsibility</h3>
+                <p>Keep the calendar boundary visible. Ask for protected data only when a person invokes the feature that needs it, and explain the exact use.</p>
+              </article>
+              <article class="policy-card">
+                <h3>Familiarity</h3>
+                <p>Tap is primary. Use standard navigation, sheets, alerts, menus, and gestures. A gesture may accelerate a visible action but never replace it.</p>
+              </article>
+              <article class="policy-card">
+                <h3>Flexibility</h3>
+                <p>Support Dynamic Type, VoiceOver, Reduce Motion, Increase Contrast, keyboard input, and stacked layouts that preserve essential content.</p>
+              </article>
+              <article class="policy-card">
+                <h3>Craft and delight</h3>
+                <p>Use SF Symbols beside plain labels in native builds. Keep the bright person colors and gradient brand mark purposeful and restrained.</p>
+              </article>
+            </div>
+
+            <div class="demo" style="margin-top:var(--space-5)">
+              <div class="demo-heading"><h3>Native implementation rules</h3><span class="spec-label">Recommendation vs requirement</span></div>
+              <div class="demo-body layout-rules">
+                <div class="layout-rule"><strong>Type</strong><p>Use SF text styles and Dynamic Type. Apple recommends 17pt as the iOS default and 11pt as the minimum custom type size.</p></div>
+                <div class="layout-rule"><strong>Targets</strong><p>Apple documents a 44×44pt default iOS control size and a 28×28pt minimum. Minder keeps 44pt as its preferred operating target.</p></div>
+                <div class="layout-rule"><strong>Color</strong><p>Provide light, dark, and increased-contrast variants in native assets. Never use person color or status color without a name, word, or symbol.</p></div>
+                <div class="layout-rule"><strong>Permissions</strong><p>Calendar data and microphone access require system permission. Request access in context, not as an unexplained launch-time demand.</p></div>
+                <div class="layout-rule"><strong>Symbols</strong><p>Use SF Symbols in native controls, match their weight to nearby SF text, and check availability for the minimum operating-system target.</p></div>
+              </div>
+            </div>
+
+            <div class="demo" style="margin-top:var(--space-4)">
+              <div class="demo-heading"><h3>Verified Apple references</h3><span class="spec-label">Official · checked 2026-08-20</span></div>
+              <div class="demo-body component-index">
+                <a href="https://developer.apple.com/design/human-interface-guidelines/design-principles">Design principles</a>
+                <a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Accessibility</a>
+                <a href="https://developer.apple.com/design/human-interface-guidelines/typography">Typography</a>
+                <a href="https://developer.apple.com/design/human-interface-guidelines/color">Color</a>
+                <a href="https://developer.apple.com/design/human-interface-guidelines/layout">Layout</a>
+                <a href="https://developer.apple.com/design/human-interface-guidelines/gestures">Gestures</a>
+                <a href="https://developer.apple.com/design/human-interface-guidelines/privacy">Privacy</a>
+                <a href="https://developer.apple.com/design/human-interface-guidelines/sf-symbols">SF Symbols</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="guide-section" id="accessibility">
+            <div class="section-heading">
+              <p class="eyebrow">12 · Accessibility and implementation review</p>
+              <h2>Accessibility is part of the component contract.</h2>
+              <p>These requirements apply to web review surfaces and later native implementations through their platform equivalents.</p>
+            </div>
+            <div class="two-up">
+              <article class="policy-card now">
+                <h3>Required</h3>
+                <ul class="check-list">
+                  <li>44×44 CSS-pixel minimum targets</li>
+                  <li>Visible 3px focus ring with 3px offset</li>
+                  <li>Icon and word for every state</li>
+                  <li>320px reflow and no page overflow at 400% zoom</li>
+                  <li>Logical headings, labels, errors, live status, and focus return</li>
+                  <li>Visible control for every gesture accelerator</li>
+                </ul>
+              </article>
+              <article class="policy-card never">
+                <h3>Reject</h3>
+                <ul class="anti-list">
+                  <li>Emoji identity, color-only status, or full-card person colors</li>
+                  <li>Month calendar as the caregiver home</li>
+                  <li>Chat bubbles as the entry interface</li>
+                  <li>Gradient controls, tiny provenance, or hover-only information</li>
+                  <li>Continuous location or ambient audio capture</li>
+                  <li>Any visual implying the source calendar was edited</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="demo" style="margin-top:var(--space-5)">
+              <div class="demo-heading"><h3>Library inventory</h3><span class="spec-label">Small and domain-shaped</span></div>
+              <div class="demo-body component-index">
+                <span><code>ResponsiveHeader</code> — role navigation and constrained-width overflow</span>
+                <span><code>DayTimeline</code> — Right Now, Next, later, and completed occurrences</span>
+                <span><code>ActivityOccurrenceCard</code> — action, facts, packing, and handoff</span>
+                <span><code>SourceFactsPanel</code> + <code>LocalDetailsPanel</code> — authority boundary</span>
+                <span><code>PackingToggleRow</code> — semantic checked state and Undo event</span>
+                <span><code>ProposalReview</code> — exact change, uncertainty, scope, and approval</span>
+                <span><code>FreshnessBadge</code> — fresh, stale, unavailable, or unmatched source</span>
+                <span><code>UndoNotice</code> — announced recovery with focus return</span>
+                <span><code>MoreMenu</code> — visible equivalent for optional gesture shortcuts</span>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="footer-note">
+        Standalone review artifact. Every activity, child label, address, and calendar shown here is synthetic.
+      </footer>
+    </div>
+
+    <script>
+      const roleDefinitions = {
+        caregiver: {
+          label: "Caregiver",
+          copy: "Caregiver sees Today, Add to Minder, and Routines.",
+          current: "Today",
+          items: ["Today", "Add to Minder", "Routines"],
+        },
+        parent: {
+          label: "Parent planner",
+          copy: "Parent planner sees Today, Plan, Review, and Routines.",
+          current: "Today",
+          items: ["Today", "Plan", "Review", "Routines"],
+        },
+        child: {
+          label: "Older child",
+          copy: "Older child sees only My day and My prep.",
+          current: "My day",
+          items: ["My day", "My prep"],
+        },
+      };
+
+      const roleButtons = [...document.querySelectorAll("[data-role]")];
+      const previewNav = document.querySelector("#preview-nav");
+      const previewMenu = document.querySelector("#preview-menu");
+      const currentSection = document.querySelector(".current-section");
+      const roleCopy = document.querySelector("#role-copy");
+      const navMore = document.querySelector("#nav-more");
+      const headerPreview = document.querySelector("#header-preview");
+      const widthToggle = document.querySelector("#width-toggle");
+      let currentRole = "caregiver";
+
+      function closePreviewMenu({ returnFocus = false } = {}) {
+        previewMenu.hidden = true;
+        navMore.setAttribute("aria-expanded", "false");
+        if (returnFocus) navMore.focus();
+      }
+
+      function renderRole(role) {
+        currentRole = role;
+        const definition = roleDefinitions[role];
+        roleButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.role === role)));
+        roleCopy.textContent = definition.copy;
+        currentSection.textContent = definition.current;
+        previewNav.replaceChildren();
+        previewMenu.replaceChildren();
+
+        definition.items.forEach((item, index) => {
+          const link = document.createElement("a");
+          link.href = "#navigation";
+          link.textContent = item;
+          if (index === 0) link.setAttribute("aria-current", "page");
+          previewNav.append(link);
+
+          const menuLink = link.cloneNode(true);
+          menuLink.setAttribute("role", "menuitem");
+          menuLink.removeAttribute("aria-current");
+          menuLink.addEventListener("click", () => closePreviewMenu());
+          previewMenu.append(menuLink);
+        });
+        closePreviewMenu();
+      }
+
+      roleButtons.forEach((button) => button.addEventListener("click", () => renderRole(button.dataset.role)));
+
+      widthToggle.addEventListener("click", () => {
+        const narrow = headerPreview.classList.toggle("is-narrow");
+        widthToggle.setAttribute("aria-pressed", String(narrow));
+        widthToggle.textContent = narrow ? "Expand preview" : "Constrain preview";
+        closePreviewMenu();
+      });
+
+      navMore.addEventListener("click", () => {
+        const willOpen = previewMenu.hidden;
+        previewMenu.hidden = !willOpen;
+        navMore.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen) previewMenu.querySelector('[role="menuitem"]')?.focus();
+      });
+
+      previewMenu.addEventListener("keydown", (event) => {
+        const items = [...previewMenu.querySelectorAll('[role="menuitem"]')];
+        const index = items.indexOf(document.activeElement);
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closePreviewMenu({ returnFocus: true });
+        }
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          items[(index + 1) % items.length]?.focus();
+        }
+        if (event.key === "ArrowUp") {
+          event.preventDefault();
+          items[(index - 1 + items.length) % items.length]?.focus();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!previewMenu.hidden && !previewMenu.contains(event.target) && event.target !== navMore) closePreviewMenu();
+      });
+
+      renderRole(currentRole);
+
+      const dayRail = document.querySelector(".day-rail");
+      const currentDay = dayRail?.querySelector('[aria-current="date"]');
+      if (dayRail && currentDay) {
+        dayRail.scrollLeft = currentDay.offsetLeft - (dayRail.clientWidth - currentDay.clientWidth) / 2;
+      }
+      document.querySelectorAll("[data-day-direction]").forEach((button) => {
+        button.addEventListener("click", () => {
+          dayRail?.scrollBy({ left: Number(button.dataset.dayDirection) * 88, behavior: "smooth" });
+        });
+      });
+
+      const packingUndo = document.querySelector("#packing-undo");
+      const packingStatus = document.querySelector("#packing-status");
+      const packingUndoButton = document.querySelector("#packing-undo-button");
+      let lastPackingChange = null;
+
+      document.querySelectorAll("[data-packing-list] input").forEach((input) => {
+        input.addEventListener("change", () => {
+          lastPackingChange = { input, previous: !input.checked };
+          const action = input.checked ? "marked packed" : "marked not packed";
+          packingStatus.textContent = `${input.dataset.item} ${action}.`;
+          packingUndo.hidden = false;
+          packingUndoButton.hidden = false;
+        });
+      });
+
+      packingUndoButton.addEventListener("click", () => {
+        if (!lastPackingChange) return;
+        lastPackingChange.input.checked = lastPackingChange.previous;
+        packingStatus.textContent = `${lastPackingChange.input.dataset.item} restored.`;
+        lastPackingChange.input.focus();
+        lastPackingChange = null;
+        packingUndoButton.hidden = true;
+      });
+
+      const removeTrigger = document.querySelector("#remove-trigger");
+      const removeConfirmation = document.querySelector("#remove-confirmation");
+      const removeCancel = document.querySelector("#remove-cancel");
+      const removeConfirm = document.querySelector("#remove-confirm");
+      const removeUndo = document.querySelector("#remove-undo");
+      const removeUndoButton = document.querySelector("#remove-undo-button");
+      const localDetailCopy = document.querySelector("#local-detail-copy");
+      const savedLocalDetail = localDetailCopy.textContent;
+
+      removeTrigger.addEventListener("click", () => {
+        removeConfirmation.hidden = false;
+        removeConfirmation.focus();
+      });
+
+      removeCancel.addEventListener("click", () => {
+        removeConfirmation.hidden = true;
+        removeTrigger.focus();
+      });
+
+      removeConfirm.addEventListener("click", () => {
+        removeConfirmation.hidden = true;
+        localDetailCopy.textContent = "No arrival instructions yet.";
+        removeUndo.hidden = false;
+        removeUndoButton.focus();
+      });
+
+      removeUndoButton.addEventListener("click", () => {
+        localDetailCopy.textContent = savedLocalDetail;
+        removeUndo.hidden = true;
+        removeTrigger.focus();
+      });
+
+      const proposalForm = document.querySelector("#proposal-form");
+      const proposalText = document.querySelector("#proposal-text");
+      const proposalOutput = document.querySelector("#proposal-output");
+      const proposalErrors = document.querySelector("#proposal-errors");
+      const proposalFieldError = document.querySelector("#proposal-field-error");
+      const proposalStatus = document.querySelector("#proposal-status");
+      const proposalClear = document.querySelector("#proposal-clear");
+
+      proposalText.addEventListener("input", () => {
+        proposalOutput.textContent = proposalText.value || "Nothing entered yet.";
+        proposalText.removeAttribute("aria-invalid");
+        proposalErrors.hidden = true;
+        proposalFieldError.hidden = true;
+      });
+
+      proposalForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!proposalText.value.trim()) {
+          proposalText.setAttribute("aria-invalid", "true");
+          proposalErrors.hidden = false;
+          proposalFieldError.hidden = false;
+          proposalErrors.focus();
+          return;
+        }
+        proposalStatus.textContent = "Local detail saved. Family calendar unchanged.";
+        proposalOutput.textContent = proposalText.value.trim();
+      });
+
+      proposalClear.addEventListener("click", () => {
+        proposalText.value = "";
+        proposalText.dispatchEvent(new Event("input"));
+        proposalText.focus();
+      });
+    </script>
+  </body>
+</html>

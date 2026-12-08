@@ -1,0 +1,49 @@
+---
+import { launchStatus } from '@/content/site';
+
+const { path = '/' } = Astro.props;
+const links = [
+  { href: '/features/', label: 'Features' },
+  { href: '/demo/', label: 'Demo' },
+  { href: '/walkthroughs/', label: 'Walkthroughs' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/support/', label: 'Support' },
+];
+---
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Minder home">
+    <img src="/minder-app-icon.png" alt="" width="40" height="40" />
+    <span>M<span class="bell-i"><svg viewBox="0 0 100 112" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 84C12 76 9 58 9 44C9 20 27 9 50 9C73 9 91 20 91 44C91 58 88 76 100 84Z" /><circle fill="currentColor" cx="50" cy="7" r="9.5" /><circle fill="currentColor" cx="50" cy="96" r="15" /></svg><span class="i">i</span></span>nder</span>
+  </a>
+  <nav class="desktop-navigation" aria-label="Primary navigation">
+    {links.map((link) => (
+      <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a>
+    ))}
+  </nav>
+  <details class="mobile-navigation">
+    <summary>
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+        <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      Menu
+    </summary>
+    <nav aria-label="Mobile navigation">
+      {links.map((link) => <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a>)}
+      <a href="/app-store/" aria-current={path === '/app-store/' ? 'page' : undefined}>App Store</a>
+    </nav>
+  </details>
+  <a class="release-link" href={launchStatus.appStoreUrl}>Download</a>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-navigation');
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+  });
+</script>

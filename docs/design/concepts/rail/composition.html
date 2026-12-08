@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Minder — Rail compositions</title>
+<style>
+/* ---------------------------------------------------------------
+   RAIL — the day is one continuous time rail anchored at now.
+   No card is the unit of hierarchy; position in time is.
+   Rendered appearance: LIGHT. Dark palette documented in CONCEPT.md.
+   All screens 393x852 CSS px, stacked. Clip at y = n*852.
+   --------------------------------------------------------------- */
+:root{
+  --lt:34px; --lt-lh:41px; --t1:28px; --t1-lh:34px; --t2:22px; --t2-lh:28px;
+  --t3:20px; --t3-lh:25px; --hl:17px; --hl-lh:22px; --bd:17px; --bd-lh:22px;
+  --co:16px; --co-lh:21px; --sh:15px; --sh-lh:20px; --fn:13px; --fn-lh:18px;
+  --c1:12px; --c1-lh:16px; --c2:11px; --c2-lh:13px;
+
+  /* palette — light */
+  --canvas:#FBFAF8;
+  --surface:#FFFFFF;
+  --ink:#1A1A1F;
+  --ink-2:#56545E;
+  --ink-3:#8A8892;
+  --rail:#DDDAD4;
+  --rule:#EBE8E2;
+  --now:#C1443A;
+  --accent:#2E5FA6;
+  --attention:#9A5B00;
+  --attention-bg:#FDF6EA;
+  --positive:#3E7A55;
+}
+.ax5{
+  --lt:60px; --lt-lh:70px; --t1:58px; --t1-lh:68px; --t2:56px; --t2-lh:66px;
+  --t3:55px; --t3-lh:65px; --hl:53px; --hl-lh:62px; --bd:53px; --bd-lh:62px;
+  --co:51px; --co-lh:60px; --sh:49px; --sh-lh:58px; --fn:44px; --fn-lh:52px;
+  --c1:43px; --c1-lh:51px; --c2:40px; --c2-lh:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+.screen{position:relative;width:393px;height:852px;overflow:hidden;
+  background:var(--canvas);color:var(--ink);font-size:var(--bd);line-height:var(--bd-lh);
+  -webkit-font-smoothing:antialiased}
+.sb{height:54px;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 26px 8px;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.2px}
+.sb .r{display:flex;gap:5px;align-items:center;opacity:.85}
+.sb svg{display:block}
+.head{display:flex;align-items:center;justify-content:space-between;padding:4px 18px 6px;min-height:44px}
+.head h1{margin:0;font-size:var(--t3);line-height:var(--t3-lh);font-weight:600;letter-spacing:-.3px}
+.head .tools{display:flex;gap:2px}
+.head button{all:unset;width:44px;height:44px;display:grid;place-items:center;color:var(--ink-2)}
+/* the rail */
+.track{position:relative;padding:0 18px}
+.track:before{content:"";position:absolute;left:79px;top:0;bottom:0;width:1px;background:var(--rail)}
+.collapsed{display:flex;align-items:center;gap:8px;padding:8px 0 10px;min-height:44px;
+  font-size:var(--fn);line-height:var(--fn-lh);color:var(--ink-3)}
+.collapsed .g{width:61px;flex:none;text-align:right;padding-right:0}
+.collapsed .c{display:flex;align-items:center;gap:7px;margin-left:19px}
+/* now line */
+.nowline{position:relative;display:flex;align-items:center;height:24px;margin:2px 0}
+.nowline .g{width:61px;flex:none;text-align:right;font-size:var(--c1);line-height:var(--c1-lh);
+   font-weight:700;color:var(--now);font-variant-numeric:tabular-nums}
+.nowline .l{flex:1;height:1px;background:var(--now);margin-left:19px;position:relative}
+.nowline .l:before{content:"";position:absolute;left:-4px;top:-3.5px;width:8px;height:8px;
+   border-radius:50%;background:var(--now)}
+.nowline .w{margin-left:8px;font-size:var(--c2);line-height:var(--c2-lh);font-weight:700;
+   letter-spacing:.12em;text-transform:uppercase;color:var(--now)}
+/* an item hung off the rail */
+.it{position:relative;display:flex;gap:0;padding:9px 0}
+.it .g{width:61px;flex:none;text-align:right;font-size:var(--fn);line-height:var(--fn-lh);
+   color:var(--ink-3);font-variant-numeric:tabular-nums;padding-top:2px}
+.it .mk{width:19px;flex:none;display:flex;justify-content:center;padding-top:6px}
+.it .mk i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--rail);
+   background:var(--canvas);display:block}
+.it.imported .mk i{border-color:#8FA9CE;background:#8FA9CE}
+.it.owned .mk i{border-color:var(--ink-3);background:var(--canvas)}
+.it.trip .mk i{border:0;background:none;color:var(--ink-3);width:13px;height:13px;margin-top:-2px}
+.it .c{flex:1;min-width:0;padding-left:11px;display:flex;gap:10px;align-items:flex-start}
+.it .txt{flex:1;min-width:0}
+.it .t{font-size:var(--sh);line-height:var(--sh-lh);font-weight:500}
+.it .m{font-size:var(--c1);line-height:var(--c1-lh);color:var(--ink-3);margin-top:2px;
+   display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.box{width:24px;height:24px;flex:none;border:1.5px solid var(--ink-3);border-radius:50%;margin-top:0}
+.box.on{border-color:var(--positive);background:var(--positive);display:grid;place-items:center;color:#fff}
+.done .t{text-decoration:line-through;color:var(--ink-3)}
+/* the strongest element: the item the now line points at */
+.it.lead{padding:12px 0 14px}
+.it.lead .t{font-size:var(--t3);line-height:var(--t3-lh);font-weight:600;letter-spacing:-.3px}
+.it.lead .m{font-size:var(--fn);line-height:var(--fn-lh);color:var(--ink-2);margin-top:5px;display:block}
+.it.lead .mk i{width:13px;height:13px;border-width:3px;border-color:var(--ink);background:var(--canvas)}
+.it.lead.imported .mk i{border-color:#4E77AE;background:var(--canvas)}
+.acts{display:flex;gap:8px;margin-top:11px}
+.btn{min-height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:var(--sh);line-height:var(--sh-lh);font-weight:600;padding:0 16px;white-space:nowrap}
+.btn.p{background:var(--accent);color:#fff}
+.btn.s{border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+/* notice */
+.notice{margin:6px 18px 12px;background:var(--attention-bg);border-radius:14px;padding:14px 16px;
+  border:1px solid #F0E2C8}
+.notice .h{display:flex;align-items:center;gap:9px;font-size:var(--co);line-height:var(--co-lh);
+  font-weight:600;color:var(--attention)}
+.notice .b{margin-top:5px;font-size:var(--fn);line-height:var(--fn-lh);color:var(--ink-2)}
+.notice a{margin-top:8px;color:var(--attention);font-weight:600;font-size:var(--sh);
+  line-height:var(--sh-lh);text-decoration:none;min-height:44px;display:flex;align-items:center;gap:5px}
+.hidden-note{padding:10px 0 0;margin-left:80px;font-size:var(--c1);line-height:var(--c1-lh);
+  color:var(--ink-3);display:flex;gap:7px;align-items:center}
+/* empty */
+.empty{position:absolute;inset:104px 18px 0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;gap:9px;padding-bottom:70px}
+.empty .h{font-size:var(--t3);line-height:var(--t3-lh);font-weight:600}
+.empty .s{font-size:var(--fn);line-height:var(--fn-lh);color:var(--ink-3);max-width:290px}
+.empty .rl{width:1px;height:64px;background:var(--rail);margin-bottom:6px}
+.empty .btn{margin-top:12px}
+/* undo overlays */
+.undo{position:absolute;left:18px;right:18px;bottom:32px;background:var(--surface);
+  border:1px solid var(--rule);border-radius:15px;padding:13px 16px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 6px 22px rgba(26,26,31,.13)}
+.undo .t{flex:1;font-size:var(--sh);line-height:var(--sh-lh)}
+.undo button{all:unset;color:var(--accent);font-weight:600;font-size:var(--co);line-height:var(--co-lh);
+  min-height:44px;display:flex;align-items:center;padding:0 4px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:88px;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(251,250,248,0),var(--canvas))}
+.ax5 .it{flex-wrap:wrap}
+.ax5 .it .g{flex:0 0 100%;text-align:left;padding-left:0}
+.ax5 .it .mk{display:none}
+.ax5 .it .c{padding-left:0;flex:1 1 auto}
+.ax5 .track:before{display:none}
+.ax5 .acts{flex-direction:column}
+.ax5 .nowline .g{width:auto;text-align:left}
+.ax5 .hidden-note{margin-left:0}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-pin"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5c0-2.5-2-4.5-4.5-4.5z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6" r="1.6" fill="currentColor"/></g>
+<g id="i-lock"><rect x="3.5" y="7" width="9" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7V5.2a2.2 2.2 0 0 1 4.4 0V7" fill="none" stroke="currentColor" stroke-width="1.3"/></g>
+<g id="i-plane"><path d="M14 8.5 2 12l2.4-3.5L2 5l12 3.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></g>
+<g id="i-warn"><path d="M8 2.2 14.6 13.5H1.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.4v3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11.4" r=".85" fill="currentColor"/></g>
+<g id="i-cal"><rect x="2.2" y="3.4" width="11.6" height="10.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.2 6.6h11.6M5.4 2.2v2.2M10.6 2.2v2.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></g>
+<g id="i-plus"><path d="M8 3.4v9.2M3.4 8h9.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
+<g id="i-check"><path d="M3.4 8.3 6.6 11.4 12.6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-chev"><path d="M6.2 3.6 10.6 8l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-up"><path d="M3.6 10.2 8 5.8l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs></svg>
+<script>
+const SB = t => `<div class="sb"><span>${t}</span><div class="r">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/></svg>
+<svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 4.2A10.5 10.5 0 0 1 15 4.2"/><path d="M3.6 7A6.8 6.8 0 0 1 12.4 7"/><circle cx="8" cy="10.2" r="1" fill="currentColor" stroke="none"/></svg>
+<svg width="26" height="13" viewBox="0 0 26 13"><rect x=".6" y=".6" width="22" height="11.8" rx="3.4" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="18.8" height="8.6" rx="2.2" fill="currentColor"/><path d="M24.4 4.6v3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg>
+</div></div>`;
+const ic=(n,s=13)=>`<svg width="${s}" height="${s}" viewBox="0 0 16 16"><use href="#i-${n}"/></svg>`;
+const HEAD = `<div class="head"><h1>Tuesday 1 September</h1><div class="tools">
+<button aria-label="Choose date">${ic('cal',20)}</button><button aria-label="Add">${ic('plus',20)}</button>
+</div></div>`;
+const NOW = t => `<div class="nowline"><div class="g">${t}</div><div class="l"></div><div class="w">now</div></div>`;
+const EARLIER = n => `<div class="collapsed"><div class="g"></div>
+  <div class="c">${ic('up',13)} Earlier today · ${n} finished</div></div>`;
+
+/* kind: imported | owned | trip ; box: none|off|on */
+const it = o => `<div class="it ${o.kind} ${o.lead?'lead':''} ${o.done?'done':''}">
+ <div class="g">${o.t}</div>
+ <div class="mk">${o.kind==='trip'?ic('plane',13):'<i></i>'}</div>
+ <div class="c">${o.box&&o.box!=='none'?(o.box==='on'?`<div class="box on">${ic('check',13)}</div>`:'<div class="box"></div>'):''}
+  <div class="txt"><div class="t">${o.n}</div>${o.m?`<div class="m">${o.m}</div>`:''}
+  ${o.acts?`<div class="acts">${o.acts}</div>`:''}</div></div></div>`;
+
+const P=(a,b)=>`<div class="btn p">${a}</div><div class="btn s">${b}</div>`;
+
+const screens=[];
+
+/* 01 — active imported calendar event */
+screens.push({id:'01',h:`${SB('9:24')}${HEAD}<div class="track">
+${EARLIER(1)}
+${it({t:'9:00',kind:'imported',lead:true,n:'Quarterly planning',
+  m:`Work calendar · until 10:00 &nbsp;·&nbsp; ${ic('pin',12)} Conference room B<br>${ic('lock',12)} Read-only from Calendar`,
+  acts:P('Join','Open in Calendar')})}
+${NOW('9:24')}
+${it({t:'11:30',kind:'owned',box:'off',n:'Pack Leo’s gym bag',m:'In Minder · task'})}
+${it({t:'12:15',kind:'imported',n:'Lunch with Dana',m:`Personal calendar · ${ic('pin',12)} Cafe Sol`})}
+${it({t:'3:15',kind:'owned',n:'Leo’s soccer practice',m:`${ic('pin',12)} Riverside Field · leave 2:50`})}
+${it({t:'4:30',kind:'owned',n:'Maya pickup',m:`${ic('pin',12)} Lincoln Elementary`})}
+${it({t:'6:00',kind:'owned',box:'off',n:'Order team snacks',m:'In Minder · task'})}
+</div><div class="fade"></div>`});
+
+/* 02 — upcoming activity: departure is the action */
+screens.push({id:'02',h:`${SB('2:41')}${HEAD}<div class="track">
+${EARLIER(4)}
+${NOW('2:41')}
+${it({t:'2:50',kind:'owned',lead:true,n:'Leave for Leo’s soccer practice',
+  m:`In 9 minutes · starts 3:15 &nbsp;·&nbsp; ${ic('pin',12)} Riverside Field<br>Works back from warm-up at 3:05, with Leo`,
+  acts:P('Directions','Details')})}
+${it({t:'4:30',kind:'owned',n:'Maya pickup',m:`${ic('pin',12)} Lincoln Elementary`})}
+${it({t:'6:00',kind:'owned',box:'off',n:'Order team snacks',m:'In Minder · task'})}
+${it({t:'6:10',kind:'trip',n:'Bag drop · UA 1183',m:'Trip to Denver'})}
+${it({t:'7:40',kind:'trip',n:'UA 1183 to Denver',m:'Gate B12'})}
+${it({t:'Anytime',kind:'imported',n:'Renew car registration',m:`${ic('lock',12)} Reminders · complete in Reminders`})}
+</div><div class="fade"></div>`});
+
+/* 04 — dense mixed day */
+const dense=`${SB('11:52')}${HEAD}<div class="track">
+${EARLIER(2)}
+${NOW('11:52')}
+${it({t:'12:15',kind:'imported',lead:true,n:'Lunch with Dana',
+  m:`In 23 minutes · until 1:00 &nbsp;·&nbsp; ${ic('pin',12)} Cafe Sol<br>${ic('lock',12)} Personal calendar, read-only`,
+  acts:P('Directions','Open in Calendar')})}
+${it({t:'12:30',kind:'owned',box:'off',n:'Pack Leo’s gym bag',m:'In Minder · task'})}
+${it({t:'3:15',kind:'owned',n:'Leo’s soccer practice',m:`${ic('pin',12)} Riverside Field · leave 2:50`})}
+${it({t:'4:30',kind:'owned',n:'Maya pickup',m:`${ic('pin',12)} Lincoln Elementary`})}
+${it({t:'6:00',kind:'owned',box:'off',n:'Order team snacks',m:'In Minder · task'})}
+${it({t:'6:10',kind:'trip',n:'Bag drop · UA 1183',m:'Trip to Denver'})}
+${it({t:'7:40',kind:'trip',n:'UA 1183 to Denver',m:'Gate B12'})}
+${it({t:'Anytime',kind:'imported',n:'Renew car registration',m:`${ic('lock',12)} Reminders · complete in Reminders`})}
+</div><div class="fade"></div>`;
+screens.push({id:'04',h:dense});
+
+/* 05 — empty day */
+screens.push({id:'05',h:`${SB('9:12')}${HEAD}
+<div class="empty"><div class="rl"></div>
+<div class="h">Nothing on the rail today</div>
+<div class="s">Two calendars connected and current.</div>
+<div class="btn p">Add activity</div></div>`});
+
+/* 06 — calendar refresh failure */
+screens.push({id:'06',h:`${SB('11:52')}${HEAD}
+<div class="notice"><div class="h">${ic('warn',17)} Work calendar is unavailable</div>
+<div class="b">Its events are hidden. Your Minder details are saved and unchanged.</div>
+<a href="#">Open Calendar setup ${ic('chev',13)}</a></div>
+<div class="track">
+${NOW('11:52')}
+${it({t:'12:30',kind:'owned',lead:true,box:'off',n:'Pack Leo’s gym bag',
+  m:'In Minder · task · due in 38 minutes',acts:'<div class="btn s">Details</div>'})}
+${it({t:'3:15',kind:'owned',n:'Leo’s soccer practice',m:`${ic('pin',12)} Riverside Field · leave 2:50`})}
+${it({t:'4:30',kind:'owned',n:'Maya pickup',m:`${ic('pin',12)} Lincoln Elementary`})}
+${it({t:'6:00',kind:'owned',box:'off',n:'Order team snacks',m:'In Minder · task'})}
+<div class="hidden-note">${ic('lock',12)} 3 work events hidden while that calendar is unavailable</div>
+</div><div class="fade"></div>`});
+
+/* 10 — completed task with Undo */
+screens.push({id:'10',h:`${SB('11:34')}${HEAD}<div class="track">
+${EARLIER(2)}
+${it({t:'11:30',kind:'owned',box:'on',done:true,n:'Pack Leo’s gym bag',m:'In Minder · task'})}
+${NOW('11:34')}
+${it({t:'12:15',kind:'imported',lead:true,n:'Lunch with Dana',
+  m:`In 41 minutes · until 1:00 &nbsp;·&nbsp; ${ic('pin',12)} Cafe Sol<br>${ic('lock',12)} Personal calendar, read-only`,
+  acts:P('Directions','Open in Calendar')})}
+${it({t:'3:15',kind:'owned',n:'Leo’s soccer practice',m:`${ic('pin',12)} Riverside Field · leave 2:50`})}
+${it({t:'4:30',kind:'owned',n:'Maya pickup',m:`${ic('pin',12)} Lincoln Elementary`})}
+${it({t:'6:00',kind:'owned',box:'off',n:'Order team snacks',m:'In Minder · task'})}
+</div>
+<div class="undo"><div class="t">Gym bag packed.</div><button>Undo</button></div>`});
+
+screens.push({id:'04-xxxl',ax5:true,h:dense});
+screens.push({id:'06-xxxl',ax5:true,h:screens[4].h});
+
+document.write(screens.map(s=>`<div class="screen ${s.ax5?'ax5':''}" data-id="${s.id}">${s.h}</div>`).join(''));
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+snapshots/
+.media/audio/
+renders/
+renders.log
+.thumbnails/
+.waveform-cache/
+.master-cfr-*.mp4

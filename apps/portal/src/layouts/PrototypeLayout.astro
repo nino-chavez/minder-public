@@ -1,0 +1,51 @@
+---
+import '@/styles/global.css';
+import '@/styles/prototype.css';
+import { FeedbackAnnotations } from '@/components/prototype/FeedbackAnnotations';
+
+interface Props {
+  title: string;
+  description: string;
+  pageId: string;
+}
+
+const { title, description, pageId } = Astro.props;
+const path = Astro.url.pathname;
+const parentMode = path === '/plan' || path.startsWith('/review');
+const section = path === '/today' || path.startsWith('/activity/') ? 'today' : path.startsWith('/capture') ? 'capture' : path === '/routines' ? 'routines' : path === '/plan' ? 'plan' : path.startsWith('/review') ? 'review' : path.startsWith('/pilot-summary') ? 'feedback' : '';
+const roleLabel = section === 'feedback' ? 'TestFlight pilot' : parentMode ? 'Parent' : 'Caregiver';
+const fullTitle = section === 'feedback' ? `${title} · Minder TestFlight pilot` : `${title} · Caregiver run sheet`;
+const destinations = parentMode
+  ? [{ id: 'today', label: 'Today', href: '/today' }, { id: 'plan', label: 'Plan', href: '/plan' }, { id: 'review', label: 'Review', href: '/review' }, { id: 'routines', label: 'Routines', href: '/routines' }]
+  : [{ id: 'today', label: 'Today', href: '/today' }, { id: 'capture', label: 'Add to Minder', href: '/capture' }, { id: 'routines', label: 'Routines', href: '/routines' }];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+  </head>
+  <body class="prototype-body">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="proposal-banner" role="note">
+      {section === 'feedback' ? <><strong>Early TestFlight pilot</strong><span aria-hidden="true"> · </span>Preview uses sample data</> : <><strong>Proposed product</strong><span aria-hidden="true"> · </span>Synthetic demo data</>}
+    </div>
+    <header class="prototype-header">
+      <a class="prototype-brand" href="/today" aria-label="Minder home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>Minder</span>
+      </a>
+      <span class="role-label">{roleLabel}</span>
+      <nav class="desktop-nav" aria-label="Minder">
+        {destinations.map((item) => <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>)}
+        <a class="demo-link" href="/pilot-summary" aria-current={section === 'feedback' ? 'page' : undefined}>Test Minder</a>
+      </nav>
+      <details class="mobile-menu"><summary>More</summary><nav aria-label="Minder menu">{destinations.map((item) => <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>)}<a href={parentMode ? '/today' : '/plan'}>{parentMode ? 'Caregiver view' : 'Parent view'}</a><a href="/pilot-summary">Test Minder</a></nav></details>
+    </header>
+    <main id="main-content" class="prototype-main"><slot /></main>
+    <FeedbackAnnotations client:load pageId={pageId} />
+    <script is:inline define:vars={{ pageId }}>window.PROTO_PAGE = { id: pageId };</script>
+  </body>
+</html>

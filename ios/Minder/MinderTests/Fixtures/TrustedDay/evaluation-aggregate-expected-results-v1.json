@@ -1,0 +1,613 @@
+{
+  "cases": [
+    {
+      "sourceView": {
+        "excluded": 0,
+        "caseID": "TD-FX-01",
+        "productionGaps": [
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "completeness": "current",
+        "affected": 0,
+        "recordIDs": [
+          "family-pickup",
+          "personal-coincidental-overlap",
+          "personal-mirror-review",
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "coverage": "complete",
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "sourceEvaluation": "evaluated",
+        "disclosureCount": 0
+      },
+      "caseID": "TD-FX-01",
+      "relationships": [
+        {
+          "relationshipID": "relation-changed",
+          "caseID": "TD-FX-01",
+          "relationship": "unresolved",
+          "requiresReview": true,
+          "signatureClass": "derived",
+          "evaluation": "evaluated",
+          "confidence": "rejected",
+          "presentation": "needsReview"
+        },
+        {
+          "relationshipID": "relation-coincidental",
+          "caseID": "TD-FX-01",
+          "relationship": "separate",
+          "requiresReview": false,
+          "signatureClass": "derived",
+          "evaluation": "evaluated",
+          "confidence": "rejected",
+          "presentation": "separateRows"
+        },
+        {
+          "relationshipID": "relation-material-conflict",
+          "caseID": "TD-FX-01",
+          "relationship": "conflict",
+          "requiresReview": true,
+          "signatureClass": "derived",
+          "evaluation": "evaluated",
+          "confidence": "conflicting",
+          "presentation": "conflictReview"
+        },
+        {
+          "relationshipID": "relation-mirror",
+          "caseID": "TD-FX-01",
+          "relationship": "sameCommitment",
+          "requiresReview": false,
+          "signatureClass": "derived",
+          "evaluation": "evaluated",
+          "confidence": "exact",
+          "presentation": "together"
+        },
+        {
+          "relationshipID": "relation-related-task",
+          "caseID": "TD-FX-01",
+          "relationship": "related",
+          "requiresReview": false,
+          "signatureClass": "derived",
+          "evaluation": "evaluated",
+          "confidence": "exact",
+          "presentation": "linkedDistinctRows"
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "excluded": 3,
+        "caseID": "TD-FX-02",
+        "productionGaps": [
+          "productionGap:crossViewDisclosures",
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "completeness": "current",
+        "affected": 3,
+        "recordIDs": [
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "coverage": "complete",
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "sourceEvaluation": "evaluated",
+        "disclosureCount": 0
+      },
+      "caseID": "TD-FX-02",
+      "relationships": [
+        {
+          "relationshipID": "eval-fx-02",
+          "caseID": "TD-FX-02",
+          "relationship": "conflict",
+          "requiresReview": true,
+          "signatureClass": "derived",
+          "evaluation": "evaluated",
+          "confidence": "conflicting",
+          "presentation": "conflictReview"
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "affected": 6,
+        "productionGaps": [
+          "productionGap:crossViewDisclosures",
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "caseID": "TD-FX-03",
+        "recordIDs": [
+          "family-pickup",
+          "task-prepare-review"
+        ],
+        "sourceEvaluation": "evaluated",
+        "completeness": "current",
+        "coverage": "complete",
+        "excluded": 4,
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "disclosureCount": 0
+      },
+      "caseID": "TD-FX-03",
+      "relationships": [
+        {
+          "caseID": "TD-FX-03",
+          "evaluation": "evaluated",
+          "relationshipID": "eval-fx-03",
+          "requiresReview": true,
+          "confidence": "conflicting",
+          "signatureClass": "derived",
+          "relationship": "conflict",
+          "presentation": "conflictReview"
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "productionGaps": [
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "caseID": "TD-FX-04",
+        "recordIDs": [
+          "task-prepare-review"
+        ],
+        "sourceEvaluation": "evaluated",
+        "completeness": "partial",
+        "coverage": "limited",
+        "excluded": 3,
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:removed/authorized/unavailable"
+        ],
+        "disclosureCount": 0
+      },
+      "caseID": "TD-FX-04",
+      "relationships": [
+        {
+          "unavailableReason": "included source unavailable",
+          "caseID": "TD-FX-04",
+          "evaluation": "nonEvaluatedUnavailable",
+          "relationshipID": "eval-fx-04"
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "productionGaps": [
+          "productionGap:crossViewDisclosures",
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "caseID": "TD-FX-05",
+        "recordIDs": [
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "sourceEvaluation": "evaluated",
+        "completeness": "current",
+        "coverage": "limited",
+        "excluded": 3,
+        "sourceStates": [
+          "family-calendar:failed/unavailable/unavailable",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "disclosureCount": 0
+      },
+      "caseID": "TD-FX-05",
+      "relationships": [
+        {
+          "relationshipID": "eval-fx-05",
+          "caseID": "TD-FX-05",
+          "unavailableReason": "excluded source limits conflict checks",
+          "evaluation": "nonEvaluatedUnavailable"
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "affected": 0,
+        "productionGaps": [
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "caseID": "TD-FX-06",
+        "recordIDs": [
+          "family-pickup",
+          "personal-coincidental-overlap",
+          "personal-mirror-review",
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "sourceEvaluation": "evaluated",
+        "completeness": "current",
+        "coverage": "complete",
+        "excluded": 0,
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "disclosureCount": 0
+      },
+      "caseID": "TD-FX-06",
+      "relationships": [
+        {
+          "caseID": "TD-FX-06",
+          "evaluation": "evaluated",
+          "relationshipID": "relation-mirror",
+          "requiresReview": false,
+          "confidence": "exact",
+          "signatureClass": "derived",
+          "relationship": "sameCommitment",
+          "presentation": "together"
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "affected": 0,
+        "productionGaps": [
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "caseID": "TD-FX-07",
+        "recordIDs": [
+          "family-pickup",
+          "personal-coincidental-overlap",
+          "personal-mirror-review",
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "sourceEvaluation": "evaluated",
+        "completeness": "current",
+        "coverage": "complete",
+        "excluded": 0,
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "disclosureCount": 0
+      },
+      "caseID": "TD-FX-07",
+      "relationships": [
+        {
+          "relationshipID": "relation-coincidental",
+          "confidence": "rejected",
+          "signatureClass": "derived",
+          "relationship": "separate",
+          "evaluation": "evaluated",
+          "caseID": "TD-FX-07",
+          "presentation": "separateRows",
+          "requiresReview": false
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "productionGaps": [
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "completeness": "current",
+        "excluded": 0,
+        "caseID": "TD-FX-08",
+        "coverage": "complete",
+        "affected": 0,
+        "disclosureCount": 0,
+        "recordIDs": [
+          "family-pickup",
+          "personal-coincidental-overlap",
+          "personal-mirror-review",
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "sourceEvaluation": "evaluated"
+      },
+      "caseID": "TD-FX-08",
+      "relationships": [
+        {
+          "relationshipID": "relation-related-task",
+          "confidence": "exact",
+          "signatureClass": "derived",
+          "relationship": "related",
+          "evaluation": "evaluated",
+          "caseID": "TD-FX-08",
+          "presentation": "linkedDistinctRows",
+          "requiresReview": false
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "productionGaps": [
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "completeness": "current",
+        "excluded": 0,
+        "caseID": "TD-FX-09",
+        "coverage": "complete",
+        "affected": 0,
+        "disclosureCount": 0,
+        "recordIDs": [
+          "family-pickup",
+          "personal-coincidental-overlap",
+          "personal-mirror-review",
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "sourceEvaluation": "evaluated"
+      },
+      "caseID": "TD-FX-09",
+      "relationships": [
+        {
+          "relationshipID": "relation-material-conflict",
+          "confidence": "conflicting",
+          "signatureClass": "derived",
+          "relationship": "conflict",
+          "evaluation": "evaluated",
+          "caseID": "TD-FX-09",
+          "presentation": "conflictReview",
+          "requiresReview": true
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "productionGaps": [
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "completeness": "current",
+        "excluded": 0,
+        "caseID": "TD-FX-10",
+        "coverage": "complete",
+        "affected": 0,
+        "disclosureCount": 0,
+        "recordIDs": [
+          "family-pickup",
+          "personal-coincidental-overlap",
+          "personal-mirror-review",
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "sourceEvaluation": "evaluated"
+      },
+      "caseID": "TD-FX-10",
+      "relationships": [
+        {
+          "relationshipID": "relation-changed",
+          "confidence": "rejected",
+          "signatureClass": "derived",
+          "relationship": "unresolved",
+          "evaluation": "evaluated",
+          "caseID": "TD-FX-10",
+          "presentation": "needsReview",
+          "requiresReview": true
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "productionGaps": [
+          "productionGap:selectedIntakeRepresentation"
+        ],
+        "completeness": "current",
+        "excluded": 0,
+        "caseID": "TD-FX-11",
+        "coverage": "complete",
+        "affected": 0,
+        "disclosureCount": 0,
+        "recordIDs": [
+          "family-pickup",
+          "personal-coincidental-overlap",
+          "personal-mirror-review",
+          "task-prepare-review",
+          "work-ambiguous-flight",
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict"
+        ],
+        "sourceStates": [
+          "family-calendar:current/authorized/complete",
+          "minder-tasks:current/authorized/complete",
+          "personal-calendar:current/authorized/complete",
+          "selected-intake:current/authorized/complete",
+          "trip-record:current/authorized/complete",
+          "work-calendar:current/authorized/complete"
+        ],
+        "sourceEvaluation": "evaluated"
+      },
+      "caseID": "TD-FX-11",
+      "relationships": [
+        {
+          "relationshipID": "relation-coincidental",
+          "confidence": "rejected",
+          "signatureClass": "derived",
+          "relationship": "separate",
+          "evaluation": "evaluated",
+          "caseID": "TD-FX-11",
+          "presentation": "separateRows",
+          "requiresReview": false
+        }
+      ]
+    },
+    {
+      "sourceView": {
+        "productionGaps": [],
+        "excluded": 0,
+        "completeness": "current",
+        "caseID": "TD-FX-12",
+        "coverage": "complete",
+        "affected": 0,
+        "disclosureCount": 0,
+        "recordIDs": [
+          "flight-nw481",
+          "ordinary-dentist",
+          "trip-nw481"
+        ],
+        "sourceStates": [
+          "minder-tasks:current/authorized/complete",
+          "travel-calendar:current/authorized/complete",
+          "trip-record:current/authorized/complete"
+        ],
+        "sourceEvaluation": "evaluated"
+      },
+      "caseID": "TD-FX-12",
+      "relationships": [
+        {
+          "relationshipID": "relation-flight-mirror",
+          "confidence": "exact",
+          "signatureClass": "derived",
+          "relationship": "sameCommitment",
+          "evaluation": "evaluated",
+          "caseID": "TD-FX-12",
+          "presentation": "together",
+          "requiresReview": false
+        }
+      ],
+      "travel": {
+        "leaveMinute": 640,
+        "routeArrivalMinute": 695,
+        "operationalEvidenceIDs": [
+          "20000000-0000-4000-8000-000000000001",
+          "20000000-0000-4000-8000-000000000002",
+          "20000000-0000-4000-8000-000000000003"
+        ],
+        "airportReadyMinute": 735,
+        "id": "TD-FX-12",
+        "milestone": "checkInDeadline",
+        "classification": "flight"
+      }
+    },
+    {
+      "sourceView": {
+        "productionGaps": [],
+        "excluded": 0,
+        "completeness": "current",
+        "caseID": "TD-FX-13",
+        "coverage": "complete",
+        "affected": 0,
+        "disclosureCount": 0,
+        "recordIDs": [
+          "flight-nw481",
+          "ordinary-dentist",
+          "trip-nw481"
+        ],
+        "sourceStates": [
+          "minder-tasks:current/authorized/complete",
+          "travel-calendar:current/authorized/complete",
+          "trip-record:current/authorized/complete"
+        ],
+        "sourceEvaluation": "evaluated"
+      },
+      "caseID": "TD-FX-13",
+      "relationships": [],
+      "travel": {
+        "routeArrivalMinute": 595,
+        "leaveMinute": 575,
+        "classification": "ordinary",
+        "operationalEvidenceIDs": [],
+        "id": "TD-FX-13"
+      }
+    },
+    {
+      "sourceView": {
+        "featureOffAuthority": "legacy",
+        "completeness": "notEvaluated",
+        "caseID": "TD-FX-14",
+        "coverage": "notEvaluated",
+        "productionGaps": [],
+        "disclosureCount": 0,
+        "recordIDs": [],
+        "sourceStates": [
+          "minder-tasks:current/authorized/complete",
+          "travel-calendar:current/authorized/complete",
+          "trip-record:current/authorized/complete"
+        ],
+        "sourceEvaluation": "notEvaluated"
+      },
+      "caseID": "TD-FX-14",
+      "relationships": []
+    }
+  ],
+  "syntheticData": true,
+  "schemaVersion": "trusted-day-evaluation-aggregate-v1"
+}

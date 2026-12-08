@@ -1,0 +1,20 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import { launchStatus } from '@/content/site';
+---
+<MarketingLayout title="App Store" description="Download Minder: Your Day, free on the App Store for iPhone and iPad." path="/app-store/">
+  <section class="release-page shell">
+    <img src="/minder-app-icon.png" alt="Minder app icon" width="132" height="132" />
+    <div>
+      <p class="eyebrow">Minder: Your Day</p>
+      <h1>{launchStatus.label}.</h1>
+      <p class="lede">{launchStatus.detail}</p>
+      <div class="actions"><a class="button primary" href={launchStatus.appStoreUrl}>Download on the App Store</a><a class="button secondary" href="/walkthroughs/">Explore the walkthroughs</a></div>
+    </div>
+  </section>
+
+  <section class="release-boundary shell">
+    <div><span>Price</span><h2>Free</h2><p>No account, subscription, or in-app purchase.</p></div>
+    <div><span>Works on</span><h2>iPhone and iPad</h2><p>Requires iOS 17 or later. The optional widget shows Right Now or Up Next on your Home Screen.</p></div>
+  </section>
+</MarketingLayout>

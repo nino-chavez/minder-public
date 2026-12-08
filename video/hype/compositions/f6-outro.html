@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head>
+<body>
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; src: url("assets/fonts/Nunito.ttf") format("truetype"); font-weight: 200 900; font-display: block; }
+    #f6-outro { position: absolute; inset: 0; container-type: size; font-family: Nunito, sans-serif; color: #211e2d; overflow: hidden; }
+    #f6-outro .bg { position: absolute; inset: 0; background: #f8f5ef; }
+    #f6-outro .lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2cqh; }
+    #f6-outro .icon { display: block; width: min(34cqw, 19cqh); aspect-ratio: 1; border-radius: 22%; box-shadow: 0 1.6cqh 4cqh rgba(33,30,45,.18); }
+    #f6-outro .word { display: block; font-weight: 900; letter-spacing: -0.02em; font-size: min(17cqw, 9cqh); line-height: 1; }
+    #f6-outro .line { display: block; font-weight: 700; color: #59536b; font-size: min(6.4cqw, 3.4cqh); }
+    #f6-outro .pill { display: block; margin-top: 1.2cqh; background: #211e2d; color: #fffdf8; font-weight: 800;
+      font-size: min(5cqw, 2.7cqh); border-radius: 999px; padding: 1.4cqh 6cqw; }
+  </style>
+  <div data-hf-id="hf-a1qn" id="f6-outro" data-composition-id="f6-outro" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-pikl" class="bg" id="f6-bg"></div>
+    <div data-hf-id="hf-fhcd" class="lock">
+      <img data-hf-id="hf-nef5" class="icon" id="f6-icon" src="assets/app-icon.png" alt="Minder">
+      <span data-hf-id="hf-n3vv" class="word" id="f6-word">Minder</span>
+      <span data-hf-id="hf-mt5w" class="line" id="f6-line">Your whole day, one glance.</span>
+      <span data-hf-id="hf-w192" class="pill" id="f6-pill">On the App Store</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Crossfade in over the last beat of the previous scene (host overlaps by 0.4 s).
+    tl.fromTo("#f6-bg", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 0);
+    // logo-assemble-lockup, spring-bloom variant: icon blooms from zero, then the lockup settles in order.
+    tl.fromTo("#f6-icon", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#f6-word", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.65);
+    tl.fromTo("#f6-line", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.85);
+    tl.fromTo("#f6-pill", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.1);
+    window.__timelines["f6-outro"] = tl;
+  </script>
+</template>
+</body></html>

@@ -1,0 +1,106 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import { demos, features, launchStatus, walkthroughs } from '@/content/site';
+---
+<MarketingLayout
+  title="Minder"
+  description="Mind your day with activities, tasks, selected calendars, and the details needed to carry it all out."
+>
+  <section class="hero shell">
+    <div class="hero-copy">
+      <p class="status-line"><span></span>{launchStatus.label}</p>
+      <p class="eyebrow">An everyday planner for iPhone and iPad</p>
+      <h1>Mind your day.</h1>
+      <p class="lede">Minder brings activities, tasks, selected calendars, and the things you need to remember into one clear view.</p>
+      <div class="actions">
+        <a class="button primary" href={launchStatus.appStoreUrl}>Download on the App Store</a>
+        <a class="button secondary" href="/walkthroughs/">Explore the walkthroughs</a>
+      </div>
+      <p class="fine-print">Free for iPhone and iPad. Or <a href="/demo/">try the browser demo</a> first, with fictional details and no connection to your Calendar.</p>
+    </div>
+
+    <figure class="app-preview">
+      <video src="/media/minder-preview.mp4" poster="/media/minder-preview-poster.jpg" width="590" height="1280" muted loop playsinline preload="metadata" aria-describedby="app-preview-caption"></video>
+      <button class="preview-toggle" type="button" hidden>Pause looping video</button>
+      <figcaption id="app-preview-caption">Recorded in the app with a fictional sample day: Today, the schedule ahead, an activity's details, and deciding what leads.</figcaption>
+    </figure>
+  </section>
+
+  <section class="authority-strip" aria-labelledby="authority-title">
+    <svg class="authority-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="4" y="9" width="21" height="21" rx="5" stroke="currentColor" stroke-width="2" fill="rgba(255,255,255,.06)" />
+      <path d="M4 15h21" stroke="currentColor" stroke-width="2" />
+      <path d="M10 6v6M19 6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <rect x="15" y="16" width="21" height="21" rx="5" stroke="currentColor" stroke-width="2" fill="var(--violet)" />
+      <path d="M15 22h21" stroke="currentColor" stroke-width="2" />
+      <path d="M21 13v6M30 13v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <div><p class="eyebrow">Your calendars, together</p><h2 id="authority-title">Your calendars stay read-only.</h2></div>
+    <p>Choose the calendars you want to see alongside your plans. Edit Minder activities here; edit calendar events in Calendar.</p>
+  </section>
+
+  <section class="section shell" aria-labelledby="features-title">
+    <div class="section-heading"><p class="eyebrow">Built for a mixed day</p><h2 id="features-title">One planner for plans, responsibilities, and everything between.</h2></div>
+    <div class="feature-grid">
+      {features.map((feature, index) => (
+        <article class="feature-card">
+          <span class="feature-number">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{feature.title}</h3>
+          <p>{feature.body}</p>
+        </article>
+      ))}
+    </div>
+    <a class="text-link" href="/features/">See the complete feature list <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="section workflow-section" aria-labelledby="workflow-title">
+    <div class="shell workflow-layout">
+      <div class="section-heading sticky-heading"><p class="eyebrow">How Minder works</p><h2 id="workflow-title">From a plan to the next step.</h2><p>Add what you know, check the details, and return to Today when it is time to act.</p></div>
+      <ol class="workflow-list">
+        {walkthroughs.map((step) => (
+          <li><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section shell" aria-labelledby="demos-title">
+    <div class="section-heading"><p class="eyebrow">Explore the browser demo</p><h2 id="demos-title">One guided demo. Three parts of the day.</h2><p>Try Today, review a draft, and reuse a packing list. This illustrated demo uses fictional details and does not connect to Calendar.</p></div>
+    <div class="demo-grid">
+      {demos.map((demo) => (
+        <a class="demo-card" href={demo.href}>
+          <span class="sample-label">Interactive example · fictional details</span>
+          <h3>{demo.title}</h3>
+          <p>{demo.body}</p>
+          <strong>Open this chapter <span aria-hidden="true">→</span></strong>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="privacy-band" aria-labelledby="privacy-title">
+    <div><p class="eyebrow">Privacy starts with less data</p><h2 id="privacy-title">Your day stays on your device.</h2></div>
+    <p>Shared files are processed on your device. Minder does not passively read your inbox or messages.</p>
+    <a class="button light" href="/privacy/">Read the privacy summary</a>
+  </section>
+
+  <section class="final-cta shell" aria-labelledby="release-title">
+    <img src="/minder-app-icon.png" alt="Minder app icon" width="112" height="112" />
+    <div><p class="eyebrow">Minder: Your Day</p><h2 id="release-title">{launchStatus.label}.</h2><p>{launchStatus.detail}</p></div>
+    <a class="button primary" href={launchStatus.appStoreUrl}>Download on the App Store</a>
+  </section>
+  <script>
+    // Loop the preview only when motion is welcome, and always offer a way to stop it.
+    const preview = document.querySelector<HTMLVideoElement>('.app-preview video');
+    const toggle = document.querySelector<HTMLButtonElement>('.preview-toggle');
+    if (preview && toggle) {
+      const sync = () => { toggle.textContent = preview.paused ? 'Play looping video' : 'Pause looping video'; };
+      toggle.addEventListener('click', () => { if (preview.paused) preview.play(); else preview.pause(); });
+      preview.addEventListener('play', sync);
+      preview.addEventListener('pause', sync);
+      toggle.hidden = false;
+      sync();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) preview.play().catch(sync);
+    }
+  </script>
+</MarketingLayout>

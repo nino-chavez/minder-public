@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "trusted-day-travel-evaluation-expected-v1",
+  "syntheticData": true,
+  "results": [
+    {
+      "id": "TD-FX-12",
+      "classification": "flight",
+      "milestone": "checkInDeadline",
+      "airportReadyMinute": 735,
+      "routeArrivalMinute": 695,
+      "leaveMinute": 640,
+      "operationalEvidenceIDs": [
+        "20000000-0000-4000-8000-000000000001",
+        "20000000-0000-4000-8000-000000000002",
+        "20000000-0000-4000-8000-000000000003"
+      ]
+    },
+    {
+      "id": "TD-FX-13",
+      "classification": "ordinary",
+      "milestone": null,
+      "airportReadyMinute": null,
+      "routeArrivalMinute": 595,
+      "leaveMinute": 575,
+      "operationalEvidenceIDs": []
+    }
+  ]
+}

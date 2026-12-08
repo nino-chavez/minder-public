@@ -1,0 +1,84 @@
+{
+  "logical": [
+    440,
+    956
+  ],
+  "clips": {
+    "f2": {
+      "source_start": 25,
+      "duration": 3.8,
+      "step": 1,
+      "step_offset_in_clip": -0.1,
+      "hotspot": null,
+      "segments": [
+        {
+          "step": 1,
+          "source_start": 25,
+          "source_length": 3.8,
+          "frames": 114
+        }
+      ]
+    },
+    "f3": {
+      "source_start": 29.06,
+      "duration": 3,
+      "step": 2,
+      "step_offset_in_clip": 1.6,
+      "hotspot": null,
+      "segments": [
+        {
+          "step": 2,
+          "source_start": 29.06,
+          "source_length": 3,
+          "frames": 90
+        }
+      ]
+    },
+    "f4": {
+      "source_start": 35.35,
+      "duration": 3.367,
+      "step": 3,
+      "step_offset_in_clip": 0.4,
+      "hotspot": {
+        "h": 45,
+        "w": 45,
+        "x": 386,
+        "y": 669.6666870117188
+      },
+      "segments": [
+        {
+          "step": 3,
+          "source_start": 35.35,
+          "source_length": 1,
+          "frames": 30
+        },
+        {
+          "step": 3,
+          "source_start": 37.95,
+          "source_length": 2.35,
+          "frames": 71
+        }
+      ]
+    },
+    "f5": {
+      "source_start": 44.6,
+      "duration": 5.3,
+      "step": 5,
+      "step_offset_in_clip": 0.679,
+      "hotspot": {
+        "h": 185.33333333333337,
+        "w": 84,
+        "x": 294,
+        "y": 611
+      },
+      "segments": [
+        {
+          "step": 5,
+          "source_start": 44.6,
+          "source_length": 7.4,
+          "frames": 159
+        }
+      ]
+    }
+  }
+}

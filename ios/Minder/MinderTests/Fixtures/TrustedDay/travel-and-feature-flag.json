@@ -1,0 +1,336 @@
+{
+  "schemaVersion": "trusted-day-fixture-v1",
+  "scenarioID": "travel-and-feature-flag-v1",
+  "syntheticData": true,
+  "configuredSources": [
+    {
+      "id": "travel-calendar",
+      "displayName": "Harbor Travel",
+      "adapterKind": "calendar",
+      "exactSourceIdentity": "opaque-source-travel-calendar"
+    },
+    {
+      "id": "trip-record",
+      "displayName": "Minder Trip",
+      "adapterKind": "trip",
+      "exactSourceIdentity": "opaque-source-trip-record"
+    },
+    {
+      "id": "minder-tasks",
+      "displayName": "Minder tasks",
+      "adapterKind": "minder",
+      "exactSourceIdentity": "opaque-source-minder-tasks"
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "id": "snapshot-travel-calendar-v1",
+      "observedAt": "2026-09-15T06:00:00-05:00",
+      "records": [
+        {
+          "id": "flight-nw481",
+          "evidenceID": "10000000-0000-4000-8000-000000000010",
+          "title": "NW 481 Lakeside to Harbor",
+          "start": "2026-09-15T15:00:00-05:00",
+          "end": "2026-09-15T17:15:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        },
+        {
+          "id": "ordinary-dentist",
+          "evidenceID": "10000000-0000-4000-8000-000000000011",
+          "title": "Dentist appointment",
+          "start": "2026-09-15T10:00:00-05:00",
+          "end": "2026-09-15T10:30:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        }
+      ],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-15T06:00:00-05:00",
+      "sourceVersion": "travel-calendar-v1",
+      "evidenceIDs": [
+        "10000000-0000-4000-8000-000000000010",
+        "10000000-0000-4000-8000-000000000011"
+      ],
+      "adapterKind": "calendar",
+      "configuredScope": {
+        "id": "travel-calendar",
+        "displayName": "Harbor Travel",
+        "adapterKind": "calendar",
+        "exactSourceIdentity": "opaque-source-travel-calendar"
+      }
+    },
+    {
+      "id": "snapshot-trip-v2",
+      "observedAt": "2026-09-15T06:00:00-05:00",
+      "records": [
+        {
+          "id": "trip-nw481",
+          "evidenceID": "10000000-0000-4000-8000-000000000012",
+          "title": "NW 481",
+          "start": "2026-09-15T15:00:00-05:00",
+          "end": "2026-09-15T17:15:00-05:00",
+          "recordKind": "tripSegment",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        }
+      ],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-15T06:00:00-05:00",
+      "sourceVersion": "trip-v2",
+      "evidenceIDs": [
+        "10000000-0000-4000-8000-000000000012"
+      ],
+      "adapterKind": "trip",
+      "configuredScope": {
+        "id": "trip-record",
+        "displayName": "Minder Trip",
+        "adapterKind": "trip",
+        "exactSourceIdentity": "opaque-source-trip-record"
+      }
+    },
+    {
+      "id": "snapshot-tasks-v2",
+      "observedAt": "2026-09-15T06:00:00-05:00",
+      "records": [],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-15T06:00:00-05:00",
+      "sourceVersion": "tasks-v2",
+      "evidenceIDs": [],
+      "adapterKind": "minder",
+      "configuredScope": {
+        "id": "minder-tasks",
+        "displayName": "Minder tasks",
+        "adapterKind": "minder",
+        "exactSourceIdentity": "opaque-source-minder-tasks"
+      }
+    }
+  ],
+  "dayViews": [
+    {
+      "id": "all-sources",
+      "name": "All sources",
+      "membership": {
+        "kind": "allConfigured"
+      },
+      "kind": "builtInAllSources"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "relation-flight-mirror",
+      "recordIDs": [
+        "flight-nw481",
+        "trip-nw481"
+      ],
+      "state": "sameCommitment",
+      "reviewState": "reviewed",
+      "evidenceSignature": "nw481-v1"
+    }
+  ],
+  "cases": [
+    {
+      "id": "TD-FX-12",
+      "name": "Flight readiness works backward from airport target",
+      "capabilityIDs": [
+        "TD-07",
+        "TD-08",
+        "TD-09",
+        "TD-10"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "flight-nw481",
+          "trip-nw481"
+        ],
+        "relationshipStates": [
+          "sameCommitment"
+        ],
+        "crossViewWarnings": [],
+        "travelReadiness": {
+          "recordID": "flight-nw481",
+          "departureMinute": 900,
+          "boardingMinute": 840,
+          "airportReadyMinute": 735,
+          "routeMinute": 55,
+          "personalBufferMinute": 25,
+          "leaveMinute": 640,
+          "operationalTarget": "airportReady",
+          "fieldMeanings": [
+            "departure",
+            "boarding",
+            "checkInDeadline",
+            "airportReady",
+            "securityCheckInBuffer",
+            "routeDuration",
+            "parkingTransitBuffer",
+            "personalBuffer",
+            "leaveBy"
+          ],
+          "checkInDeadlineMinute": 765,
+          "parkingTransitBufferMinute": 15,
+          "securityCheckInBufferMinute": 30
+        },
+        "excludedSourceCount": 0,
+        "reviews": [
+          {
+            "relationshipID": "relation-flight-mirror",
+            "choices": [
+              "showTogether",
+              "defer",
+              "dismiss"
+            ],
+            "evidenceSignature": "nw481-v1",
+            "deterministicExplanation": {
+              "templateID": "trusted-day.relation-flight-mirror",
+              "evidenceIDs": [
+                "10000000-0000-4000-8000-000000000010",
+                "10000000-0000-4000-8000-000000000012"
+              ]
+            },
+            "visibleEffect": "prepareReviewedLeavePlan",
+            "scope": "minderOwnedChangeOnly",
+            "hardExclusions": [],
+            "decisionResult": "recoveryAvailable",
+            "selectedChoice": "showTogether",
+            "recovery": {
+              "kind": "openExactReview",
+              "opaqueRecoveryID": "recovery-flight-nw481"
+            },
+            "exactTargets": [
+              {
+                "opaqueID": "flight-nw481",
+                "kind": "calendarEvent"
+              },
+              {
+                "opaqueID": "trip-nw481",
+                "kind": "tripSegment"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TD-FX-13",
+      "name": "Ordinary travel keeps normal leave-by behavior",
+      "capabilityIDs": [
+        "TD-10",
+        "TD-11"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "ordinary-dentist"
+        ],
+        "relationshipStates": [],
+        "crossViewWarnings": [],
+        "travelReadiness": {
+          "recordID": "ordinary-dentist",
+          "eventStartMinute": 600,
+          "arriveByMinute": 595,
+          "routeMinute": 20,
+          "personalBufferMinute": 0,
+          "leaveMinute": 575,
+          "operationalTarget": "eventStart",
+          "fieldMeanings": [
+            "start",
+            "leaveBy",
+            "routeDuration",
+            "parkingTransitBuffer",
+            "personalBuffer"
+          ],
+          "checkInDeadlineMinute": null,
+          "parkingTransitBufferMinute": 0
+        },
+        "excludedSourceCount": 0,
+        "reviews": []
+      }
+    },
+    {
+      "id": "TD-FX-14",
+      "name": "Feature off keeps legacy Today reachable",
+      "capabilityIDs": [
+        "TD-33"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": false,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "notEvaluated",
+        "safetyCoverage": "notEvaluated",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "flight-nw481",
+          "ordinary-dentist",
+          "trip-nw481"
+        ],
+        "relationshipStates": [],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 0,
+        "featureOff": {
+          "legacyPath": "existingToday",
+          "migration": "none",
+          "sourceMutation": "none"
+        },
+        "reviews": []
+      }
+    }
+  ]
+}

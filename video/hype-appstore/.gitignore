@@ -1,0 +1,5 @@
+snapshots/
+renders/
+renders.log
+.thumbnails/
+.waveform-cache/

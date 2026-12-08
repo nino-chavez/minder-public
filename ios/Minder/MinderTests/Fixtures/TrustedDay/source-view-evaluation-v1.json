@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "trusted-day-source-view-evaluation-v3",
+  "authority": "technical-companion-only",
+  "fieldKinds": {"title":"text","start":"instant","end":"instant"},
+  "fieldRefs": {"title":"field:title","start":"field:start","end":"field:end"},
+  "fieldFingerprints": {"title":"fingerprint:title","start":"fingerprint:start","end":"fingerprint:end"},
+  "scenarios": [
+    {"scenarioID":"mixed-source-day-v1","views":[{"id":"all-sources","uuid":"90000000-0000-4000-8000-000000000010"},{"id":"work-view","uuid":"90000000-0000-4000-8000-000000000011"},{"id":"family-view","uuid":"90000000-0000-4000-8000-000000000012"}],"snapshots":[{"id":"snapshot-work-v1","uuid":"91000000-0000-4000-8000-000000000001"},{"id":"snapshot-personal-v1","uuid":"91000000-0000-4000-8000-000000000002"},{"id":"snapshot-family-v1","uuid":"91000000-0000-4000-8000-000000000003"},{"id":"snapshot-tasks-v1","uuid":"91000000-0000-4000-8000-000000000004"},{"id":"snapshot-trip-v1","uuid":"91000000-0000-4000-8000-000000000005"},{"id":"snapshot-intake-v1","uuid":"91000000-0000-4000-8000-000000000006"}],"records":[{"id":"task-prepare-review","kind":"minderTask","uuid":"92000000-0000-4000-8000-000000000001"}]},
+    {"scenarioID":"travel-and-feature-flag-v1","views":[{"id":"all-sources","uuid":"90000000-0000-4000-8000-000000000020"}],"snapshots":[{"id":"snapshot-travel-calendar-v1","uuid":"91000000-0000-4000-8000-000000000010"},{"id":"snapshot-trip-v2","uuid":"91000000-0000-4000-8000-000000000011"},{"id":"snapshot-tasks-v2","uuid":"91000000-0000-4000-8000-000000000012"}],"records":[{"id":"trip-nw481","kind":"tripSegment","uuid":"92000000-0000-4000-8000-000000000010","tripID":"93000000-0000-4000-8000-000000000010","sourceReferenceID":"94000000-0000-4000-8000-000000000010","startTimeZone":"America/Chicago","endTimeZone":"America/Chicago","startWall":"2026-09-15 15:00","endWall":"2026-09-15 17:15","dayKey":"2026-09-15","projectionKind":"flightDeparture","locale":"en_US","reviewText":"United Flight UA 123 ORD -> EWR","reviewURL":"https://travel.example.com/exact"}]}
+  ]
+}

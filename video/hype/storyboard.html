@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Minder social hype — storyboard v1</title>
+<style>
+  :root {
+    --minder-canvas: #f8f5ef; --minder-surface: #fffdf8; --minder-ink: #211e2d;
+    --minder-secondary-ink: #59536b; --minder-violet: #4d465f; --minder-violet-soft: #eae5f2;
+    --minder-gold: #a56f18; --minder-divider: #d5ceda;
+    --display: Nunito, ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ecebe7; color: var(--minder-ink); font-family: var(--display); padding: 40px 48px 64px; }
+  header { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; }
+  h1 { font-size: 30px; font-weight: 900; letter-spacing: -.01em; }
+  .ver { font-size: 14px; font-weight: 800; background: var(--minder-violet); color: #fff; border-radius: 99px; padding: 3px 10px; }
+  .tag { font-size: 14px; color: var(--minder-secondary-ink); font-weight: 700; }
+  .dek { color: var(--minder-secondary-ink); font-size: 17px; margin-bottom: 28px; max-width: 70ch; line-height: 1.4; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; max-width: 1280px; }
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .cell { position: relative; aspect-ratio: 9 / 16; container-type: inline-size; overflow: hidden;
+    background: var(--minder-canvas); border-radius: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 10px 30px rgba(33,30,45,.10); }
+  .label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .label span:last-child { color: var(--minder-secondary-ink); font-weight: 700; text-transform: none; letter-spacing: 0; }
+  .note { font-size: 14px; line-height: 1.45; color: #3a364a; }
+  .note b { color: var(--minder-ink); }
+  .chip { align-self: flex-start; font-size: 12px; font-weight: 800; color: var(--minder-violet); background: var(--minder-violet-soft); border-radius: 99px; padding: 3px 10px; }
+  .chip.x { color: #8a3d5d; background: #f4e3ea; }
+
+  /* Shared cell pieces, sized in cqw (cell width = 100cqw = 1080px at build) */
+  .headline { position: absolute; left: 7cqw; right: 7cqw; font-weight: 900; letter-spacing: -.02em; line-height: 1.0; }
+  .phone { position: absolute; left: 50%; transform: translateX(-50%); width: 64cqw; aspect-ratio: 440 / 956;
+    border-radius: 6cqw; overflow: hidden; background: var(--minder-surface);
+    box-shadow: 0 3.7cqw 8.3cqw rgba(33,30,45,.18), 0 0 0 1px var(--minder-divider); }
+  .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .zoom img { transform-origin: var(--ox) var(--oy); transform: scale(var(--s)); }
+  .ripple { position: absolute; border-radius: 50%; border: 0.9cqw solid var(--minder-violet);
+    box-shadow: 0 0 0 1.2cqw rgba(77,70,95,.18); transform: translate(-50%, -50%); }
+  .sub { position: absolute; left: 7cqw; right: 7cqw; font-weight: 700; color: var(--minder-secondary-ink); line-height: 1.15; }
+  .ghost { color: var(--minder-divider); }
+
+  .seams, .tokens { background: var(--minder-surface); padding: 22px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.4; }
+  .seams h3, .tokens h3 { font-size: 20px; font-weight: 900; }
+  .strip { display: flex; flex-direction: column; gap: 10px; }
+  .strip div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--minder-divider); padding-bottom: 8px; gap: 12px; }
+  .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .sw i { display: block; aspect-ratio: 1; border-radius: 10px; box-shadow: 0 0 0 1px var(--minder-divider); }
+  .sw span { font-size: 11px; color: var(--minder-secondary-ink); font-style: normal; }
+  .muted { color: var(--minder-secondary-ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Minder — “Your whole day, one glance.”</h1><span class="ver">v1</span>
+  <span class="tag">1080×1920 · ~21.2 s · 6 beats · music bed · no voiceover</span>
+</header>
+<p class="dek">Social hype cut from the recorded sample day. The phone is the hero prop from beat 2 to beat 5; type lands on music beats. App Store variant = beats 2–5 only (~15.6 s at 886×1920). All screens are real recordings; nothing is drawn. Copy is draft.</p>
+
+<div class="grid">
+
+  <!-- 01 -->
+  <div class="card">
+    <div class="cell" id="frame-01">
+      <div class="headline" style="top:62cqw;font-size:19cqw;">Your whole<br><span style="color:var(--minder-violet);font-size:30cqw;">day.</span></div>
+    </div>
+    <div class="label"><span>01 · Hook</span><span>f1-hook · 0.0–2.2 s</span></div>
+    <p class="note"><b>“Your whole” rises in, then “day.” slams in violet on the first downbeat.</b> Type only, no phone. Hard cut to 02.</p>
+    <span class="chip x">social only · cut →</span>
+  </div>
+
+  <!-- 02 -->
+  <div class="card">
+    <div class="cell" id="frame-02">
+      <div class="headline" style="top:9cqw;font-size:15cqw;">One <span style="color:var(--minder-violet)">glance.</span></div>
+      <div class="phone" style="top:34cqw;"><img src="assets/stills/step-01.jpg" alt="Today: Right Now and Up Next"></div>
+    </div>
+    <div class="label"><span>02 · One glance</span><span>f2-glance · 2.2–6.0 s</span></div>
+    <p class="note"><b>The phone rises into place as the headline settles.</b> Slow push toward Right Now and Up Next (1.0→1.06). Footage: master 15.8–19.6 s.</p>
+    <span class="chip">cut →</span>
+  </div>
+
+  <!-- 03 -->
+  <div class="card">
+    <div class="cell" id="frame-03">
+      <div class="headline" style="top:8cqw;font-size:10cqw;"><span class="ghost">Now. Next.</span><br><span style="color:var(--minder-violet)">Everything after.</span></div>
+      <div class="phone" style="top:42cqw;"><img src="assets/stills/step-02.jpg" alt="Today scrolled to Later"></div>
+    </div>
+    <div class="label"><span>03 · Everything after</span><span>f3-later · 6.0–9.0 s</span></div>
+    <p class="note"><b>The day scrolls under an anchored phone.</b> “Now.” “Next.” “Everything after.” land one per beat; earlier words dim. Footage: master 19.8–22.8 s.</p>
+    <span class="chip">cut →</span>
+  </div>
+
+  <!-- 04 -->
+  <div class="card">
+    <div class="cell" id="frame-04">
+      <div class="headline" style="top:9cqw;font-size:13cqw;">One tap.<br><span style="color:var(--minder-violet)">Every detail.</span></div>
+      <!-- ⓘ hotspot (363.5,647.2 45×45) → centre ≈ 87.7% x, 70.0% y of the screen -->
+      <div class="phone zoom" style="top:40cqw;--ox:87.7%;--oy:70%;--s:1.5;"><img src="assets/stills/step-03.jpg" alt="Up Next with the info button"></div>
+      <div class="ripple" style="left:76.5cqw;top:135.5cqw;width:13cqw;height:13cqw;"></div>
+    </div>
+    <div class="label"><span>04 · One tap</span><span>f4-details · 9.0–12.6 s</span></div>
+    <p class="note"><b>Punch-in to ⓘ, ripple on the tap, pull back as Details slides up.</b> The punch target is the recorded tap rectangle (step 3). Footage: master 26.2–29.8 s.</p>
+    <span class="chip">cut →</span>
+  </div>
+
+  <!-- 05 -->
+  <div class="card">
+    <div class="cell" id="frame-05">
+      <div class="headline" style="top:7cqw;font-size:12cqw;">You decide<br><span style="color:var(--minder-violet)">what leads.</span></div>
+      <div class="sub" style="top:31cqw;font-size:4.6cqw;">then, on the Undo beat: “Undo anytime.”</div>
+      <!-- Informational hotspot (252,518.3 84×185.3) → centre ≈ 66.8% x, 63.9% y -->
+      <div class="phone zoom" style="top:42cqw;--ox:66.8%;--oy:63.9%;--s:1.45;"><img src="assets/stills/step-05.jpg" alt="Swipe drawer with Informational"></div>
+      <div class="ripple" style="left:60cqw;top:129cqw;width:18cqw;height:18cqw;"></div>
+      
+    </div>
+    <div class="label"><span>05 · You decide</span><span>f5-control · 12.6–17.8 s</span></div>
+    <p class="note"><b>Swipe opens the drawer, punch toward Informational, ripple on the tap.</b> Headline swaps to “Undo anytime.” as the banner appears; ripple on Undo. Footage: master 35.0–42.4 s at 1.4×.</p>
+    <span class="chip">crossfade →</span>
+  </div>
+
+  <!-- 06 -->
+  <div class="card">
+    <div class="cell" id="frame-06">
+      <img src="assets/app-icon.png" alt="Minder app icon"
+           style="position:absolute;left:50%;top:52cqw;transform:translateX(-50%);width:34cqw;border-radius:7.6cqw;box-shadow:0 3cqw 7cqw rgba(33,30,45,.18);">
+      <div class="headline" style="top:96cqw;text-align:center;font-size:17cqw;">Minder</div>
+      <div class="sub" style="top:118cqw;text-align:center;font-size:6.2cqw;">Your whole day, one glance.</div>
+      <div style="position:absolute;left:50%;top:140cqw;transform:translateX(-50%);background:var(--minder-ink);color:var(--minder-surface);font-weight:800;font-size:5cqw;border-radius:99px;padding:2.6cqw 6cqw;white-space:nowrap;">On the App Store</div>
+    </div>
+    <div class="label"><span>06 · Minder</span><span>f6-outro · 17.8–21.2 s</span></div>
+    <p class="note"><b>The icon blooms from 0, then the wordmark, the line, and the pill settle in sequence.</b> Held for the last second: the film's one still beat.</p>
+    <span class="chip x">social only · end</span>
+  </div>
+
+  <!-- Seam map -->
+  <div class="card">
+    <div class="cell seams">
+      <h3>Seam map</h3>
+      <div class="strip">
+        <div><span>01 → 02</span><span class="muted">hard cut · downbeat</span></div>
+        <div><span>02 → 03</span><span class="muted">hard cut · phone stays put</span></div>
+        <div><span>03 → 04</span><span class="muted">hard cut into the punch</span></div>
+        <div><span>04 → 05</span><span class="muted">hard cut · headline exits up</span></div>
+        <div><span>05 → 06</span><span class="muted">crossfade 0.4 s</span></div>
+      </div>
+      <p class="muted">Hero prop: the phone, beats 2–5. One direction rule: content exits upward. Held frame: the last second of 06.</p>
+    </div>
+    <div class="label"><span>Seams</span><span>whole film</span></div>
+  </div>
+
+  <!-- Tokens -->
+  <div class="card">
+    <div class="cell tokens">
+      <h3>Tokens</h3>
+      <div class="sw">
+        <div><i style="background:#f8f5ef"></i><span>canvas</span></div>
+        <div><i style="background:#211e2d"></i><span>ink</span></div>
+        <div><i style="background:#4d465f"></i><span>violet</span></div>
+        <div><i style="background:#a56f18"></i><span>gold (in-app only)</span></div>
+      </div>
+      <p><b style="font-weight:900;font-size:22px">Nunito 900</b> headlines · <b>700</b> lines</p>
+      <p class="muted">From the app's asset catalog. Bans: no drawn UI, no glow, no gradient type, no emoji, no slideshow, no screensaver motion.</p>
+    </div>
+    <div class="label"><span>Tokens</span><span>frame.md</span></div>
+  </div>
+
+</div>
+</body>
+</html>

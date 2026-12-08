@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Minder Trusted Day synthetic fixture schema",
+  "type": "object",
+  "required": ["schemaVersion", "scenarioID", "syntheticData", "configuredSources", "sourceSnapshots", "dayViews", "relationships", "cases"],
+  "properties": {
+    "schemaVersion": { "const": "trusted-day-fixture-v1" },
+    "scenarioID": { "type": "string" },
+    "syntheticData": { "const": true },
+    "configuredSources": { "type": "array" },
+    "sourceSnapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "adapterKind", "configuredScope", "permissionState", "refreshState", "completeness", "observedAt", "lastSuccessfulObservationAt", "retainedEvidencePolicy", "issueReason", "recoveryRoute", "sourceVersion", "evidenceIDs", "records"],
+        "properties": {
+          "retainedEvidencePolicy": { "enum": ["doNotDisplay", "labeledLastKnown"] },
+          "recoveryRoute": { "type": "object", "required": ["kind", "opaqueRouteID"] }
+        }
+      }
+    },
+    "dayViews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "membership"],
+        "properties": {
+          "membership": {
+            "oneOf": [
+              { "type": "object", "required": ["kind"], "properties": { "kind": { "const": "allConfigured" } } },
+              { "type": "object", "required": ["kind", "sourceIDs"], "properties": { "kind": { "const": "exact" }, "sourceIDs": { "type": "array", "minItems": 1 } } }
+            ]
+          },
+          "kind": { "enum": ["builtInAllSources", "saved"] }
+        }
+      }
+    },
+    "relationships": { "type": "array" },
+    "cases": { "type": "array" }
+  },
+  "$comment": "The Swift test validator is the executable subset. Fixture tokens mirror contract v1, but JSON Schema validation does not ship in the app."
+}

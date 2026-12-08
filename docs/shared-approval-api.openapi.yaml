@@ -1,0 +1,71 @@
+openapi: 3.1.0
+info:
+  title: Minder shared approval API
+  version: 0.1.0-unimplemented
+  description: Future contract only. Calendar payloads and Calendar writes are prohibited.
+servers:
+  - url: https://api.example.invalid
+security: [{ bearerAuth: [] }]
+paths:
+  /families:
+    post:
+      operationId: createFamily
+      responses: { '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Family' } } } }, '401': { $ref: '#/components/responses/Unauthorized' } }
+  /families/{familyId}/invites:
+    post:
+      operationId: createInvite
+      parameters: [{ $ref: '#/components/parameters/FamilyId' }, { $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/InviteCreate' } } } }
+      responses: { '201': { description: Created }, '403': { $ref: '#/components/responses/Forbidden' }, '409': { $ref: '#/components/responses/Conflict' } }
+  /invites/{inviteToken}/accept:
+    post:
+      operationId: acceptInvite
+      parameters: [{ name: inviteToken, in: path, required: true, schema: { type: string } }, { $ref: '#/components/parameters/IdempotencyKey' }]
+      responses: { '200': { description: Membership active, content: { application/json: { schema: { $ref: '#/components/schemas/Membership' } } } }, '410': { $ref: '#/components/responses/Gone' } }
+  /families/{familyId}/proposals:
+    get:
+      operationId: listProposals
+      parameters: [{ $ref: '#/components/parameters/FamilyId' }]
+      responses: { '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Proposal' } } } } }, '403': { $ref: '#/components/responses/Forbidden' } }
+    post:
+      operationId: createProposal
+      parameters: [{ $ref: '#/components/parameters/FamilyId' }, { $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ProposalCreate' } } } }
+      responses: { '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Proposal' } } } }, '409': { $ref: '#/components/responses/Conflict' }, '422': { $ref: '#/components/responses/Invalid' } }
+  /families/{familyId}/proposals/{proposalId}/decision:
+    post:
+      operationId: decideProposal
+      parameters: [{ $ref: '#/components/parameters/FamilyId' }, { name: proposalId, in: path, required: true, schema: { type: string, format: uuid } }, { $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/DecisionCreate' } } } }
+      responses: { '200': { description: Terminal decision, content: { application/json: { schema: { $ref: '#/components/schemas/DecisionResult' } } } }, '403': { $ref: '#/components/responses/Forbidden' }, '409': { $ref: '#/components/responses/Conflict' }, '422': { $ref: '#/components/responses/Invalid' } }
+  /families/{familyId}/export:
+    post:
+      operationId: requestExport
+      parameters: [{ $ref: '#/components/parameters/FamilyId' }, { $ref: '#/components/parameters/IdempotencyKey' }]
+      responses: { '202': { description: Requested }, '403': { $ref: '#/components/responses/Forbidden' } }
+  /families/{familyId}/deletion-requests:
+    post:
+      operationId: requestFamilyDeletion
+      parameters: [{ $ref: '#/components/parameters/FamilyId' }, { $ref: '#/components/parameters/IdempotencyKey' }]
+      responses: { '202': { description: Deletion pending }, '403': { $ref: '#/components/responses/Forbidden' } }
+components:
+  securitySchemes: { bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT } }
+  parameters:
+    FamilyId: { name: familyId, in: path, required: true, schema: { type: string, format: uuid } }
+    IdempotencyKey: { name: Idempotency-Key, in: header, required: true, schema: { type: string, minLength: 16, maxLength: 255 } }
+  schemas:
+    Family: { type: object, required: [id, membershipVersion], properties: { id: { type: string, format: uuid }, membershipVersion: { type: integer, minimum: 1 } } }
+    Membership: { type: object, required: [familyId, role, state, version], properties: { familyId: { type: string, format: uuid }, role: { type: string, enum: [owner, editor] }, state: { type: string, enum: [active, left, revoked, deletion_pending] }, version: { type: integer } } }
+    InviteCreate: { type: object, required: [role], properties: { role: { type: string, enum: [editor] } } }
+    ActivityPatch: { type: object, additionalProperties: false, properties: { title: { type: string, maxLength: 500 }, startsAt: { type: string, format: date-time }, endsAt: { type: string, format: date-time }, location: { type: string, maxLength: 500 }, assignedPerson: { type: string, maxLength: 200 }, category: { type: string, maxLength: 100 } }, description: Source-safe Minder fields only; no Calendar identifiers, raw content, or private notes. }
+    ProposalCreate: { type: object, required: [activityId, baseVersion, patch], properties: { activityId: { type: string, format: uuid }, baseVersion: { type: integer, minimum: 1 }, patch: { $ref: '#/components/schemas/ActivityPatch' } } }
+    Proposal: { type: object, required: [id, activityId, baseVersion, patch, state, proposerId], properties: { id: { type: string, format: uuid }, activityId: { type: string, format: uuid }, baseVersion: { type: integer }, patch: { $ref: '#/components/schemas/ActivityPatch' }, state: { type: string, enum: [pending, approved, declined, withdrawn, expired, invalidated] }, proposerId: { type: string, format: uuid }, createdAt: { type: string, format: date-time } } }
+    DecisionCreate: { type: object, required: [decision], properties: { decision: { type: string, enum: [approve, decline] } } }
+    DecisionResult: { type: object, required: [proposalId, state], properties: { proposalId: { type: string, format: uuid }, state: { type: string, enum: [approved, declined] }, appliedVersion: { type: integer } } }
+    Error: { type: object, required: [code, correlationId], properties: { code: { type: string, enum: [UNAUTHORIZED, FORBIDDEN, NOT_FOUND, VERSION_CONFLICT, IDEMPOTENCY_KEY_REUSED, INVALID_REQUEST, INVITE_EXPIRED, DELETION_PENDING] }, correlationId: { type: string } } }
+  responses:
+    Unauthorized: { description: Authentication required, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Forbidden: { description: Active membership or role required, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Conflict: { description: Current version or idempotency conflict, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Invalid: { description: Invalid or prohibited field, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Gone: { description: Expired or consumed invite, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }

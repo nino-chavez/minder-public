@@ -1,0 +1,137 @@
+{
+  "schema": "actor-output-boot/1",
+  "initiative": "minder",
+  "generated_at": "2026-08-24T13:54:45.564Z",
+  "as_of": "d147a12",
+  "recent": [
+    "docs(ios): record Today boundary evidence",
+    "refactor(ios): extract Today presentation boundary",
+    "docs(ios): record reusable routine evidence",
+    "fix(ios): roll back failed routine saves",
+    "fix(ios): surface routine persistence failures"
+  ],
+  "account": {
+    "decisions": [
+      {
+        "path": "decisions/",
+        "exists": true,
+        "entries": 7
+      }
+    ],
+    "config": [
+      {
+        "path": "blueprint.yml",
+        "exists": true
+      }
+    ],
+    "requirements": [
+      {
+        "path": "docs/product-requirements.md",
+        "exists": true
+      }
+    ],
+    "requirements_traceability": [
+      {
+        "path": "docs/requirements-traceability.md",
+        "exists": true
+      }
+    ],
+    "native_implementation": [
+      {
+        "path": "docs/native-technical-implementation.md",
+        "exists": true
+      }
+    ],
+    "native_test_strategy": [
+      {
+        "path": "docs/native-test-strategy.md",
+        "exists": true
+      }
+    ],
+    "definition_of_done": [
+      {
+        "path": "docs/definition-of-done.md",
+        "exists": true
+      }
+    ],
+    "implementation_handoff": [
+      {
+        "path": "docs/implementation-handoff.md",
+        "exists": true
+      }
+    ]
+  },
+  "actors": [
+    {
+      "id": "maintainer",
+      "kind": "human",
+      "evidence": "intrinsic",
+      "outcomes": [
+        "recover-context"
+      ]
+    },
+    {
+      "id": "next-agent",
+      "kind": "agent",
+      "evidence": "intrinsic",
+      "outcomes": [
+        "bootstrap"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "id": "recovery-brief",
+      "type": "recovery-brief",
+      "status": "ready",
+      "serves": [
+        "maintainer.recover-context"
+      ]
+    },
+    {
+      "id": "boot-packet",
+      "type": "agent-boot-packet",
+      "status": "ready",
+      "serves": [
+        "next-agent.bootstrap"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "file": "decisions/0001-pilot-and-product-boundary.md",
+      "title": "ADR-0001 — Start with a nanny workflow inside a family logistics product"
+    },
+    {
+      "file": "decisions/0002-calendar-authority-and-input-safety.md",
+      "title": "ADR-0002 — Import the schedule, then protect the source"
+    },
+    {
+      "file": "decisions/0003-use-blueprint-lean.md",
+      "title": "ADR-0003 — Use Blueprint lean; let agents execute inside it"
+    },
+    {
+      "file": "decisions/0004-defer-native-framework.md",
+      "title": "ADR-0004 — Defer the native framework until device facts are known"
+    },
+    {
+      "file": "decisions/0005-commit-to-build-and-use-feedback-for-direction.md",
+      "title": "ADR-0005 — Commit to the build; use family feedback to shape it"
+    },
+    {
+      "file": "decisions/0006-use-swiftui-for-ios-first-pilot.md",
+      "title": "ADR-0006 — Use SwiftUI for the iOS-first personal pilot"
+    },
+    {
+      "file": "decisions/0007-use-minder-as-working-product-language.md",
+      "title": "ADR-0007 — Use Minder as the working product language"
+    }
+  ],
+  "verdict": {
+    "state": "PASS",
+    "route": "actor-output",
+    "errors": [],
+    "pendings": [],
+    "warns": []
+  }
+}

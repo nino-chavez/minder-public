@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "trusted-day-travel-evaluation-v1",
+  "syntheticData": true,
+  "cases": [
+    {
+      "id": "TD-FX-12",
+      "kind": "flight",
+      "target": { "recordKind": "calendarEvent", "occurrence": "travel|flight-12|900" },
+      "observedAtMinute": 500,
+      "maximumEvidenceAgeSeconds": 3600,
+      "sources": [
+        { "id": "20000000-0000-4000-8000-000000000001", "sourceVersion": "flight-v1", "occurrence": "travel|flight-12|900", "fields": [{ "meaning": "departure", "instantMinute": 900 }] },
+        { "id": "20000000-0000-4000-8000-000000000002", "sourceVersion": "flight-v2", "occurrence": "travel|flight-12|900", "fields": [{ "meaning": "boarding", "instantMinute": 840 }] },
+        { "id": "20000000-0000-4000-8000-000000000003", "sourceVersion": "flight-v3", "occurrence": "travel|flight-12|900", "fields": [{ "meaning": "checkInDeadline", "instantMinute": 765 }] }
+      ],
+      "airport": { "name": "Synthetic International", "address": "1 Terminal Way", "latitude": 41.9742, "longitude": -87.9073, "evidenceID": "airport-reviewed-v1" },
+      "profile": { "securityCheckInBufferSeconds": 1800, "parkingTransitBufferSeconds": 900, "personalBufferSeconds": 1500, "preferredAirportArrivalLeadSeconds": 7200 },
+      "route": { "occurrence": "travel|flight-12|900", "destinationLatitude": 41.9742, "destinationLongitude": -87.9073, "travelSeconds": 3300, "calculatedAtMinute": 500, "expectedDepartureMinute": 640, "expectedArrivalMinute": 695 }
+    },
+    {
+      "id": "TD-FX-13",
+      "kind": "ordinary",
+      "target": { "recordKind": "calendarEvent", "occurrence": "synthetic|ordinary-13|1800036000" },
+      "observedAtMinute": 500,
+      "sources": [
+        { "id": "20000000-0000-4000-8000-000000000013", "sourceVersion": "ordinary-v1", "occurrence": "synthetic|ordinary-13|1800036000", "fields": [{ "meaning": "start", "instantMinute": 600 }] }
+      ],
+      "ordinary": { "startMinute": 600, "destination": { "name": "Synthetic Field", "address": "13 Practice Road", "latitude": 41.881, "longitude": -87.623 }, "routeSeconds": 1200, "calculatedAtMinute": 500 }
+    }
+  ]
+}

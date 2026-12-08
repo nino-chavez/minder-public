@@ -1,0 +1,21 @@
+# Prototype accessibility checklist
+
+- [ ] A skip link reaches the main content.
+- [ ] Each route has one `h1` and a logical heading order.
+- [ ] Interactive targets are at least 44 by 44 CSS pixels.
+- [ ] Keyboard focus is visible and not hidden by sticky elements.
+- [ ] The flow works at 320 CSS pixels without horizontal scrolling.
+- [ ] Text remains usable at 200% text size and 400% browser zoom.
+- [ ] At 400% zoom, every route reflows without horizontal page scrolling; secondary navigation moves into an accessible overflow control.
+- [ ] Status never relies on color alone; use an icon and a word.
+- [ ] Save success is announced and focus returns to the changed activity.
+- [ ] Validation errors are summarized and associated with their fields.
+- [ ] Reduced-motion preferences remove nonessential transitions.
+- [ ] Empty evidence says “Not observed yet,” not zero.
+- [ ] External directions links identify that they open a map service.
+- [ ] The visible map label stays short while the accessible name includes the exact destination and map service.
+- [ ] Packing rows expose a semantic checked state and use the full row as a touch target.
+- [ ] Packing, completion, and local-detail removal announce state changes and provide a visible Undo path.
+- [ ] Every swipe, long-press, or drag shortcut has an equivalent visible control and keyboard path.
+- [ ] Dragging is limited to app-owned routine or packing order and has a non-drag alternative.
+- [ ] Android system Back and iOS edge gestures are not intercepted by custom horizontal swipes.

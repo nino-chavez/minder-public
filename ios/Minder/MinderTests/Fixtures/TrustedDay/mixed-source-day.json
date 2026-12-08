@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": "trusted-day-fixture-v1",
+  "scenarioID": "mixed-source-day-v1",
+  "syntheticData": true,
+  "configuredSources": [
+    {
+      "id": "work-calendar",
+      "displayName": "Northwind Work",
+      "adapterKind": "calendar",
+      "exactSourceIdentity": "opaque-source-work-calendar"
+    },
+    {
+      "id": "personal-calendar",
+      "displayName": "Cedar Personal",
+      "adapterKind": "calendar",
+      "exactSourceIdentity": "opaque-source-personal-calendar"
+    },
+    {
+      "id": "family-calendar",
+      "displayName": "Maple Family",
+      "adapterKind": "calendar",
+      "exactSourceIdentity": "opaque-source-family-calendar"
+    },
+    {
+      "id": "minder-tasks",
+      "displayName": "Minder tasks",
+      "adapterKind": "minder",
+      "exactSourceIdentity": "opaque-source-minder-tasks"
+    },
+    {
+      "id": "trip-record",
+      "displayName": "Minder Trip",
+      "adapterKind": "trip",
+      "exactSourceIdentity": "opaque-source-trip-record"
+    },
+    {
+      "id": "selected-intake",
+      "displayName": "Selected intake",
+      "adapterKind": "selectedIntake",
+      "exactSourceIdentity": "opaque-source-selected-intake"
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "id": "snapshot-work-v1",
+      "observedAt": "2026-09-14T06:00:00-05:00",
+      "records": [
+        {
+          "id": "work-design-review",
+          "evidenceID": "10000000-0000-4000-8000-000000000001",
+          "title": "Project Juniper review",
+          "start": "2026-09-14T09:00:00-05:00",
+          "end": "2026-09-14T10:00:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        },
+        {
+          "id": "work-mirror-review",
+          "evidenceID": "10000000-0000-4000-8000-000000000002",
+          "title": "Juniper customer review",
+          "start": "2026-09-14T13:00:00-05:00",
+          "end": "2026-09-14T14:00:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        },
+        {
+          "id": "work-private-conflict",
+          "evidenceID": "10000000-0000-4000-8000-000000000003",
+          "title": "Compensation planning",
+          "start": "2026-09-14T16:00:00-05:00",
+          "end": "2026-09-14T17:00:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        },
+        {
+          "id": "work-ambiguous-flight",
+          "evidenceID": "10000000-0000-4000-8000-000000000004",
+          "title": "Flight NW 481",
+          "start": "2026-09-14T18:00:00-05:00",
+          "end": "2026-09-14T20:00:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        }
+      ],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-14T06:00:00-05:00",
+      "sourceVersion": "work-v1",
+      "evidenceIDs": [
+        "10000000-0000-4000-8000-000000000001",
+        "10000000-0000-4000-8000-000000000002",
+        "10000000-0000-4000-8000-000000000003",
+        "10000000-0000-4000-8000-000000000004"
+      ],
+      "adapterKind": "calendar",
+      "configuredScope": {
+        "id": "work-calendar",
+        "displayName": "Northwind Work",
+        "adapterKind": "calendar",
+        "exactSourceIdentity": "opaque-source-work-calendar"
+      }
+    },
+    {
+      "id": "snapshot-personal-v1",
+      "observedAt": "2026-09-14T06:00:00-05:00",
+      "records": [
+        {
+          "id": "personal-mirror-review",
+          "evidenceID": "10000000-0000-4000-8000-000000000005",
+          "title": "Customer review",
+          "start": "2026-09-14T13:00:00-05:00",
+          "end": "2026-09-14T14:00:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        },
+        {
+          "id": "personal-coincidental-overlap",
+          "evidenceID": "10000000-0000-4000-8000-000000000006",
+          "title": "Vet appointment",
+          "start": "2026-09-14T09:00:00-05:00",
+          "end": "2026-09-14T09:30:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        }
+      ],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-14T06:00:00-05:00",
+      "sourceVersion": "personal-v1",
+      "evidenceIDs": [
+        "10000000-0000-4000-8000-000000000005",
+        "10000000-0000-4000-8000-000000000006"
+      ],
+      "adapterKind": "calendar",
+      "configuredScope": {
+        "id": "personal-calendar",
+        "displayName": "Cedar Personal",
+        "adapterKind": "calendar",
+        "exactSourceIdentity": "opaque-source-personal-calendar"
+      }
+    },
+    {
+      "id": "snapshot-family-v1",
+      "observedAt": "2026-09-14T06:00:00-05:00",
+      "records": [
+        {
+          "id": "family-pickup",
+          "evidenceID": "10000000-0000-4000-8000-000000000007",
+          "title": "Avery pickup",
+          "start": "2026-09-14T16:00:00-05:00",
+          "end": "2026-09-14T16:30:00-05:00",
+          "recordKind": "calendarEvent",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        }
+      ],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-14T06:00:00-05:00",
+      "sourceVersion": "family-v1",
+      "evidenceIDs": [
+        "10000000-0000-4000-8000-000000000007"
+      ],
+      "adapterKind": "calendar",
+      "configuredScope": {
+        "id": "family-calendar",
+        "displayName": "Maple Family",
+        "adapterKind": "calendar",
+        "exactSourceIdentity": "opaque-source-family-calendar"
+      }
+    },
+    {
+      "id": "snapshot-tasks-v1",
+      "observedAt": "2026-09-14T06:00:00-05:00",
+      "records": [
+        {
+          "id": "task-prepare-review",
+          "evidenceID": "10000000-0000-4000-8000-000000000008",
+          "title": "Prepare Juniper notes",
+          "start": null,
+          "end": null,
+          "recordKind": "minderTask",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        }
+      ],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-14T06:00:00-05:00",
+      "sourceVersion": "tasks-v1",
+      "evidenceIDs": [
+        "10000000-0000-4000-8000-000000000008"
+      ],
+      "adapterKind": "minder",
+      "configuredScope": {
+        "id": "minder-tasks",
+        "displayName": "Minder tasks",
+        "adapterKind": "minder",
+        "exactSourceIdentity": "opaque-source-minder-tasks"
+      }
+    },
+    {
+      "id": "snapshot-trip-v1",
+      "observedAt": "2026-09-14T06:00:00-05:00",
+      "records": [],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-14T06:00:00-05:00",
+      "sourceVersion": "trip-v1",
+      "evidenceIDs": [],
+      "adapterKind": "trip",
+      "configuredScope": {
+        "id": "trip-record",
+        "displayName": "Minder Trip",
+        "adapterKind": "trip",
+        "exactSourceIdentity": "opaque-source-trip-record"
+      }
+    },
+    {
+      "id": "snapshot-intake-v1",
+      "observedAt": "2026-09-14T06:00:00-05:00",
+      "records": [
+        {
+          "id": "intake-juniper-link",
+          "evidenceID": "10000000-0000-4000-8000-000000000009",
+          "title": "Juniper review link",
+          "start": null,
+          "end": null,
+          "recordKind": "selectedIntake",
+          "fieldVisibility": {
+            "title": "neverCrossView",
+            "start": "activeView",
+            "end": "activeView"
+          }
+        }
+      ],
+      "refreshState": "current",
+      "retainedEvidencePolicy": "doNotDisplay",
+      "issueReason": null,
+      "recoveryRoute": {
+        "kind": "none",
+        "opaqueRouteID": null
+      },
+      "permissionState": "authorized",
+      "completeness": "complete",
+      "lastSuccessfulObservationAt": "2026-09-14T06:00:00-05:00",
+      "sourceVersion": "intake-v1",
+      "evidenceIDs": [
+        "10000000-0000-4000-8000-000000000009"
+      ],
+      "adapterKind": "selectedIntake",
+      "configuredScope": {
+        "id": "selected-intake",
+        "displayName": "Selected intake",
+        "adapterKind": "selectedIntake",
+        "exactSourceIdentity": "opaque-source-selected-intake"
+      }
+    }
+  ],
+  "dayViews": [
+    {
+      "id": "all-sources",
+      "name": "All sources",
+      "membership": {
+        "kind": "allConfigured"
+      },
+      "kind": "builtInAllSources"
+    },
+    {
+      "id": "work-view",
+      "name": "Work",
+      "membership": {
+        "kind": "exact",
+        "sourceIDs": [
+          "work-calendar",
+          "minder-tasks",
+          "selected-intake"
+        ]
+      },
+      "kind": "saved"
+    },
+    {
+      "id": "family-view",
+      "name": "Family",
+      "membership": {
+        "kind": "exact",
+        "sourceIDs": [
+          "family-calendar",
+          "minder-tasks"
+        ]
+      },
+      "kind": "saved"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "relation-mirror",
+      "recordIDs": [
+        "work-mirror-review",
+        "personal-mirror-review"
+      ],
+      "state": "sameCommitment",
+      "reviewState": "reviewed",
+      "evidenceSignature": "mirror-v1"
+    },
+    {
+      "id": "relation-coincidental",
+      "recordIDs": [
+        "work-design-review",
+        "personal-coincidental-overlap"
+      ],
+      "state": "separate",
+      "reviewState": "reviewed",
+      "evidenceSignature": "coincidental-v1"
+    },
+    {
+      "id": "relation-related-task",
+      "recordIDs": [
+        "work-mirror-review",
+        "task-prepare-review",
+        "intake-juniper-link"
+      ],
+      "state": "related",
+      "reviewState": "reviewed",
+      "evidenceSignature": "related-v1"
+    },
+    {
+      "id": "relation-material-conflict",
+      "recordIDs": [
+        "work-private-conflict",
+        "family-pickup"
+      ],
+      "state": "conflict",
+      "reviewState": "unresolved",
+      "evidenceSignature": "conflict-v1"
+    },
+    {
+      "id": "relation-changed",
+      "recordIDs": [
+        "work-mirror-review",
+        "personal-mirror-review"
+      ],
+      "state": "unresolved",
+      "reviewState": "needsReview",
+      "evidenceSignature": "mirror-v2-changed"
+    }
+  ],
+  "cases": [
+    {
+      "id": "TD-FX-01",
+      "name": "mixed All sources",
+      "capabilityIDs": [
+        "TD-01",
+        "TD-44"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "work-design-review",
+          "work-mirror-review",
+          "personal-mirror-review",
+          "family-pickup",
+          "task-prepare-review",
+          "intake-juniper-link"
+        ],
+        "relationshipStates": [
+          "sameCommitment",
+          "related",
+          "separate",
+          "conflict",
+          "unresolved"
+        ],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 0,
+        "reviews": []
+      }
+    },
+    {
+      "id": "TD-FX-02",
+      "name": "Work view keeps private external conflict generic",
+      "capabilityIDs": [
+        "TD-44",
+        "TD-45",
+        "TD-46"
+      ],
+      "activeDayViewID": "work-view",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 3
+        },
+        "projectionRecordIDs": [
+          "work-design-review",
+          "work-mirror-review",
+          "work-private-conflict",
+          "task-prepare-review",
+          "intake-juniper-link"
+        ],
+        "relationshipStates": [
+          "conflict"
+        ],
+        "crossViewWarnings": [
+          {
+            "allowedSourceLabel": "Maple Family",
+            "allowedOverlapWindow": null,
+            "reason": "overlappingTime",
+            "freshness": "current",
+            "reviewRoute": {
+              "kind": "openExactReview",
+              "opaqueRouteID": "conflict-work-private-conflict"
+            },
+            "visibleTarget": {
+              "opaqueID": "work-private-conflict",
+              "kind": "calendarEvent"
+            },
+            "id": "20000000-0000-4000-8000-000000000002"
+          }
+        ],
+        "excludedSourceCount": 3,
+        "reviews": []
+      }
+    },
+    {
+      "id": "TD-FX-03",
+      "name": "Family view never leaks private work title",
+      "capabilityIDs": [
+        "TD-44",
+        "TD-46"
+      ],
+      "activeDayViewID": "family-view",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 7
+        },
+        "projectionRecordIDs": [
+          "family-pickup",
+          "task-prepare-review"
+        ],
+        "relationshipStates": [
+          "conflict"
+        ],
+        "crossViewWarnings": [
+          {
+            "allowedSourceLabel": "Northwind Work",
+            "allowedOverlapWindow": null,
+            "reason": "overlappingTime",
+            "freshness": "current",
+            "reviewRoute": {
+              "kind": "openExactReview",
+              "opaqueRouteID": "conflict-family-pickup"
+            },
+            "visibleTarget": {
+              "opaqueID": "family-pickup",
+              "kind": "calendarEvent"
+            },
+            "id": "20000000-0000-4000-8000-000000000003"
+          }
+        ],
+        "excludedSourceCount": 4,
+        "reviews": []
+      }
+    },
+    {
+      "id": "TD-FX-04",
+      "name": "Unavailable included source makes view partial",
+      "capabilityIDs": [
+        "TD-01",
+        "TD-45"
+      ],
+      "activeDayViewID": "work-view",
+      "featureEnabled": true,
+      "sourceStates": [
+        {
+          "sourceID": "work-calendar",
+          "permissionState": "authorized",
+          "refreshState": "removed",
+          "completeness": "unavailable",
+          "lastSuccessfulObservationAt": "2026-09-14T05:45:00-05:00",
+          "retainedEvidencePolicy": "labeledLastKnown",
+          "issueReason": "removed",
+          "recoveryRoute": {
+            "kind": "viewSource",
+            "opaqueRouteID": "source-work-calendar"
+          }
+        }
+      ],
+      "expected": {
+        "viewCompleteness": "partial",
+        "safetyCoverage": "limited",
+        "affectedItemCount": {
+          "state": "unknown"
+        },
+        "projectionRecordIDs": [
+          "task-prepare-review",
+          "intake-juniper-link"
+        ],
+        "relationshipStates": [],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 3,
+        "reviews": []
+      }
+    },
+    {
+      "id": "TD-FX-05",
+      "name": "Unavailable excluded source limits conflict checks",
+      "capabilityIDs": [
+        "TD-01",
+        "TD-45"
+      ],
+      "activeDayViewID": "work-view",
+      "featureEnabled": true,
+      "sourceStates": [
+        {
+          "sourceID": "family-calendar",
+          "permissionState": "unavailable",
+          "refreshState": "failed",
+          "completeness": "unavailable",
+          "lastSuccessfulObservationAt": "2026-09-14T05:45:00-05:00",
+          "retainedEvidencePolicy": "labeledLastKnown",
+          "issueReason": "unavailable",
+          "recoveryRoute": {
+            "kind": "openSettings",
+            "opaqueRouteID": "source-family-calendar"
+          }
+        }
+      ],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "limited",
+        "affectedItemCount": {
+          "state": "unknown"
+        },
+        "projectionRecordIDs": [
+          "work-design-review",
+          "work-mirror-review",
+          "task-prepare-review",
+          "intake-juniper-link"
+        ],
+        "relationshipStates": [],
+        "crossViewWarnings": [
+          {
+            "allowedSourceLabel": "Maple Family",
+            "allowedOverlapWindow": null,
+            "reason": "unavailableComparisonEvidence",
+            "freshness": "failed",
+            "reviewRoute": {
+              "kind": "openSettings",
+              "opaqueRouteID": "source-family-calendar"
+            },
+            "visibleTarget": {
+              "opaqueID": "work-design-review",
+              "kind": "calendarEvent"
+            },
+            "id": "20000000-0000-4000-8000-000000000005"
+          }
+        ],
+        "excludedSourceCount": 3,
+        "reviews": []
+      }
+    },
+    {
+      "id": "TD-FX-06",
+      "name": "Inspected mirror retains both source records",
+      "capabilityIDs": [
+        "TD-02",
+        "TD-03"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "work-mirror-review",
+          "personal-mirror-review"
+        ],
+        "relationshipStates": [
+          "sameCommitment"
+        ],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 0,
+        "reviews": [
+          {
+            "relationshipID": "relation-mirror",
+            "choices": [
+              "showTogether",
+              "defer",
+              "dismiss"
+            ],
+            "evidenceSignature": "mirror-v1",
+            "deterministicExplanation": {
+              "templateID": "trusted-day.relation-mirror",
+              "evidenceIDs": [
+                "10000000-0000-4000-8000-000000000002",
+                "10000000-0000-4000-8000-000000000005"
+              ]
+            },
+            "visibleEffect": "showTogetherInMinder",
+            "scope": "minderPresentationOnly",
+            "hardExclusions": [],
+            "decisionResult": "recoveryAvailable",
+            "selectedChoice": "showTogether",
+            "recovery": {
+              "kind": "openExactReview",
+              "opaqueRecoveryID": "recovery-relation-mirror"
+            },
+            "exactTargets": [
+              {
+                "opaqueID": "work-mirror-review",
+                "kind": "calendarEvent"
+              },
+              {
+                "opaqueID": "personal-mirror-review",
+                "kind": "calendarEvent"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TD-FX-07",
+      "name": "Coincidental overlap stays separate",
+      "capabilityIDs": [
+        "TD-02",
+        "TD-04"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "work-design-review",
+          "personal-coincidental-overlap"
+        ],
+        "relationshipStates": [
+          "separate"
+        ],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 0,
+        "reviews": [
+          {
+            "relationshipID": "relation-coincidental",
+            "choices": [
+              "keepSeparate",
+              "defer",
+              "dismiss"
+            ],
+            "evidenceSignature": "coincidental-v1",
+            "deterministicExplanation": {
+              "templateID": "trusted-day.relation-coincidental",
+              "evidenceIDs": [
+                "10000000-0000-4000-8000-000000000001",
+                "10000000-0000-4000-8000-000000000006"
+              ]
+            },
+            "visibleEffect": "retainSeparateMinderRows",
+            "scope": "minderPresentationOnly",
+            "hardExclusions": [
+              "userKeptSeparate"
+            ],
+            "decisionResult": "minderOwnedChangeApplied",
+            "selectedChoice": "keepSeparate",
+            "recovery": {
+              "kind": "undo",
+              "opaqueRecoveryID": "recovery-relation-coincidental"
+            },
+            "exactTargets": [
+              {
+                "opaqueID": "work-design-review",
+                "kind": "calendarEvent"
+              },
+              {
+                "opaqueID": "personal-coincidental-overlap",
+                "kind": "calendarEvent"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TD-FX-08",
+      "name": "Related task remains its own row",
+      "capabilityIDs": [
+        "TD-03",
+        "TD-05"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "work-mirror-review",
+          "task-prepare-review",
+          "intake-juniper-link"
+        ],
+        "relationshipStates": [
+          "related"
+        ],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 0,
+        "reviews": [
+          {
+            "relationshipID": "relation-related-task",
+            "choices": [
+              "linkRelated",
+              "edit",
+              "defer",
+              "dismiss"
+            ],
+            "evidenceSignature": "related-v1",
+            "deterministicExplanation": {
+              "templateID": "trusted-day.relation-related-task",
+              "evidenceIDs": [
+                "10000000-0000-4000-8000-000000000002",
+                "10000000-0000-4000-8000-000000000008",
+                "10000000-0000-4000-8000-000000000009"
+              ]
+            },
+            "visibleEffect": "linkDistinctMinderRows",
+            "scope": "minderPresentationOnly",
+            "hardExclusions": [],
+            "decisionResult": "recoveryAvailable",
+            "selectedChoice": "linkRelated",
+            "recovery": {
+              "kind": "openExactReview",
+              "opaqueRecoveryID": "recovery-relation-related-task"
+            },
+            "exactTargets": [
+              {
+                "opaqueID": "work-mirror-review",
+                "kind": "calendarEvent"
+              },
+              {
+                "opaqueID": "task-prepare-review",
+                "kind": "minderTask"
+              },
+              {
+                "opaqueID": "intake-juniper-link",
+                "kind": "selectedIntake"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TD-FX-09",
+      "name": "Material conflict remains unresolved",
+      "capabilityIDs": [
+        "TD-04",
+        "TD-05"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "work-private-conflict",
+          "family-pickup"
+        ],
+        "relationshipStates": [
+          "conflict"
+        ],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 0,
+        "reviews": [
+          {
+            "relationshipID": "relation-material-conflict",
+            "choices": [
+              "reviewSource",
+              "edit",
+              "defer",
+              "dismiss"
+            ],
+            "evidenceSignature": "conflict-v1",
+            "deterministicExplanation": {
+              "templateID": "trusted-day.relation-material-conflict",
+              "evidenceIDs": [
+                "10000000-0000-4000-8000-000000000003",
+                "10000000-0000-4000-8000-000000000007"
+              ]
+            },
+            "visibleEffect": "retainConflictWithLocalPresentation",
+            "scope": "minderPresentationOnly",
+            "hardExclusions": [
+              "conflictingField"
+            ],
+            "decisionResult": "recoveryAvailable",
+            "selectedChoice": "reviewSource",
+            "recovery": {
+              "kind": "openExactReview",
+              "opaqueRecoveryID": "recovery-relation-material-conflict"
+            },
+            "exactTargets": [
+              {
+                "opaqueID": "work-private-conflict",
+                "kind": "calendarEvent"
+              },
+              {
+                "opaqueID": "family-pickup",
+                "kind": "calendarEvent"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TD-FX-10",
+      "name": "Changed evidence invalidates prior relationship",
+      "capabilityIDs": [
+        "TD-05",
+        "TD-06"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "work-mirror-review",
+          "personal-mirror-review"
+        ],
+        "relationshipStates": [
+          "unresolved"
+        ],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 0,
+        "reviews": [
+          {
+            "relationshipID": "relation-changed",
+            "choices": [
+              "reviewSource",
+              "edit",
+              "defer",
+              "dismiss"
+            ],
+            "evidenceSignature": "mirror-v2-changed",
+            "deterministicExplanation": {
+              "templateID": "trusted-day.relation-changed",
+              "evidenceIDs": [
+                "10000000-0000-4000-8000-000000000002",
+                "10000000-0000-4000-8000-000000000005"
+              ]
+            },
+            "visibleEffect": "noChange",
+            "scope": "minderPresentationOnly",
+            "hardExclusions": [
+              "changedEvidence"
+            ],
+            "decisionResult": "recoveryAvailable",
+            "selectedChoice": "reviewSource",
+            "recovery": {
+              "kind": "openExactReview",
+              "opaqueRecoveryID": "recovery-relation-changed"
+            },
+            "exactTargets": [
+              {
+                "opaqueID": "work-mirror-review",
+                "kind": "calendarEvent"
+              },
+              {
+                "opaqueID": "personal-mirror-review",
+                "kind": "calendarEvent"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TD-FX-11",
+      "name": "Keep separate survives until evidence changes",
+      "capabilityIDs": [
+        "TD-04",
+        "TD-06"
+      ],
+      "activeDayViewID": "all-sources",
+      "featureEnabled": true,
+      "sourceStates": [],
+      "expected": {
+        "viewCompleteness": "current",
+        "safetyCoverage": "complete",
+        "affectedItemCount": {
+          "state": "known",
+          "value": 0
+        },
+        "projectionRecordIDs": [
+          "work-design-review",
+          "personal-coincidental-overlap"
+        ],
+        "relationshipStates": [
+          "separate"
+        ],
+        "crossViewWarnings": [],
+        "excludedSourceCount": 0,
+        "reviews": [
+          {
+            "relationshipID": "relation-coincidental",
+            "choices": [
+              "keepSeparate",
+              "defer",
+              "dismiss"
+            ],
+            "evidenceSignature": "coincidental-v1",
+            "deterministicExplanation": {
+              "templateID": "trusted-day.relation-coincidental",
+              "evidenceIDs": [
+                "10000000-0000-4000-8000-000000000001",
+                "10000000-0000-4000-8000-000000000006"
+              ]
+            },
+            "visibleEffect": "retainSeparateMinderRows",
+            "scope": "minderPresentationOnly",
+            "hardExclusions": [
+              "userKeptSeparate"
+            ],
+            "decisionResult": "minderOwnedChangeApplied",
+            "selectedChoice": "keepSeparate",
+            "recovery": {
+              "kind": "undo",
+              "opaqueRecoveryID": "recovery-relation-coincidental"
+            },
+            "exactTargets": [
+              {
+                "opaqueID": "work-design-review",
+                "kind": "calendarEvent"
+              },
+              {
+                "opaqueID": "personal-coincidental-overlap",
+                "kind": "calendarEvent"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

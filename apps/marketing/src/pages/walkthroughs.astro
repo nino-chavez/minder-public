@@ -1,0 +1,77 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import { demos } from '@/content/site';
+
+const walkthroughs = [
+  {
+    number: '01', title: 'Create an activity or task',
+    summary: 'Choose what it is, then decide when it happens.',
+    steps: ['Choose Add activity or Add task.', 'Enter a title. You can switch between Activity and Task in the editor.', 'For an activity, choose Date and time, All day, or Unscheduled. Tasks have no date or time.', 'Check the details and save. Find tasks and unscheduled activities in Later on Today.'],
+    result: 'An unscheduled activity stays an activity. You can add its timing later.',
+  },
+  {
+    number: '02', title: 'Bring your calendars together',
+    summary: 'Choose which calendars belong in your day.',
+    steps: ['Choose the calendars Minder may read.', 'Set each calendar to My day or Reference.', 'Return to Today for what is happening now and next.', 'Open an activity and tap its location. Choose location if prompted, then open Maps.'],
+    result: 'Minder shows your calendar events. To change the originals, open Calendar.',
+  },
+  {
+    number: '03', title: 'Start with text you already have',
+    summary: 'Turn a note or message into a draft you can check.',
+    steps: ['Open the Add menu and choose Add from text.', 'Choose Paste text or Choose a text file.', 'Read the proposed title, time, place, and notes.', 'Correct the details, then save the draft.'],
+    result: 'You decide what becomes part of your day.',
+  },
+  {
+    number: '04', title: 'Add a travel confirmation',
+    summary: 'Keep travel details with the activity they belong to.',
+    steps: ['Start a new activity.', 'Open the optional details and choose Paste a travel confirmation.', 'Paste the confirmation and review the proposed itinerary.', 'Correct the travel details before saving.'],
+    result: 'The reviewed travel details stay with your activity.',
+  },
+  {
+    number: '05', title: 'Share from another app',
+    summary: 'Send just the information you want Minder to use.',
+    steps: ['Select text, a web link, an image, or a readable document.', 'Choose Add to Minder in the Share sheet.', 'Check the draft and fill in missing details.', 'Save it, or keep it for review later.'],
+    result: 'A shared item waits for your review before it becomes a plan.',
+  },
+  {
+    number: '06', title: 'Prepare and adjust',
+    summary: 'Bring the right things and make room when the day changes.',
+    steps: ['Open an activity for notes, people, packing, reminders, or tasks.', 'Apply a reusable routine when you need the same preparation again.', 'Check off a packed item or hide an activity for today.', 'Use Undo if you change your mind after applying a routine or hiding an activity.'],
+    result: 'Your preparation stays with the activity. Your calendar event stays unchanged.',
+  },
+] as const;
+---
+<MarketingLayout title="Walkthroughs" description="Step-by-step walkthroughs of the core Minder v1 planning flows." path="/walkthroughs/">
+  <header class="page-hero shell">
+    <p class="eyebrow">Everyday flows</p>
+    <h1>See what happens before you install.</h1>
+    <p class="lede">Follow the steps for adding plans, bringing in information, and preparing for the day. Try the browser demo below with fictional details.</p>
+  </header>
+
+  <section class="watch-today shell" aria-labelledby="watch-today-title">
+    <video src="/media/minder-tutorial-today.mp4" poster="/media/minder-tutorial-today-poster.jpg" width="720" height="1280" controls playsinline preload="none" aria-describedby="watch-today-body"></video>
+    <div>
+      <p class="eyebrow">Watch first · 25 seconds</p>
+      <h2 id="watch-today-title">Using Today.</h2>
+      <p id="watch-today-body">A screen recording from the app with a fictional sample day. See what's happening now, scroll through the rest of the day, open an activity's details, keep a card off Up Next, and undo it. Each step is captioned.</p>
+      <a class="button secondary" href="/walkthroughs/today/">Step through it at your own pace</a>
+    </div>
+  </section>
+
+  <div class="walkthrough-catalog shell">
+    {walkthroughs.map((item) => (
+      <section class="walkthrough-card" aria-labelledby={`walkthrough-${item.number}`}>
+        <div class="walkthrough-intro"><span>{item.number}</span><div><p class="eyebrow">Walkthrough</p><h2 id={`walkthrough-${item.number}`}>{item.title}</h2><p>{item.summary}</p></div></div>
+        <ol>{item.steps.map((step) => <li>{step}</li>)}</ol>
+        <p class="walkthrough-result"><strong>Result</strong>{item.result}</p>
+      </section>
+    ))}
+  </div>
+
+  <section class="section shell" aria-labelledby="preview-heading">
+    <div class="section-heading"><p class="eyebrow">Interactive example</p><h2 id="preview-heading">Follow one day through Minder.</h2><p>Run Today, review before saving, and reuse preparation in one browser journey. Every detail is fictional; this is not a recording of the native app.</p></div>
+    <div class="demo-grid">
+      {demos.map((demo) => <a class="demo-card" href={demo.href}><span class="sample-label">Interactive example · fictional details</span><h3>{demo.title}</h3><p>{demo.body}</p><strong>Open this chapter <span aria-hidden="true">→</span></strong></a>)}
+    </div>
+  </section>
+</MarketingLayout>

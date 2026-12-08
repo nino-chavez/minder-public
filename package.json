@@ -1,0 +1,18 @@
+{
+  "name": "minder-workspace",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "derive": "BP=\"${BLUEPRINT_HOME:-$HOME/Workspace/dev/tools/blueprint}\"; node \"${BP/#\\~/$HOME}/template/tools/lib/account-derive.mjs\" --root .",
+    "dev": "npm run dev -w apps/portal",
+    "build": "npm run build -w apps/portal",
+    "typecheck": "npm run typecheck -w apps/portal",
+    "dev:marketing": "npm run dev -w apps/marketing",
+    "build:marketing": "npm run build -w apps/marketing && npm run check:static -w apps/marketing",
+    "typecheck:marketing": "npm run typecheck -w apps/marketing",
+    "build:all": "npm run build && npm run build:marketing"
+  }
+}

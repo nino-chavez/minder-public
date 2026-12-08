@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head>
+<body>
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; src: url("assets/fonts/Nunito.ttf") format("truetype"); font-weight: 200 900; font-display: block; }
+    #f5-control { position: absolute; inset: 0; background: #f8f5ef; container-type: size;
+      font-family: Nunito, sans-serif; color: #211e2d; overflow: hidden; }
+    #f5-control .head { position: absolute; left: 7cqw; right: 7cqw; top: 5.5cqh; height: 16cqh;
+      display: flex; flex-direction: column; justify-content: flex-end; }
+    #f5-control .h { display: block; font-weight: 900; letter-spacing: -0.02em; line-height: 1.0;
+      font-size: min(12.5cqw, 6.6cqh); }
+    #f5-control .accent { color: #4d465f; }
+    #f5-control .phone { position: absolute; left: 0; right: 0; margin: 0 auto; top: 24cqh; height: 71cqh;
+      aspect-ratio: 440 / 956; border-radius: 3.6cqh; overflow: hidden; background: #fffdf8;
+      box-shadow: 0 2.2cqh 5cqh rgba(33,30,45,.18), 0 0 0 1px #d5ceda; }
+    #f5-control .cam { position: absolute; inset: 0; transform-origin: 66.8% 63.9%; }
+    #f5-control video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #f5-control .ripple { position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%;
+      border: 0.55cqh solid #4d465f; box-shadow: 0 0 0 0.8cqh rgba(77,70,95,.18);
+      margin-left: -11%; margin-top: -11%; opacity: 0; }
+    #f5-control .brand { position: absolute; left: 7cqw; top: 3.2cqh; display: flex; align-items: center; gap: 1.1cqh;
+      font-weight: 900; letter-spacing: -0.01em; font-size: min(5.6cqw, 3cqh); color: #211e2d; }
+    #f5-control .brand img { display: var(--brand-icon-display, block); height: 1.25em; width: 1.25em; border-radius: 22%;
+      box-shadow: 0 0.3cqh 0.9cqh rgba(33,30,45,.16); }
+    #f5-control .fixture { position: absolute; left: 7cqw; bottom: 1.8cqh; font-size: min(4cqw, 2.1cqh);
+      font-weight: 700; color: #59536b; letter-spacing: 0.01em; }
+  </style>
+  <div data-hf-id="hf-cl9t" id="f5-control" data-composition-id="f5-control" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-gskx" class="brand" id="f5-control-brand"><img data-hf-id="hf-gcfa" src="assets/app-icon.png" alt="">Minder</div>
+    <div data-hf-id="hf-z992" class="head"><div data-hf-id="hf-lh33" style="position:relative;height:100%;"><div data-hf-id="hf-kumw" id="f5-l1" style="position:absolute;left:0;right:0;bottom:0;"><span data-hf-id="hf-nnku" class="h">Make a change.</span><span data-hf-id="hf-tudc" class="h accent">Undo it.</span></div><div data-hf-id="hf-yi7l" id="f5-l2" style="position:absolute;left:0;right:0;bottom:0;opacity:0;"><span data-hf-id="hf-lup5" class="h">Undo</span><span data-hf-id="hf-ve48" class="h accent">available.</span></div><div id="f5-l3" style="position:absolute;left:0;right:0;bottom:0;opacity:0;"><span class="h">Back in</span><span class="h accent">Up Next.</span></div></div></div>
+    <div data-hf-id="hf-s7bq" class="phone" id="f5-control-phone">
+      <div data-hf-id="hf-vltz" class="cam" id="f5-control-cam" data-layout-allow-overflow="">
+        <video data-hf-id="hf-iwg1" id="f5-control-video" class="clip" src="assets/clips/f5.mp4" data-start="0" data-duration="5.29" data-track-index="0" muted playsinline></video>
+        <img id="f5-restored-hold" class="clip" src="assets/stills/f5-restored.png" alt="Gymnastics restored to Up Next" data-start="5.29" data-duration="1.50" data-track-index="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div data-hf-id="hf-j87d" class="ripple" id="f5-ripple1" style="left:66.8%;top:63.9%;"></div>
+      <div data-hf-id="hf-6y1r" class="ripple" id="f5-ripple2" style="left:29.5%;top:90.8%;"></div>
+    </div>
+    <div class="fixture">Sample day · fictional details</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f5-l1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.0);
+    tl.fromTo("#f5-ripple1", { scale: 0.5, opacity: 0 }, { keyframes: [{ scale: 0.9, opacity: 1, duration: 0.12 }, { scale: 1.35, opacity: 0, duration: 0.4 }], ease: "power2.out" }, 2.1);
+    tl.to("#f5-l1", { opacity: 0, y: -24, duration: 0.2, ease: "power2.in" }, 3.4);
+    tl.fromTo("#f5-l2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.58);
+    tl.fromTo("#f5-ripple2", { scale: 0.5, opacity: 0 }, { keyframes: [{ scale: 0.9, opacity: 1, duration: 0.12 }, { scale: 1.3, opacity: 0, duration: 0.3 }], ease: "power2.out" }, 4.85);
+    tl.to("#f5-l2", { opacity: 0, duration: 0.12 }, 5.17);
+    tl.fromTo("#f5-l3", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.29);
+    window.__timelines["f5-control"] = tl;
+  </script>
+</template>
+</body></html>

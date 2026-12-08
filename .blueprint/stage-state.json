@@ -1,0 +1,25 @@
+{
+  "cursor": 3,
+  "advancedTo": "Prototype",
+  "assertions": {
+    "sensor-wired": {
+      "evidence": "Operator-provided evidence from August 21, 2026: the Debug build was built, signed, installed, and launched on Harper's iPhone, and a selected disposable calendar was read successfully. Travel, notifications, dictation, accessibility, and Slice 1 acceptance remain open.",
+      "at": "2026-08-21T19:20:24.162Z"
+    }
+  },
+  "reviews": {
+    "pilot-profile": {
+      "reviewer": "pilot-profile-lock-reviewer",
+      "reviewerHash": "bd4def957708d55434bf782f13cbb289c66a9ef415f05986d82bbc617016168a",
+      "fingerprint": "b62754e7246dfb412325cdd4ce0ad1e940f841fddd600c66cb0b25fb155e95b8",
+      "status": "PASS",
+      "at": "2026-08-21T19:20:24.162Z"
+    }
+  },
+  "history": [
+    {
+      "stage": 0,
+      "at": "2026-08-21T19:20:24.162Z"
+    }
+  ]
+}

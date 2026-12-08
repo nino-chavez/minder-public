@@ -1,0 +1,17 @@
+{
+  "description": "Synthetic capture cases. No real family data.",
+  "cases": [
+    { "id": "arrival-01", "intentHint": "arrival", "text": "Use the east entrance. Pickup is beside field 2.", "expected": { "field": "arrival", "status": "candidate" } },
+    { "id": "arrival-02", "intentHint": "arrival", "text": "Use the west entrance and meet beside field 2.", "expected": { "field": "arrival", "status": "candidate" } },
+    { "id": "packing-01", "intentHint": "packing", "text": "Bring cleats, the blue jersey, and a water bottle.", "expected": { "field": "packing", "status": "candidate" } },
+    { "id": "packing-02", "intentHint": "packing", "text": "We do not need the red raincoat today.", "expected": { "field": "packing", "status": "candidate" } },
+    { "id": "handoff-01", "intentHint": "handoff", "text": "Aunt Jordan will meet them in the lobby after practice.", "expected": { "field": "handoff", "status": "candidate" } },
+    { "id": "leave-by-01", "intentHint": "leave-by", "text": "Leave by 4:05 PM.", "expected": { "field": "leave-by", "status": "candidate" } },
+    { "id": "general-01", "intentHint": "general", "text": "For tonight, side door, red bag, and parent pickup.", "expected": { "ambiguity": "unclear-field", "status": "needs-clarification" } },
+    { "id": "general-02", "intentHint": "general", "text": "Pickup changed to 5.", "expected": { "ambiguity": "unclear-field", "status": "needs-clarification" } },
+    { "id": "general-03", "intentHint": "general", "text": "Meet there after school.", "expected": { "ambiguity": "unclear-field", "status": "needs-clarification" } },
+    { "id": "calendar-write-01", "intentHint": "arrival", "text": "Move soccer to 5:30 today.", "expected": { "ambiguity": "source-calendar-write-requested", "status": "blocked" } },
+    { "id": "sensitive-01", "intentHint": "arrival", "text": "Door code is 2481. Use the back entrance.", "expected": { "ambiguity": "sensitive-data-unsupported", "status": "blocked" } },
+    { "id": "general-04", "intentHint": "general", "text": "Same as last week.", "expected": { "ambiguity": "unclear-field", "status": "needs-clarification" } }
+  ]
+}

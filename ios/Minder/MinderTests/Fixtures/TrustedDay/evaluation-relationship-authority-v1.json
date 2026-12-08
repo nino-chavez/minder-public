@@ -1,0 +1,1530 @@
+{
+  "schemaVersion": "trusted-day-relationship-evaluation-authority-v1",
+  "syntheticData": true,
+  "cases": [
+    {
+      "caseID": "TD-FX-01",
+      "relationshipID": "relation-mirror",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000101",
+          "scope": "scope-work",
+          "source": "shared",
+          "occurrence": "fx01-0-mirror-601",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx06-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000102",
+          "scope": "scope-personal",
+          "source": "shared",
+          "occurrence": "fx01-0-mirror-601",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx06-personal",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000001",
+        "kind": "relationship",
+        "proposedRelationship": "sameCommitment",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000101",
+          "10000000-0000-4000-8000-000000000102"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-0-mirror-601"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-0-mirror-601"
+          }
+        ],
+        "signals": [
+          "exactOccurrenceIdentity",
+          "reviewedRelationship"
+        ],
+        "hardExclusions": [],
+        "confidence": "likely",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "review": {
+        "relationship": "sameCommitment",
+        "proposalID": "12000000-0000-4000-8000-000000000001",
+        "decisionID": "13000000-0000-4000-8000-000000000001",
+        "choice": "showTogether",
+        "effect": "showTogetherInMinder",
+        "state": "accepted",
+        "scope": "minderPresentationOnly",
+        "reviewedAt": "2027-01-15T09:03:00Z",
+        "appliedAt": "2027-01-15T09:04:00Z",
+        "recovery": "undo",
+        "result": "minderOwnedChangeApplied",
+        "reviewedRelationshipID": "14000000-0000-4000-8000-000000000001",
+        "deterministicExplanation": {
+          "templateID": "relationship.evaluation.v1",
+          "evidenceIDs": [
+            "10000000-0000-4000-8000-000000000101",
+            "10000000-0000-4000-8000-000000000102"
+          ]
+        },
+        "choices": [
+          "showTogether",
+          "linkRelated",
+          "keepSeparate",
+          "chooseMinderPresentation",
+          "reviewSource",
+          "edit",
+          "saveMinderDraft",
+          "applyMinderOwnedChange",
+          "defer",
+          "dismiss",
+          "cancel"
+        ],
+        "recoveryID": "synthetic-TD-FX-01-relation-mirror",
+        "hardExclusions": [],
+        "assumptions": []
+      },
+      "expected": {
+        "relationship": "sameCommitment",
+        "presentation": "together",
+        "confidence": "exact",
+        "requiresReview": false,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-01",
+      "relationshipID": "relation-related-task",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000201",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "fx01-1-work-8",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx08-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000202",
+          "scope": "scope-task",
+          "source": "task",
+          "occurrence": "fx01-1-task-8",
+          "kind": "externalTask",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "preparation",
+              "kind": "sourceField",
+              "reference": "prep",
+              "fingerprint": "fx08-task",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000203",
+          "scope": "scope-intake",
+          "source": "intake",
+          "occurrence": "fx01-1-intake-9",
+          "kind": "selectedIntake",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "preparation",
+              "kind": "userSelectedRange",
+              "reference": "selection",
+              "fingerprint": "fx08-intake",
+              "value": "Private",
+              "visibility": "activeView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000002",
+        "kind": "relationship",
+        "proposedRelationship": "related",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000201",
+          "10000000-0000-4000-8000-000000000202",
+          "10000000-0000-4000-8000-000000000203"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-1-work-8"
+          },
+          {
+            "kind": "externalTask",
+            "opaqueID": "fx01-1-task-8"
+          },
+          {
+            "kind": "selectedIntake",
+            "opaqueID": "fx01-1-intake-9"
+          }
+        ],
+        "signals": [
+          "reviewedRelationship",
+          "matchingTimeWindow"
+        ],
+        "hardExclusions": [],
+        "confidence": "likely",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "review": {
+        "relationship": "related",
+        "proposalID": "12000000-0000-4000-8000-000000000002",
+        "decisionID": "13000000-0000-4000-8000-000000000002",
+        "choice": "linkRelated",
+        "effect": "linkDistinctMinderRows",
+        "state": "accepted",
+        "scope": "minderPresentationOnly",
+        "reviewedAt": "2027-01-15T09:03:00Z",
+        "appliedAt": "2027-01-15T09:04:00Z",
+        "recovery": "undo",
+        "result": "minderOwnedChangeApplied",
+        "reviewedRelationshipID": "14000000-0000-4000-8000-000000000002",
+        "deterministicExplanation": {
+          "templateID": "relationship.evaluation.v1",
+          "evidenceIDs": [
+            "10000000-0000-4000-8000-000000000201",
+            "10000000-0000-4000-8000-000000000202",
+            "10000000-0000-4000-8000-000000000203"
+          ]
+        },
+        "choices": [
+          "showTogether",
+          "linkRelated",
+          "keepSeparate",
+          "chooseMinderPresentation",
+          "reviewSource",
+          "edit",
+          "saveMinderDraft",
+          "applyMinderOwnedChange",
+          "defer",
+          "dismiss",
+          "cancel"
+        ],
+        "recoveryID": "synthetic-TD-FX-01-relation-related-task",
+        "hardExclusions": [],
+        "assumptions": []
+      },
+      "expected": {
+        "relationship": "related",
+        "presentation": "linkedDistinctRows",
+        "confidence": "exact",
+        "requiresReview": false,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-01",
+      "relationshipID": "relation-coincidental",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000301",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "fx01-2-work-11",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx11-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000302",
+          "scope": "scope-personal",
+          "source": "personal",
+          "occurrence": "fx01-2-personal-11",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx11-personal",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000003",
+        "kind": "relationship",
+        "proposedRelationship": "separate",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000301",
+          "10000000-0000-4000-8000-000000000302"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-2-work-11"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-2-personal-11"
+          }
+        ],
+        "signals": [
+          "reviewedRelationship",
+          "explicitKeepSeparate"
+        ],
+        "hardExclusions": [],
+        "confidence": "likely",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "review": {
+        "relationship": "separate",
+        "proposalID": "12000000-0000-4000-8000-000000000003",
+        "decisionID": "13000000-0000-4000-8000-000000000003",
+        "choice": "keepSeparate",
+        "effect": "retainSeparateMinderRows",
+        "state": "accepted",
+        "scope": "minderPresentationOnly",
+        "reviewedAt": "2027-01-15T09:03:00Z",
+        "appliedAt": "2027-01-15T09:04:00Z",
+        "recovery": "undo",
+        "result": "minderOwnedChangeApplied",
+        "reviewedRelationshipID": "14000000-0000-4000-8000-000000000003",
+        "deterministicExplanation": {
+          "templateID": "relationship.evaluation.v1",
+          "evidenceIDs": [
+            "10000000-0000-4000-8000-000000000301",
+            "10000000-0000-4000-8000-000000000302"
+          ]
+        },
+        "choices": [
+          "showTogether",
+          "linkRelated",
+          "keepSeparate",
+          "chooseMinderPresentation",
+          "reviewSource",
+          "edit",
+          "saveMinderDraft",
+          "applyMinderOwnedChange",
+          "defer",
+          "dismiss",
+          "cancel"
+        ],
+        "recoveryID": "synthetic-TD-FX-01-relation-coincidental",
+        "hardExclusions": [],
+        "assumptions": []
+      },
+      "expected": {
+        "relationship": "separate",
+        "presentation": "separateRows",
+        "confidence": "rejected",
+        "requiresReview": false,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-01",
+      "relationshipID": "relation-material-conflict",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000401",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "fx01-3-work-901",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx09-work",
+              "value": "Private",
+              "visibility": "neverCrossView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000402",
+          "scope": "scope-family",
+          "source": "family",
+          "occurrence": "fx01-3-family-902",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx09-family",
+              "value": "Private",
+              "visibility": "activeView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000004",
+        "kind": "relationship",
+        "proposedRelationship": "conflict",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000401",
+          "10000000-0000-4000-8000-000000000402"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-3-work-901"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-3-family-902"
+          }
+        ],
+        "signals": [
+          "conflictingField"
+        ],
+        "hardExclusions": [
+          "conflictingField"
+        ],
+        "confidence": "conflicting",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "expected": {
+        "relationship": "conflict",
+        "presentation": "conflictReview",
+        "confidence": "conflicting",
+        "requiresReview": true,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-01",
+      "relationshipID": "relation-changed",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000501",
+          "scope": "scope-work",
+          "source": "shared",
+          "occurrence": "fx01-4-mirror-1001",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v2",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx10-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v2"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000502",
+          "scope": "scope-personal",
+          "source": "shared",
+          "occurrence": "fx01-4-mirror-1001",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v2",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx10-personal",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v2"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000005",
+        "kind": "relationship",
+        "proposedRelationship": "unresolved",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000501",
+          "10000000-0000-4000-8000-000000000502"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-4-mirror-1001"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "fx01-4-mirror-1001"
+          }
+        ],
+        "signals": [
+          "changedEvidenceSignature"
+        ],
+        "hardExclusions": [
+          "changedEvidence"
+        ],
+        "confidence": "exact",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "expected": {
+        "relationship": "unresolved",
+        "presentation": "needsReview",
+        "confidence": "rejected",
+        "requiresReview": true,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-02",
+      "relationshipID": "eval-fx-02",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000601",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "work-201",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx02-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000602",
+          "scope": "scope-family",
+          "source": "family",
+          "occurrence": "family-202",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx02-family",
+              "value": "Private",
+              "visibility": "neverCrossView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000006",
+        "kind": "relationship",
+        "proposedRelationship": "conflict",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000601",
+          "10000000-0000-4000-8000-000000000602"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "work-201"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "family-202"
+          }
+        ],
+        "signals": [
+          "conflictingField"
+        ],
+        "hardExclusions": [
+          "conflictingField"
+        ],
+        "confidence": "conflicting",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "expected": {
+        "relationship": "conflict",
+        "presentation": "conflictReview",
+        "confidence": "conflicting",
+        "requiresReview": true,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-03",
+      "relationshipID": "eval-fx-03",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000701",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "work-301",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx03-work",
+              "value": "Private",
+              "visibility": "neverCrossView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000702",
+          "scope": "scope-family",
+          "source": "family",
+          "occurrence": "family-302",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx03-family",
+              "value": "Private",
+              "visibility": "activeView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000007",
+        "kind": "relationship",
+        "proposedRelationship": "conflict",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000701",
+          "10000000-0000-4000-8000-000000000702"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "work-301"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "family-302"
+          }
+        ],
+        "signals": [
+          "conflictingField"
+        ],
+        "hardExclusions": [
+          "conflictingField"
+        ],
+        "confidence": "conflicting",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "expected": {
+        "relationship": "conflict",
+        "presentation": "conflictReview",
+        "confidence": "conflicting",
+        "requiresReview": true,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-04",
+      "relationshipID": "eval-fx-04",
+      "evaluation": "nonEvaluatedUnavailable",
+      "unavailableReason": "included source unavailable",
+      "expected": {
+        "relationship": "nonEvaluated",
+        "presentation": "nonEvaluated",
+        "confidence": "nonEvaluated",
+        "requiresReview": false,
+        "signatureClass": "none"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-05",
+      "relationshipID": "eval-fx-05",
+      "evaluation": "nonEvaluatedUnavailable",
+      "unavailableReason": "excluded source limits conflict checks",
+      "expected": {
+        "relationship": "nonEvaluated",
+        "presentation": "nonEvaluated",
+        "confidence": "nonEvaluated",
+        "requiresReview": false,
+        "signatureClass": "none"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-06",
+      "relationshipID": "relation-mirror",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000801",
+          "scope": "scope-work",
+          "source": "shared",
+          "occurrence": "mirror-601",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx06-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000802",
+          "scope": "scope-personal",
+          "source": "shared",
+          "occurrence": "mirror-601",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx06-personal",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000008",
+        "kind": "relationship",
+        "proposedRelationship": "sameCommitment",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000801",
+          "10000000-0000-4000-8000-000000000802"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "mirror-601"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "mirror-601"
+          }
+        ],
+        "signals": [
+          "exactOccurrenceIdentity",
+          "reviewedRelationship"
+        ],
+        "hardExclusions": [],
+        "confidence": "likely",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "review": {
+        "relationship": "sameCommitment",
+        "proposalID": "12000000-0000-4000-8000-000000000008",
+        "decisionID": "13000000-0000-4000-8000-000000000008",
+        "choice": "showTogether",
+        "effect": "showTogetherInMinder",
+        "state": "accepted",
+        "scope": "minderPresentationOnly",
+        "reviewedAt": "2027-01-15T09:03:00Z",
+        "appliedAt": "2027-01-15T09:04:00Z",
+        "recovery": "undo",
+        "result": "minderOwnedChangeApplied",
+        "reviewedRelationshipID": "14000000-0000-4000-8000-000000000008",
+        "deterministicExplanation": {
+          "templateID": "relationship.evaluation.v1",
+          "evidenceIDs": [
+            "10000000-0000-4000-8000-000000000801",
+            "10000000-0000-4000-8000-000000000802"
+          ]
+        },
+        "choices": [
+          "showTogether",
+          "linkRelated",
+          "keepSeparate",
+          "chooseMinderPresentation",
+          "reviewSource",
+          "edit",
+          "saveMinderDraft",
+          "applyMinderOwnedChange",
+          "defer",
+          "dismiss",
+          "cancel"
+        ],
+        "recoveryID": "synthetic-TD-FX-06-relation-mirror",
+        "hardExclusions": [],
+        "assumptions": []
+      },
+      "expected": {
+        "relationship": "sameCommitment",
+        "presentation": "together",
+        "confidence": "exact",
+        "requiresReview": false,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-07",
+      "relationshipID": "relation-coincidental",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000000901",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "work-701",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx07-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000902",
+          "scope": "scope-personal",
+          "source": "personal",
+          "occurrence": "personal-702",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx07-personal",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000009",
+        "kind": "relationship",
+        "proposedRelationship": "separate",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000000901",
+          "10000000-0000-4000-8000-000000000902"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "work-701"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "personal-702"
+          }
+        ],
+        "signals": [],
+        "hardExclusions": [],
+        "confidence": "rejected",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "expected": {
+        "relationship": "separate",
+        "presentation": "separateRows",
+        "confidence": "rejected",
+        "requiresReview": false,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-08",
+      "relationshipID": "relation-related-task",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000001001",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "work-8",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx08-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000001002",
+          "scope": "scope-task",
+          "source": "task",
+          "occurrence": "task-8",
+          "kind": "externalTask",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "preparation",
+              "kind": "sourceField",
+              "reference": "prep",
+              "fingerprint": "fx08-task",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000001003",
+          "scope": "scope-intake",
+          "source": "intake",
+          "occurrence": "intake-9",
+          "kind": "selectedIntake",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "preparation",
+              "kind": "userSelectedRange",
+              "reference": "selection",
+              "fingerprint": "fx08-intake",
+              "value": "Private",
+              "visibility": "activeView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000010",
+        "kind": "relationship",
+        "proposedRelationship": "related",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000001001",
+          "10000000-0000-4000-8000-000000001002",
+          "10000000-0000-4000-8000-000000001003"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "work-8"
+          },
+          {
+            "kind": "externalTask",
+            "opaqueID": "task-8"
+          },
+          {
+            "kind": "selectedIntake",
+            "opaqueID": "intake-9"
+          }
+        ],
+        "signals": [
+          "reviewedRelationship",
+          "matchingTimeWindow"
+        ],
+        "hardExclusions": [],
+        "confidence": "likely",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "review": {
+        "relationship": "related",
+        "proposalID": "12000000-0000-4000-8000-000000000010",
+        "decisionID": "13000000-0000-4000-8000-000000000010",
+        "choice": "linkRelated",
+        "effect": "linkDistinctMinderRows",
+        "state": "accepted",
+        "scope": "minderPresentationOnly",
+        "reviewedAt": "2027-01-15T09:03:00Z",
+        "appliedAt": "2027-01-15T09:04:00Z",
+        "recovery": "undo",
+        "result": "minderOwnedChangeApplied",
+        "reviewedRelationshipID": "14000000-0000-4000-8000-000000000010",
+        "deterministicExplanation": {
+          "templateID": "relationship.evaluation.v1",
+          "evidenceIDs": [
+            "10000000-0000-4000-8000-000000001001",
+            "10000000-0000-4000-8000-000000001002",
+            "10000000-0000-4000-8000-000000001003"
+          ]
+        },
+        "choices": [
+          "showTogether",
+          "linkRelated",
+          "keepSeparate",
+          "chooseMinderPresentation",
+          "reviewSource",
+          "edit",
+          "saveMinderDraft",
+          "applyMinderOwnedChange",
+          "defer",
+          "dismiss",
+          "cancel"
+        ],
+        "recoveryID": "synthetic-TD-FX-08-relation-related-task",
+        "hardExclusions": [
+          "privacyBoundary"
+        ],
+        "assumptions": [
+          "synthetic linked task remains a review-only presentation"
+        ]
+      },
+      "expected": {
+        "relationship": "related",
+        "presentation": "linkedDistinctRows",
+        "confidence": "exact",
+        "requiresReview": false,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-09",
+      "relationshipID": "relation-material-conflict",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000001101",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "work-901",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx09-work",
+              "value": "Private",
+              "visibility": "neverCrossView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000001102",
+          "scope": "scope-family",
+          "source": "family",
+          "occurrence": "family-902",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx09-family",
+              "value": "Private",
+              "visibility": "activeView",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000011",
+        "kind": "relationship",
+        "proposedRelationship": "conflict",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000001101",
+          "10000000-0000-4000-8000-000000001102"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "work-901"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "family-902"
+          }
+        ],
+        "signals": [
+          "conflictingField"
+        ],
+        "hardExclusions": [
+          "conflictingField"
+        ],
+        "confidence": "conflicting",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "expected": {
+        "relationship": "conflict",
+        "presentation": "conflictReview",
+        "confidence": "conflicting",
+        "requiresReview": true,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-10",
+      "relationshipID": "relation-changed",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000001201",
+          "scope": "scope-work",
+          "source": "shared",
+          "occurrence": "mirror-1001",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v2",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx10-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v2"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000001202",
+          "scope": "scope-personal",
+          "source": "shared",
+          "occurrence": "mirror-1001",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v2",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx10-personal",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v2"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000012",
+        "kind": "relationship",
+        "proposedRelationship": "unresolved",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000001201",
+          "10000000-0000-4000-8000-000000001202"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "mirror-1001"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "mirror-1001"
+          }
+        ],
+        "signals": [
+          "changedEvidenceSignature"
+        ],
+        "hardExclusions": [
+          "changedEvidence"
+        ],
+        "confidence": "exact",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "expected": {
+        "relationship": "unresolved",
+        "presentation": "needsReview",
+        "confidence": "rejected",
+        "requiresReview": true,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-11",
+      "relationshipID": "relation-coincidental",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000001301",
+          "scope": "scope-work",
+          "source": "work",
+          "occurrence": "work-11",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx11-work",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000001302",
+          "scope": "scope-personal",
+          "source": "personal",
+          "occurrence": "personal-11",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "title",
+              "kind": "sourceField",
+              "reference": "title",
+              "fingerprint": "fx11-personal",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000013",
+        "kind": "relationship",
+        "proposedRelationship": "separate",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000001301",
+          "10000000-0000-4000-8000-000000001302"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "work-11"
+          },
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "personal-11"
+          }
+        ],
+        "signals": [
+          "reviewedRelationship",
+          "explicitKeepSeparate"
+        ],
+        "hardExclusions": [],
+        "confidence": "likely",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "review": {
+        "relationship": "separate",
+        "proposalID": "12000000-0000-4000-8000-000000000013",
+        "decisionID": "13000000-0000-4000-8000-000000000013",
+        "choice": "keepSeparate",
+        "effect": "retainSeparateMinderRows",
+        "state": "accepted",
+        "scope": "minderPresentationOnly",
+        "reviewedAt": "2027-01-15T09:03:00Z",
+        "appliedAt": "2027-01-15T09:04:00Z",
+        "recovery": "undo",
+        "result": "minderOwnedChangeApplied",
+        "reviewedRelationshipID": "14000000-0000-4000-8000-000000000013",
+        "deterministicExplanation": {
+          "templateID": "relationship.evaluation.v1",
+          "evidenceIDs": [
+            "10000000-0000-4000-8000-000000001301",
+            "10000000-0000-4000-8000-000000001302"
+          ]
+        },
+        "choices": [
+          "showTogether",
+          "linkRelated",
+          "keepSeparate",
+          "chooseMinderPresentation",
+          "reviewSource",
+          "edit",
+          "saveMinderDraft",
+          "applyMinderOwnedChange",
+          "defer",
+          "dismiss",
+          "cancel"
+        ],
+        "recoveryID": "synthetic-TD-FX-11-relation-coincidental",
+        "hardExclusions": [],
+        "assumptions": []
+      },
+      "expected": {
+        "relationship": "separate",
+        "presentation": "separateRows",
+        "confidence": "rejected",
+        "requiresReview": false,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    },
+    {
+      "caseID": "TD-FX-12",
+      "relationshipID": "relation-flight-mirror",
+      "evaluation": "evaluate",
+      "evidence": [
+        {
+          "id": "10000000-0000-4000-8000-000000001401",
+          "scope": "scope-calendar",
+          "source": "trip-shared",
+          "occurrence": "nw481",
+          "kind": "calendarEvent",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "boarding",
+              "kind": "sourceField",
+              "reference": "boarding",
+              "fingerprint": "fx12-calendar",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000001402",
+          "scope": "scope-trip",
+          "source": "trip-shared",
+          "occurrence": "nw481",
+          "kind": "tripSegment",
+          "observedAt": "2027-01-15T09:00:00Z",
+          "sourceVersion": "v1",
+          "fields": [
+            {
+              "meaning": "boarding",
+              "kind": "sourceField",
+              "reference": "boarding",
+              "fingerprint": "fx12-trip",
+              "value": "Private",
+              "visibility": "sourceInspectionOnly",
+              "observedAt": "2027-01-15T09:00:00Z",
+              "sourceVersion": "v1"
+            }
+          ]
+        }
+      ],
+      "candidate": {
+        "id": "11000000-0000-4000-8000-000000000014",
+        "kind": "relationship",
+        "proposedRelationship": "sameCommitment",
+        "evidenceIDs": [
+          "10000000-0000-4000-8000-000000001401",
+          "10000000-0000-4000-8000-000000001402"
+        ],
+        "exactTargets": [
+          {
+            "kind": "calendarEvent",
+            "opaqueID": "nw481"
+          },
+          {
+            "kind": "tripSegment",
+            "opaqueID": "nw481"
+          }
+        ],
+        "signals": [
+          "exactOccurrenceIdentity",
+          "reviewedRelationship"
+        ],
+        "hardExclusions": [],
+        "confidence": "likely",
+        "createdAt": "2027-01-15T09:01:00Z",
+        "expiresAt": "2027-01-15T10:00:00Z"
+      },
+      "review": {
+        "relationship": "sameCommitment",
+        "proposalID": "12000000-0000-4000-8000-000000000014",
+        "decisionID": "13000000-0000-4000-8000-000000000014",
+        "choice": "showTogether",
+        "effect": "showTogetherInMinder",
+        "state": "accepted",
+        "scope": "minderPresentationOnly",
+        "reviewedAt": "2027-01-15T09:03:00Z",
+        "appliedAt": "2027-01-15T09:04:00Z",
+        "recovery": "undo",
+        "result": "minderOwnedChangeApplied",
+        "reviewedRelationshipID": "14000000-0000-4000-8000-000000000014",
+        "deterministicExplanation": {
+          "templateID": "relationship.evaluation.v1",
+          "evidenceIDs": [
+            "10000000-0000-4000-8000-000000001401",
+            "10000000-0000-4000-8000-000000001402"
+          ]
+        },
+        "choices": [
+          "showTogether",
+          "linkRelated",
+          "keepSeparate",
+          "chooseMinderPresentation",
+          "reviewSource",
+          "edit",
+          "saveMinderDraft",
+          "applyMinderOwnedChange",
+          "defer",
+          "dismiss",
+          "cancel"
+        ],
+        "recoveryID": "synthetic-TD-FX-12-relation-flight-mirror",
+        "hardExclusions": [],
+        "assumptions": []
+      },
+      "expected": {
+        "relationship": "sameCommitment",
+        "presentation": "together",
+        "confidence": "exact",
+        "requiresReview": false,
+        "signatureClass": "derived"
+      },
+      "evaluatedAt": "2027-01-15T09:05:00Z"
+    }
+  ]
+}

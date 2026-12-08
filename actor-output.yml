@@ -1,0 +1,54 @@
+# actor-output.yml — this initiative's actor-output contract (Blueprint decisions/05).
+# Stamped intrinsic-only: maintainer + next-agent. Add external actors (reviewers,
+# counterparties) WITH evidence as they become real — an assumed actor gates nothing.
+# Validate:  node $BLUEPRINT_HOME/template/tools/lib/actor-output.mjs actor-output.yml --root . --gate
+# Re-derive: node $BLUEPRINT_HOME/template/tools/lib/account-derive.mjs --root .
+
+initiative: minder
+
+account:
+  decisions: decisions/
+  config: blueprint.yml
+  requirements: docs/product-requirements.md
+  requirements_traceability: docs/requirements-traceability.md
+  native_implementation: docs/native-technical-implementation.md
+  native_test_strategy: docs/native-test-strategy.md
+  definition_of_done: docs/definition-of-done.md
+  implementation_handoff: docs/implementation-handoff.md
+
+actors:
+  - id: maintainer
+    kind: human
+    evidence: { status: intrinsic }
+    outcomes:
+      - id: recover-context
+        success:
+          statement: resume work without re-deriving state
+          proof:
+            target: { method: observed-human, signal: operator resumes without re-derivation }
+            interim: { method: cold-agent, signal: cold session resumes from the derived brief alone }
+  - id: next-agent
+    kind: agent
+    evidence: { status: intrinsic }
+    outcomes:
+      - id: bootstrap
+        success:
+          statement: boot with canonical context
+          proof:
+            target: { method: cold-agent, signal: agent cites current state from the boot packet alone }
+
+outputs:
+  - id: recovery-brief
+    type: recovery-brief
+    serves: [maintainer.recover-context]
+    status: ready
+    artifact: derived/recovery-brief.md
+    renderer: derived-markdown
+    clearance: internal
+  - id: boot-packet
+    type: agent-boot-packet
+    serves: [next-agent.bootstrap]
+    status: ready
+    artifact: derived/boot-packet.json
+    renderer: derived-json
+    clearance: internal

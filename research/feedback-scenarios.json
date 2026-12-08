@@ -1,0 +1,109 @@
+{
+  "description": "Short, task-based prototype reviews for the caregiver and family. Use synthetic details only.",
+  "surfaces": [
+    { "id": "caregiver", "label": "Caregiver view" },
+    { "id": "family", "label": "Family view" }
+  ],
+  "scenarios": [
+    {
+      "id": "pilot-01",
+      "category": "caregiver-day",
+      "title": "Get ready for the next activity",
+      "summary": "Hand her the phone on Today. Do not explain the screen first. Ask her to tell you what happens next and get everything ready.",
+      "prerequisites": ["Use the synthetic schedule already shown in the prototype."],
+      "expected_outcome": "Watch whether she finds the next activity, leave-by time, missing detail, and packing list without help.",
+      "surfaces": {
+        "caregiver": {
+          "status": "ready",
+          "demo_url": "/today",
+          "demo_script": [
+            "Tell me what you need to do next.",
+            "Get the bag ready for soccer.",
+            "Show me anything you would need to ask the parent."
+          ],
+          "guide": "What was missing? What did you look for first? What felt like extra work?"
+        }
+      }
+    },
+    {
+      "id": "pilot-02",
+      "category": "caregiver-day",
+      "title": "Turn a parent message into a useful detail",
+      "summary": "Ask her to enter: Use the west entrance and meet beside field 2. She can type, paste, or use keyboard dictation.",
+      "prerequisites": ["Do not explain how Add details works unless she becomes stuck."],
+      "expected_outcome": "Watch whether adding, correcting, reviewing, and saving details match how she would naturally handle a real message.",
+      "surfaces": {
+        "caregiver": {
+          "status": "ready",
+          "demo_url": "/capture",
+          "demo_script": [
+            "Add the arrival instruction to soccer practice.",
+            "Check what will be saved.",
+            "Fix one word before saving it."
+          ],
+          "guide": "What would you have said or typed in real life? Was anything harder than sending a text?"
+        }
+      }
+    },
+    {
+      "id": "pilot-03",
+      "category": "caregiver-day",
+      "title": "Use a packing routine",
+      "summary": "Ask her to prepare the reusable soccer list for today, then decide whether this would save effort next week.",
+      "prerequisites": [],
+      "expected_outcome": "Watch whether routines feel like a useful shortcut or another list she has to maintain.",
+      "surfaces": {
+        "caregiver": {
+          "status": "ready",
+          "demo_url": "/routines",
+          "demo_script": [
+            "Find the soccer routine.",
+            "Use it for today.",
+            "Tell me what you would add, remove, or never maintain."
+          ],
+          "guide": "Ask for the last real activity where someone forgot an item. Rebuild that list together after the task."
+        }
+      }
+    },
+    {
+      "id": "family-01",
+      "category": "family-side",
+      "title": "Review a change from the caregiver",
+      "summary": "Have the pilot user pretend they is showing the family what she changed. Then let a family member review the same proposal separately.",
+      "prerequisites": ["Use the synthetic proposal. Do not enter real family information."],
+      "expected_outcome": "Watch whether both people understand the exact change, its one-activity scope, and that the family calendar is unchanged.",
+      "surfaces": {
+        "family": {
+          "status": "ready",
+          "demo_url": "/review",
+          "demo_script": [
+            "Open the first proposed change.",
+            "Explain what will change and what will stay unchanged.",
+            "Approve it, then use Undo."
+          ],
+          "guide": "Ask each person separately: What decision did you think you were making? What information did you still need?"
+        }
+      }
+    },
+    {
+      "id": "pilot-04",
+      "category": "wrap-up",
+      "title": "Rebuild one real nanny day",
+      "summary": "After the short tasks, use an anonymized copy of one recent day. Let her decide what belongs on Today and what does not.",
+      "prerequisites": ["Replace names, private addresses, access codes, medical details, and other sensitive information."],
+      "expected_outcome": "Leave with specific screen changes and missing functions, not a score for whether she likes the app.",
+      "surfaces": {
+        "caregiver": {
+          "status": "partial",
+          "demo_url": "/today",
+          "demo_script": [
+            "Walk through the last shift from memory.",
+            "Point to where each needed detail would live.",
+            "Name anything that would still require a text, calendar check, or separate app."
+          ],
+          "guide": "Record her exact words, where she hesitates, and what she tries to tap. Do not turn the session into a feature checklist."
+        }
+      }
+    }
+  ]
+}

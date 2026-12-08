@@ -1,0 +1,72 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import { features } from '@/content/site';
+
+const groups = [
+  {
+    title: 'Run the day',
+    items: [
+      ['Right Now and Up Next', 'The strongest parts of Today stay focused on what is happening and what needs attention next.'],
+      ['A chronological day without a second calendar', 'Selected calendar events and activities created in Minder appear together while keeping their source visible.'],
+      ['Tasks without a schedule', 'Tasks and unscheduled activities appear in Later on Today. They have no date or time. An activity can also be unscheduled without becoming a task.'],
+      ['Know where to go', 'Open an activity and tap its location for Maps. If the place is unclear, choose the location first.'],
+      ['Optional leave alerts', 'When a departure time is available, Minder can schedule one replaceable local reminder after asking permission.'],
+    ],
+  },
+  {
+    title: 'Keep the useful details close',
+    items: [
+      ['People, places, notes, and packing', 'Activity details stay collapsed until needed, keeping Today readable without losing the plan behind it.'],
+      ['Reusable routines', 'Apply a preparation list to an activity and undo it if you change your mind.'],
+      ['Recognize your activities', 'Choose an emoji and color for faster recognition without using color as the only meaning.'],
+      ['Priority without deletion', 'Keep an activity for reference or hide it for today, then restore it later.'],
+    ],
+  },
+  {
+    title: 'Bring information into Minder',
+    items: [
+      ['Create an activity or task', 'Choose Activity or Task. Activities can have a date and time, last all day, or stay unscheduled. Tasks have no date or time.'],
+      ['Add from text', 'Paste text or choose a text file, then check the draft. For a new activity, you can also paste a travel confirmation and review its itinerary.'],
+      ['Use the Share sheet', 'Send selected text, a web link, one image, or a readable document to Add to Minder.'],
+      ['Review later when needed', 'Keep a shared item for later and return when you have time to review it.'],
+      ['Correct before saving', 'The review shows missing and uncertain details so the saved value is the value you approved.'],
+    ],
+  },
+  {
+    title: 'Choose what you see',
+    items: [
+      ['Calendar stays read-only', 'Read events from selected calendars. Open Calendar to edit or delete the originals.'],
+      ['My day or Reference', 'Choose whether a selected calendar can lead Right Now, Up Next, and the widget or remain visible for context only.'],
+      ['Local changes can be undone', 'Use Undo after changes such as hiding an activity or applying a routine.'],
+      ['A private Home Screen glance', 'The optional widget keeps notes, people, addresses, and other sensitive details out of the first view.'],
+    ],
+  },
+] as const;
+---
+<MarketingLayout title="Features" description="Explore activities, tasks, calendars, travel details, and preparation in Minder." path="/features/">
+  <header class="page-hero shell">
+    <p class="eyebrow">Minder v1</p>
+    <h1>A planner that keeps the day and its details together.</h1>
+    <p class="lede">See your plans, tasks, and selected calendars together. Open an activity for its people, place, notes, and things to bring.</p>
+  </header>
+
+  <section class="compact-feature-strip shell" aria-label="Feature summary">
+    {features.slice(0, 3).map((feature) => <article><h2>{feature.title}</h2><p>{feature.body}</p></article>)}
+  </section>
+
+  <div class="feature-catalog shell">
+    {groups.map((group, groupIndex) => (
+      <section aria-labelledby={`feature-group-${groupIndex}`}>
+        <div class="catalog-title"><span>{String(groupIndex + 1).padStart(2, '0')}</span><h2 id={`feature-group-${groupIndex}`}>{group.title}</h2></div>
+        <div class="catalog-items">
+          {group.items.map(([title, body]) => <article><h3>{title}</h3><p>{body}</p></article>)}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="inline-cta shell">
+    <div><p class="eyebrow">See the flow</p><h2>The feature list makes more sense in motion.</h2></div>
+    <a class="button primary" href="/walkthroughs/">Open the walkthroughs</a>
+  </section>
+</MarketingLayout>

@@ -1,0 +1,112 @@
+/**
+ * @blueprint/design-tokens — CSS variables
+ *
+ * Canonical surface for tokens. Every other consumer (Tailwind preset,
+ * Svelte components, vanilla HTML in apps/demos) reads through these.
+ *
+ * Color uses OKLCH for perceptually uniform lightness. Derived backgrounds
+ * and foregrounds use `oklch(from var(...) L C h / alpha)` so re-theming
+ * is a single source-color change.
+ *
+ * Namespace: --minder-*. Never collides with merchant
+ * storefront tokens.
+ */
+
+:root {
+  /* -------- Color (OKLCH triplets: lightness chroma hue) -------- */
+
+  /* Brand — teal/cyan; signals "data/subscriptions" */
+  --minder-brand-lch:            0.55 0.13 215;
+  --minder-brand-background-lch: 0.97 0.03 215;
+  --minder-brand-foreground-lch: 0.28 0.06 215;
+
+  /* Semantic state */
+  --minder-success-lch:            0.72 0.17 152;
+  --minder-success-background-lch: 0.97 0.04 152;
+  --minder-success-foreground-lch: 0.32 0.09 152;
+
+  --minder-error-lch:            0.62 0.22 28;
+  --minder-error-background-lch: 0.96 0.04 28;
+  --minder-error-foreground-lch: 0.32 0.12 28;
+
+  --minder-warning-lch:            0.78 0.16 78;
+  --minder-warning-background-lch: 0.97 0.04 78;
+  --minder-warning-foreground-lch: 0.36 0.10 78;
+
+  --minder-info-lch:            0.62 0.13 245;
+  --minder-info-background-lch: 0.97 0.03 245;
+  --minder-info-foreground-lch: 0.32 0.08 245;
+
+  /* Neutral surfaces */
+  --minder-background-lch: 1 0 0;
+  --minder-foreground-lch: 0.16 0 0;
+
+  /* Neutral scale — 100 lightest, 500 darkest before foreground */
+  --minder-contrast-100-lch: 0.96 0 0;
+  --minder-contrast-200-lch: 0.88 0 0;
+  --minder-contrast-300-lch: 0.78 0 0;
+  --minder-contrast-400-lch: 0.62 0 0;
+  --minder-contrast-500-lch: 0.42 0 0;
+
+  /* -------- Typography -------- */
+  --minder-font-heading: 'Inter Display', 'Inter', system-ui, -apple-system, sans-serif;
+  --minder-font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --minder-font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* -------- Motion -------- */
+  --minder-duration-instant:    100ms;
+  --minder-duration-fast:       150ms;
+  --minder-duration-normal:     200ms;
+  --minder-duration-slow:       300ms;
+  --minder-duration-deliberate: 500ms;
+
+  --minder-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --minder-easing-decel:    cubic-bezier(0, 0, 0.2, 1);
+  --minder-easing-accel:    cubic-bezier(0.4, 0, 1, 1);
+  --minder-easing-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* -------- Focus rings -------- */
+  --minder-focus-ring-width:  2px;
+  --minder-focus-ring-offset: 2px;
+  --minder-focus-ring-color:  oklch(var(--minder-brand-lch));
+
+  /* -------- Elevation -------- */
+  --minder-shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.04);
+  --minder-shadow-md: 0 4px 8px -2px oklch(0 0 0 / 0.08), 0 2px 4px -2px oklch(0 0 0 / 0.04);
+  --minder-shadow-lg: 0 12px 24px -8px oklch(0 0 0 / 0.10), 0 4px 8px -4px oklch(0 0 0 / 0.06);
+  --minder-shadow-xl: 0 24px 48px -12px oklch(0 0 0 / 0.14);
+}
+
+/*
+ * Theme = light-mode-first, explicit-opt-in only.
+ *
+ * Dark-mode auto-flip (@media prefers-color-scheme) was removed
+ * 2026-05-20 — the lightness-inversion approach didn't carry the
+ * editorial register and produced an undesigned dark surface.
+ *
+ * Surfaces that explicitly opt in to dark via data-theme="dark"
+ * still get the override block below. A deliberate dark-mode design
+ * pass (correct chroma curves, separate contrast ladder, motion
+ * adjustments) belongs in the Slice 7 brand-identity beat — not as
+ * an automatic side-effect of OS preference.
+ */
+
+[data-theme="light"] {
+  --minder-background-lch: 1 0 0;
+  --minder-foreground-lch: 0.16 0 0;
+  --minder-contrast-100-lch: 0.96 0 0;
+  --minder-contrast-200-lch: 0.88 0 0;
+  --minder-contrast-300-lch: 0.78 0 0;
+  --minder-contrast-400-lch: 0.62 0 0;
+  --minder-contrast-500-lch: 0.42 0 0;
+}
+
+[data-theme="dark"] {
+  --minder-background-lch: 0.16 0 0;
+  --minder-foreground-lch: 0.96 0 0;
+  --minder-contrast-100-lch: 0.22 0 0;
+  --minder-contrast-200-lch: 0.30 0 0;
+  --minder-contrast-300-lch: 0.40 0 0;
+  --minder-contrast-400-lch: 0.56 0 0;
+  --minder-contrast-500-lch: 0.74 0 0;
+}

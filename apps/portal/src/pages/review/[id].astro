@@ -1,0 +1,15 @@
+---
+import PrototypeLayout from '@/layouts/PrototypeLayout.astro';
+import { PrototypeExperience } from '@/components/prototype/PrototypeExperience';
+import { proposalFixtures, proposalIds } from '@/lib/prototype';
+
+export function getStaticPaths() {
+  return proposalIds.map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const proposal = proposalFixtures.find((item) => item.id === id);
+---
+<PrototypeLayout title={proposal ? 'Review change' : 'Proposal'} description="Review one change proposed in Minder." pageId={`review-${id}`}>
+  <PrototypeExperience client:load screen="review-detail" proposalId={id} />
+</PrototypeLayout>

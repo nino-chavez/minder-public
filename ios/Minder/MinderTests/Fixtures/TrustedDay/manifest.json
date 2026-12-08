@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "trusted-day-fixture-v1",
+  "syntheticData": true,
+  "contractVersion": "v1",
+  "files": [
+    {
+      "file": "mixed-source-day.json",
+      "contentID": "trusted-day-mixed-source-v1",
+      "caseIDs": [
+        "TD-FX-01",
+        "TD-FX-02",
+        "TD-FX-03",
+        "TD-FX-04",
+        "TD-FX-05",
+        "TD-FX-06",
+        "TD-FX-07",
+        "TD-FX-08",
+        "TD-FX-09",
+        "TD-FX-10",
+        "TD-FX-11"
+      ],
+      "capabilityIDs": [
+        "TD-01",
+        "TD-02",
+        "TD-03",
+        "TD-04",
+        "TD-05",
+        "TD-06",
+        "TD-44",
+        "TD-45",
+        "TD-46"
+      ],
+      "expectedEvidenceLayer": "focused tests pass"
+    },
+    {
+      "file": "travel-and-feature-flag.json",
+      "contentID": "trusted-day-travel-flag-v1",
+      "caseIDs": [
+        "TD-FX-12",
+        "TD-FX-13",
+        "TD-FX-14"
+      ],
+      "capabilityIDs": [
+        "TD-07",
+        "TD-08",
+        "TD-09",
+        "TD-10",
+        "TD-11",
+        "TD-33"
+      ],
+      "expectedEvidenceLayer": "focused tests pass"
+    }
+  ]
+}

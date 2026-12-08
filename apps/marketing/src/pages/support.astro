@@ -1,0 +1,31 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import { launchStatus } from '@/content/site';
+
+const faqs = [
+  ['Does Minder replace Apple Calendar?', 'No. Minder can read selected calendars and organize their events, but imported events stay read-only. Activities created in Minder remain editable in Minder.'],
+  ['Can I use Minder without connecting a calendar?', 'Yes. You can create activities and tasks directly in Minder.'],
+  ['What is the difference between an activity and a task?', 'An activity is a plan: give it a date and time, mark it all day, or leave it unscheduled. A task is something to finish. Tasks have no date or time and appear in Later on Today. Leaving an activity unscheduled does not turn it into a task.'],
+  ['How do I add text or a travel confirmation?', 'Open the Add menu and choose Add from text to paste text or choose a text file. For travel, start a new activity, open its optional details, and choose Paste a travel confirmation. Check the details before saving.'],
+  ['Why does Minder ask me to review?', 'Review keeps the exact title, time, place, people, and notes visible before a new activity or detail is saved.'],
+  ['Can Minder read my messages or inbox?', 'Not passively. You choose the specific text, link, image, or readable document to send through the Share sheet.'],
+  ['Where is Minder available?', `${launchStatus.detail}`],
+] as const;
+---
+<MarketingLayout title="Support" description="Help and release information for Minder: Your Day." path="/support/">
+  <header class="page-hero shell">
+    <p class="eyebrow">Minder support</p>
+    <h1>Get help with Minder.</h1>
+    <p class="lede">Email <a href="mailto:support@mindyourday.app">support@mindyourday.app</a> with the screen, action, and result you saw.</p>
+  </header>
+
+  <section class="support-card shell">
+    <div><p class="eyebrow">A direct support channel</p><h2>Tell us what happened.</h2><p>Include what you expected and what Minder did instead. Avoid including private calendar, family, access-code, or medical information.</p></div>
+    <a class="button secondary" href="mailto:support@mindyourday.app">Email Minder support</a>
+  </section>
+
+  <section class="faq shell" aria-labelledby="faq-title">
+    <div class="section-heading"><p class="eyebrow">Common questions</p><h2 id="faq-title">Using Minder.</h2></div>
+    {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+  </section>
+</MarketingLayout>

@@ -1,0 +1,936 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D4E5F60708090A0B01 /* MinderShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60708090A0B02 /* MinderShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C0D1E2F30415263748596A01 /* MinderWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C0D1E2F30415263748596A02 /* MinderWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3FB477E6303874B200AD8877 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3FB477CE303874B000AD8877 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3FB477D5303874B000AD8877;
+			remoteInfo = Minder;
+		};
+		3FB477F0303874B200AD8877 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3FB477CE303874B000AD8877 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3FB477D5303874B000AD8877;
+			remoteInfo = Minder;
+		};
+		A1B2C3D4E5F60708090A0B03 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3FB477CE303874B000AD8877 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B2C3D4E5F60708090A0B04;
+			remoteInfo = MinderShare;
+		};
+		C0D1E2F30415263748596A03 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3FB477CE303874B000AD8877 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0D1E2F30415263748596A04;
+			remoteInfo = MinderWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3FB477D6303874B000AD8877 /* Minder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Minder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3FB477E5303874B200AD8877 /* MinderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MinderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3FB477EF303874B200AD8877 /* MinderUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MinderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F60708090A0B02 /* MinderShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MinderShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0D1E2F30415263748596A02 /* MinderWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MinderWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		3FB477D8303874B000AD8877 /* Minder */ = {
+			exceptions = (
+				C0D1E2F30415263748596A16 /* Exceptions for "Minder" folder in "Minder" target */,
+			);
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Minder;
+			sourceTree = "<group>";
+		};
+		3FB477E8303874B200AD8877 /* MinderTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MinderTests;
+			sourceTree = "<group>";
+		};
+		3FB477F2303874B200AD8877 /* MinderUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MinderUITests;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60708090A0B05 /* MinderShare */ = {
+			exceptions = (
+				A1B2C3D4E5F60708090A0B15 /* Exceptions for "MinderShare" folder in "MinderShare" target */,
+			);
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MinderShare;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60708090A0B06 /* MinderShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MinderShared;
+			sourceTree = "<group>";
+		};
+		C0D1E2F30415263748596A05 /* MinderWidget */ = {
+			exceptions = (
+				C0D1E2F30415263748596A17 /* Exceptions for "MinderWidget" folder in "MinderWidget" target */,
+			);
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MinderWidget;
+			sourceTree = "<group>";
+		};
+		C0D1E2F30415263748596A06 /* MinderWidgetShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MinderWidgetShared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A1B2C3D4E5F60708090A0B15 /* Exceptions for "MinderShare" folder in "MinderShare" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A1B2C3D4E5F60708090A0B04 /* MinderShare */;
+		};
+		C0D1E2F30415263748596A16 /* Exceptions for "Minder" folder in "Minder" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 3FB477D5303874B000AD8877 /* Minder */;
+		};
+		C0D1E2F30415263748596A17 /* Exceptions for "MinderWidget" folder in "MinderWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C0D1E2F30415263748596A04 /* MinderWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3FB477D3303874B000AD8877 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FB477E2303874B200AD8877 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FB477EC303874B200AD8877 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F60708090A0B07 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0D1E2F30415263748596A07 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3FB477CD303874B000AD8877 = {
+			isa = PBXGroup;
+			children = (
+				3FB477D8303874B000AD8877 /* Minder */,
+				3FB477E8303874B200AD8877 /* MinderTests */,
+				3FB477F2303874B200AD8877 /* MinderUITests */,
+				A1B2C3D4E5F60708090A0B05 /* MinderShare */,
+				A1B2C3D4E5F60708090A0B06 /* MinderShared */,
+				C0D1E2F30415263748596A05 /* MinderWidget */,
+				C0D1E2F30415263748596A06 /* MinderWidgetShared */,
+				3FB477D7303874B000AD8877 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3FB477D7303874B000AD8877 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3FB477D6303874B000AD8877 /* Minder.app */,
+				3FB477E5303874B200AD8877 /* MinderTests.xctest */,
+				3FB477EF303874B200AD8877 /* MinderUITests.xctest */,
+				A1B2C3D4E5F60708090A0B02 /* MinderShare.appex */,
+				C0D1E2F30415263748596A02 /* MinderWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3FB477D5303874B000AD8877 /* Minder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FB477F9303874B200AD8877 /* Build configuration list for PBXNativeTarget "Minder" */;
+			buildPhases = (
+				3FB477D2303874B000AD8877 /* Sources */,
+				3FB477D3303874B000AD8877 /* Frameworks */,
+				3FB477D4303874B000AD8877 /* Resources */,
+				A1B2C3D4E5F60708090A0B11 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1B2C3D4E5F60708090A0B12 /* PBXTargetDependency */,
+				C0D1E2F30415263748596A12 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3FB477D8303874B000AD8877 /* Minder */,
+				A1B2C3D4E5F60708090A0B06 /* MinderShared */,
+				C0D1E2F30415263748596A06 /* MinderWidgetShared */,
+			);
+			name = Minder;
+			packageProductDependencies = (
+			);
+			productName = Minder;
+			productReference = 3FB477D6303874B000AD8877 /* Minder.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3FB477E4303874B200AD8877 /* MinderTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FB477FC303874B200AD8877 /* Build configuration list for PBXNativeTarget "MinderTests" */;
+			buildPhases = (
+				3FB477E1303874B200AD8877 /* Sources */,
+				3FB477E2303874B200AD8877 /* Frameworks */,
+				3FB477E3303874B200AD8877 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3FB477E7303874B200AD8877 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3FB477E8303874B200AD8877 /* MinderTests */,
+			);
+			name = MinderTests;
+			packageProductDependencies = (
+			);
+			productName = MinderTests;
+			productReference = 3FB477E5303874B200AD8877 /* MinderTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		3FB477EE303874B200AD8877 /* MinderUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FB477FF303874B200AD8877 /* Build configuration list for PBXNativeTarget "MinderUITests" */;
+			buildPhases = (
+				3FB477EB303874B200AD8877 /* Sources */,
+				3FB477EC303874B200AD8877 /* Frameworks */,
+				3FB477ED303874B200AD8877 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3FB477F1303874B200AD8877 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3FB477F2303874B200AD8877 /* MinderUITests */,
+			);
+			name = MinderUITests;
+			packageProductDependencies = (
+			);
+			productName = MinderUITests;
+			productReference = 3FB477EF303874B200AD8877 /* MinderUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A1B2C3D4E5F60708090A0B04 /* MinderShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F60708090A0B08 /* Build configuration list for PBXNativeTarget "MinderShare" */;
+			buildPhases = (
+				A1B2C3D4E5F60708090A0B09 /* Sources */,
+				A1B2C3D4E5F60708090A0B07 /* Frameworks */,
+				A1B2C3D4E5F60708090A0B10 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A1B2C3D4E5F60708090A0B05 /* MinderShare */,
+				A1B2C3D4E5F60708090A0B06 /* MinderShared */,
+			);
+			name = MinderShare;
+			packageProductDependencies = (
+			);
+			productName = MinderShare;
+			productReference = A1B2C3D4E5F60708090A0B02 /* MinderShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C0D1E2F30415263748596A04 /* MinderWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0D1E2F30415263748596A08 /* Build configuration list for PBXNativeTarget "MinderWidget" */;
+			buildPhases = (
+				C0D1E2F30415263748596A09 /* Sources */,
+				C0D1E2F30415263748596A07 /* Frameworks */,
+				C0D1E2F30415263748596A10 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C0D1E2F30415263748596A05 /* MinderWidget */,
+				C0D1E2F30415263748596A06 /* MinderWidgetShared */,
+			);
+			name = MinderWidget;
+			packageProductDependencies = (
+			);
+			productName = MinderWidget;
+			productReference = C0D1E2F30415263748596A02 /* MinderWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3FB477CE303874B000AD8877 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					3FB477D5303874B000AD8877 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					A1B2C3D4E5F60708090A0B04 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					3FB477E4303874B200AD8877 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 3FB477D5303874B000AD8877;
+					};
+					3FB477EE303874B200AD8877 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 3FB477D5303874B000AD8877;
+					};
+				};
+			};
+			buildConfigurationList = 3FB477D1303874B000AD8877 /* Build configuration list for PBXProject "Minder" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3FB477CD303874B000AD8877;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3FB477D7303874B000AD8877 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+				targets = (
+				3FB477D5303874B000AD8877 /* Minder */,
+				3FB477E4303874B200AD8877 /* MinderTests */,
+				3FB477EE303874B200AD8877 /* MinderUITests */,
+				A1B2C3D4E5F60708090A0B04 /* MinderShare */,
+				C0D1E2F30415263748596A04 /* MinderWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3FB477D4303874B000AD8877 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FB477E3303874B200AD8877 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FB477ED303874B200AD8877 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F60708090A0B10 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0D1E2F30415263748596A10 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3FB477D2303874B000AD8877 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FB477E1303874B200AD8877 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FB477EB303874B200AD8877 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F60708090A0B09 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0D1E2F30415263748596A09 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1B2C3D4E5F60708090A0B11 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1B2C3D4E5F60708090A0B01 /* MinderShare.appex in Embed Foundation Extensions */,
+				C0D1E2F30415263748596A01 /* MinderWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3FB477E7303874B200AD8877 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FB477D5303874B000AD8877 /* Minder */;
+			targetProxy = 3FB477E6303874B200AD8877 /* PBXContainerItemProxy */;
+		};
+		3FB477F1303874B200AD8877 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FB477D5303874B000AD8877 /* Minder */;
+			targetProxy = 3FB477F0303874B200AD8877 /* PBXContainerItemProxy */;
+		};
+		A1B2C3D4E5F60708090A0B12 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B2C3D4E5F60708090A0B04 /* MinderShare */;
+			targetProxy = A1B2C3D4E5F60708090A0B03 /* PBXContainerItemProxy */;
+		};
+		C0D1E2F30415263748596A12 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0D1E2F30415263748596A04 /* MinderWidget */;
+			targetProxy = C0D1E2F30415263748596A03 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3FB477F7303874B200AD8877 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3FB477F8303874B200AD8877 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3FB477FA303874B200AD8877 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Minder/Minder.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Minder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Minder;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Minder reads only the calendars you choose so it can show your caregiving day. It never changes your family calendar.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Minder uses your location once when you ask for a drive-time estimate. It does not track or store your location.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.Minder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = NO;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3FB477FB303874B200AD8877 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Minder/Minder.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Minder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Minder;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Minder reads only the calendars you choose so it can show your caregiving day. It never changes your family calendar.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Minder uses your location once when you ask for a drive-time estimate. It does not track or store your location.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.Minder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = NO;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3FB477FD303874B200AD8877 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.MinderTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Minder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Minder";
+			};
+			name = Debug;
+		};
+		3FB477FE303874B200AD8877 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.MinderTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Minder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Minder";
+			};
+			name = Release;
+		};
+		3FB47800303874B200AD8877 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.MinderUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Minder;
+			};
+			name = Debug;
+		};
+		3FB47801303874B200AD8877 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.MinderUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Minder;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F60708090A0B13 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = MinderShare/MinderShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = MinderShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.Minder.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = NO;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F60708090A0B14 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = MinderShare/MinderShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = MinderShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.Minder.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = NO;
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C0D1E2F30415263748596A13 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = MinderWidget/MinderWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = MinderWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.Minder.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = NO;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0D1E2F30415263748596A14 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = MinderWidget/MinderWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 42;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = MinderWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ninochavez.Minder.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = NO;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3FB477D1303874B000AD8877 /* Build configuration list for PBXProject "Minder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FB477F7303874B200AD8877 /* Debug */,
+				3FB477F8303874B200AD8877 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3FB477F9303874B200AD8877 /* Build configuration list for PBXNativeTarget "Minder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FB477FA303874B200AD8877 /* Debug */,
+				3FB477FB303874B200AD8877 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3FB477FC303874B200AD8877 /* Build configuration list for PBXNativeTarget "MinderTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FB477FD303874B200AD8877 /* Debug */,
+				3FB477FE303874B200AD8877 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3FB477FF303874B200AD8877 /* Build configuration list for PBXNativeTarget "MinderUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FB47800303874B200AD8877 /* Debug */,
+				3FB47801303874B200AD8877 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F60708090A0B08 /* Build configuration list for PBXNativeTarget "MinderShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F60708090A0B13 /* Debug */,
+				A1B2C3D4E5F60708090A0B14 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0D1E2F30415263748596A08 /* Build configuration list for PBXNativeTarget "MinderWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0D1E2F30415263748596A13 /* Debug */,
+				C0D1E2F30415263748596A14 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3FB477CE303874B000AD8877 /* Project object */;
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head>
+<body>
+<template>
+  <style>
+    @font-face { font-family: "Nunito"; src: url("assets/fonts/Nunito.ttf") format("truetype"); font-weight: 200 900; font-display: block; }
+    #f1-hook { position: absolute; inset: 0; background: #f8f5ef; container-type: size;
+      font-family: Nunito, sans-serif; color: #211e2d; overflow: hidden; }
+    #f1-hook .stack { position: absolute; left: 8cqw; right: 8cqw; top: 0; bottom: 0;
+      display: flex; flex-direction: column; justify-content: center; }
+    #f1-hook .w { display: block; font-weight: 900; letter-spacing: -0.02em; line-height: 0.98;
+      font-size: min(19cqw, 10cqh); }
+    #f1-hook .day { color: #4d465f; font-size: min(31cqw, 16.5cqh); transform-origin: left 80%; }
+  </style>
+  <div data-hf-id="hf-isdf" id="f1-hook" data-composition-id="f1-hook" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-d1zs" class="stack">
+      <span data-hf-id="hf-7688" class="w" id="f1-your">Your</span>
+      <span data-hf-id="hf-woka" class="w" id="f1-whole">whole</span>
+      <span data-hf-id="hf-a51y" class="w day" id="f1-day">day.</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f1-your", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.05);
+    tl.fromTo("#f1-whole", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.22);
+    // "day." slams on the first downbeat (kinetic-beat-slam).
+    tl.fromTo("#f1-day", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 0.98);
+    window.__timelines["f1-hook"] = tl;
+  </script>
+</template>
+</body></html>

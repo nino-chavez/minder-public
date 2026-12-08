@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- viewport: 1024x1024 -->
+  <title>Minder interim app icon</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      width: 1024px;
+      height: 1024px;
+      margin: 0;
+      overflow: hidden;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 45%, #fffdf7 0 24%, #faf7ef 64%, #f4f0e7 100%);
+    }
+    svg {
+      width: 820px;
+      height: 820px;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 820 820" role="img" aria-label="Three soft interlocking Minder bubbles surrounding a warm reminder dot">
+    <defs>
+      <linearGradient id="lavender" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#777fc4"/>
+        <stop offset="1" stop-color="#a59dd4"/>
+      </linearGradient>
+      <linearGradient id="berry" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#b986b2"/>
+        <stop offset="1" stop-color="#d1a5c4"/>
+      </linearGradient>
+      <linearGradient id="sage" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#78a690"/>
+        <stop offset="1" stop-color="#a7c4ac"/>
+      </linearGradient>
+      <radialGradient id="butter" cx="38%" cy="32%" r="70%">
+        <stop offset="0" stop-color="#ffe8a5"/>
+        <stop offset="1" stop-color="#edc35e"/>
+      </radialGradient>
+      <filter id="markShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#5f648f" flood-opacity="0.17"/>
+      </filter>
+      <filter id="dotShadow" x="-80%" y="-80%" width="260%" height="260%">
+        <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#9d7925" flood-opacity="0.22"/>
+      </filter>
+    </defs>
+
+    <g filter="url(#markShadow)" opacity="0.84" style="mix-blend-mode:multiply">
+      <circle cx="410" cy="300" r="225" fill="url(#lavender)"/>
+      <circle cx="292" cy="505" r="225" fill="url(#berry)"/>
+      <circle cx="528" cy="505" r="225" fill="url(#sage)"/>
+    </g>
+
+    <circle cx="410" cy="432" r="82" fill="#fffaf0" opacity="0.98"/>
+    <circle cx="410" cy="432" r="48" fill="url(#butter)" filter="url(#dotShadow)"/>
+    <circle cx="394" cy="416" r="12" fill="#fff8d7" opacity="0.72"/>
+  </svg>
+</body>
+</html>
